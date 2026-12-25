@@ -1,10 +1,16 @@
 package dev.badprogrammer.examplefeature;
 
-import jakarta.persistence.*;
-import org.jspecify.annotations.Nullable;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.time.Instant;
 import java.time.LocalDate;
+
+import org.jspecify.annotations.Nullable;
 
 @Entity
 @Table(name = "task")
@@ -63,6 +69,15 @@ public class Task {
     }
 
     @Override
+    public int hashCode() {
+        // Hashcode should never change during the lifetime of an object. Because of
+        // this we can't use getId() to calculate the hashcode. Unless you have sets
+        // with lots of entities in them, returning the same hashcode should not be a
+        // problem.
+        return getClass().hashCode();
+    }
+
+    @Override
     public boolean equals(Object obj) {
         if (obj == null || !getClass().isAssignableFrom(obj.getClass())) {
             return false;
@@ -73,14 +88,5 @@ public class Task {
 
         Task other = (Task) obj;
         return getId() != null && getId().equals(other.getId());
-    }
-
-    @Override
-    public int hashCode() {
-        // Hashcode should never change during the lifetime of an object. Because of
-        // this we can't use getId() to calculate the hashcode. Unless you have sets
-        // with lots of entities in them, returning the same hashcode should not be a
-        // problem.
-        return getClass().hashCode();
     }
 }

@@ -1,8 +1,5 @@
 package dev.badprogrammer.examplefeature.ui;
 
-import dev.badprogrammer.base.ui.ViewTitle;
-import dev.badprogrammer.examplefeature.Task;
-import dev.badprogrammer.examplefeature.TaskService;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.datepicker.DatePicker;
@@ -21,6 +18,10 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
 import java.util.Optional;
 
+import dev.badprogrammer.base.ui.ViewTitle;
+import dev.badprogrammer.examplefeature.Task;
+import dev.badprogrammer.examplefeature.TaskService;
+
 import static com.vaadin.flow.spring.data.VaadinSpringDataHelpers.toSpringPageRequest;
 
 @Route(value = "")
@@ -28,12 +29,11 @@ import static com.vaadin.flow.spring.data.VaadinSpringDataHelpers.toSpringPageRe
 @Menu(order = 0, icon = "icons/clipboard-check.svg", title = "Task List")
 class TaskListView extends VerticalLayout {
 
-    private final TaskService taskService;
-
-    final TextField description;
+    final TextField  description;
     final DatePicker dueDate;
-    final Button createBtn;
+    final Button     createBtn;
     final Grid<Task> taskGrid;
+    private final TaskService taskService;
 
     TaskListView(TaskService taskService) {
         this.taskService = taskService;
@@ -57,16 +57,23 @@ class TaskListView extends VerticalLayout {
         toolbar.setWrap(true);
         toolbar.setWidthFull();
 
-        var dateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM).withLocale(getLocale())
-                .withZone(ZoneId.systemDefault());
-        var dateFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(getLocale());
+        var dateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
+                                                 .withLocale(getLocale())
+                                                 .withZone(ZoneId.systemDefault());
+        var dateFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+                                             .withLocale(getLocale());
 
         taskGrid = new Grid<>();
-        taskGrid.setItems(query -> taskService.list(toSpringPageRequest(query)).stream());
-        taskGrid.addColumn(Task::getDescription).setHeader("Description");
-        taskGrid.addColumn(task -> Optional.ofNullable(task.getDueDate()).map(dateFormatter::format).orElse("Never"))
+        taskGrid.setItems(query -> taskService.list(toSpringPageRequest(query))
+                                              .stream());
+        taskGrid.addColumn(Task::getDescription)
+                .setHeader("Description");
+        taskGrid.addColumn(task -> Optional.ofNullable(task.getDueDate())
+                                           .map(dateFormatter::format)
+                                           .orElse("Never"))
                 .setHeader("Due Date");
-        taskGrid.addColumn(task -> dateTimeFormatter.format(task.getCreationDate())).setHeader("Creation Date");
+        taskGrid.addColumn(task -> dateTimeFormatter.format(task.getCreationDate()))
+                .setHeader("Creation Date");
         taskGrid.setEmptyStateText("You have no tasks to complete");
         taskGrid.setSizeFull();
 
@@ -75,16 +82,18 @@ class TaskListView extends VerticalLayout {
     }
 
     private void createTask() {
-        if (description.getValue().isBlank()) {
+        if (description.getValue()
+                       .isBlank()) {
             description.setInvalid(true);
             description.setErrorMessage("Description is required");
             return;
         }
         taskService.createTask(description.getValue(), dueDate.getValue());
-        taskGrid.getDataProvider().refreshAll();
+        taskGrid.getDataProvider()
+                .refreshAll();
         description.clear();
         dueDate.clear();
         Notification.show("Task added", 3000, Notification.Position.BOTTOM_END)
-                .addThemeVariants(NotificationVariant.SUCCESS);
+                    .addThemeVariants(NotificationVariant.SUCCESS);
     }
 }

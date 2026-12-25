@@ -1,13 +1,13 @@
 package dev.badprogrammer.examplefeature;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
+
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.Instant;
-import java.time.LocalDate;
-import java.util.List;
 
 @Service
 public class TaskService {
@@ -27,7 +27,8 @@ public class TaskService {
 
     @Transactional(readOnly = true)
     public List<Task> list(Pageable pageable) {
-        return taskRepository.findAllBy(pageable).toList();
+        return taskRepository.findAllBy(pageable)
+                             .toList();
     }
 
 }
