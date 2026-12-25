@@ -140,8 +140,8 @@ class TaskListViewTest {
 
     @Test
     void create_multiple_tasks() {
-        var description  = window.findTextField()
-                                 .withAriaLabel("Task description");
+        var description = window.findTextField()
+                                .withAriaLabel("Task description");
         var createButton = window.findButton()
                                  .withText("Create");
 

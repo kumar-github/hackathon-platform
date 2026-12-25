@@ -29,10 +29,10 @@ import static com.vaadin.flow.spring.data.VaadinSpringDataHelpers.toSpringPageRe
 @Menu(order = 0, icon = "icons/clipboard-check.svg", title = "Task List")
 class TaskListView extends VerticalLayout {
 
-    final TextField  description;
-    final DatePicker dueDate;
-    final Button     createBtn;
-    final Grid<Task> taskGrid;
+    final         TextField   description;
+    final         DatePicker  dueDate;
+    final         Button      createBtn;
+    final         Grid<Task>  taskGrid;
     private final TaskService taskService;
 
     TaskListView(TaskService taskService) {
