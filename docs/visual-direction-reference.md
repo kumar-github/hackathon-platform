@@ -152,8 +152,11 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   `setPartNameGenerator(row -> "row-actions")`: `base.css` hides the grid cell's focus box for that part, so Escape
   doesn't draw
   one box around both buttons. Data cells keep the grid's cell focus ring.
-- **Notifications:** top right (`Notification.Position.TOP_END`, 5 s), with the `SUCCESS` variant for completed actions. `tokens.css`
-  sets `--aura-notification-color-scheme: dark`, so every notification is a dark card that stands out against the light UI.
+- **Notifications:** show them with `Toast.success(message)` (`base/ui`): top right, 5 s, `SUCCESS` variant and a
+  check-circle glyph
+  in green before the message. `tokens.css`
+  sets `--aura-notification-color-scheme: dark`, so every notification is a dark card that stands out against the light
+  UI.
 - Enter in the field submits, same as the button.
 
 ### Accent color

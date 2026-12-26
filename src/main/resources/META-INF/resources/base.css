@@ -73,3 +73,8 @@ vaadin-grid::part(row-actions focused-cell) {
     outline: none;
     --vaadin-focus-ring-width: 0px;
 }
+
+/* The check glyph in a success toast (Toast.success): Aura's green text colour, which adapts to the dark card */
+.hb-toast-glyph {
+    color: var(--aura-green-text);
+}

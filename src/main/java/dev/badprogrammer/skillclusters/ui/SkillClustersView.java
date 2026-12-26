@@ -9,8 +9,6 @@ import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
@@ -18,6 +16,7 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
 import dev.badprogrammer.base.ui.PageHeader;
+import dev.badprogrammer.base.ui.Toast;
 import dev.badprogrammer.skillclusters.DuplicateSkillClusterNameException;
 import dev.badprogrammer.skillclusters.SkillClusterRow;
 import dev.badprogrammer.skillclusters.SkillClusterService;
@@ -154,8 +153,7 @@ public class SkillClustersView extends Div {
         dialog.setConfirmButtonTheme("error primary");
         dialog.addConfirmListener(e -> {
             service.remove(row.id());
-            Notification.show("Removed " + row.name(), 5000, Notification.Position.TOP_END)
-                        .addThemeVariants(NotificationVariant.SUCCESS);
+            Toast.success("Removed " + row.name());
             refresh();
         });
         dialog.open();
