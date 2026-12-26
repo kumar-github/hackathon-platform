@@ -135,6 +135,13 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   applies to fields in dialogs and any future form automatically. The message is 23px tall (16px glyph + 4px field gap +
   3px). To stop an error from resizing its container, add the `hb-reserve-error` class to the field: the quick-add
   field and the fields in dialogs (e.g. the rename dialog) use it. Fields in a layout that may grow don't need it.
+- **Confirm dialogs:** `base.css` zeroes `--vaadin-focus-ring-width` on a `ConfirmDialog`'s confirm button. Vaadin focuses it
+  on open and shows the ring even after a mouse click, which looks wrong on the red button. Cancel and all other buttons
+  keep their keyboard focus ring.
+- **Row action buttons:** give Edit/Remove-style tertiary buttons in a grid row the `hb-row-action` class (`base.css` zeroes
+  `--vaadin-focus-ring-width`), so closing their dialog with Escape doesn't leave a ring on the row. Also give the actions column
+  `setPartNameGenerator(row -> "row-actions")`: `base.css` hides the grid cell's focus box for that part, so Escape doesn't draw
+  one box around both buttons. Data cells keep the grid's cell focus ring.
 - Enter in the field submits, same as the button.
 
 ### Accent color

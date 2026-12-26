@@ -72,7 +72,8 @@ public class SkillClustersView extends Div {
         grid.addComponentColumn(this::createActions)
             .setHeader("")
             .setAutoWidth(true)
-            .setFlexGrow(0);
+            .setFlexGrow(0)
+            .setPartNameGenerator(row -> "row-actions");
         grid.setAllRowsVisible(true);
 
         Div card = new Div(grid);
@@ -85,6 +86,8 @@ public class SkillClustersView extends Div {
         edit.addThemeVariants(ButtonVariant.TERTIARY);
         Button remove = new Button("Remove", e -> confirmRemove(row));
         remove.addThemeVariants(ButtonVariant.TERTIARY, ButtonVariant.ERROR);
+        edit.addClassName("hb-row-action");
+        remove.addClassName("hb-row-action");
         return new HorizontalLayout(edit, remove);
     }
 
