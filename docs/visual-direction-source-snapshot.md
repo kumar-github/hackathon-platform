@@ -1,8 +1,16 @@
 # Admin Visual Direction — Source Snapshot (current state only)
 
-**Why this doc exists:** `visual-direction-reference.md` records the decisions and the recipe in words; this doc is the actual markup for the **current, settled** boards only, embedded as text so the design survives independently of the live claude.ai Project artifact it came from. This is the exact, working, visually-verified state of all 3 current boards as of **2026-12-25**, including the Manrope typography change, the left-anchored (not centered) content wrapper fix, and the full-page-height (`min-height:100vh`) fix.
+**Why this doc exists:** `visual-direction-reference.md` records the decisions and the recipe in words; this doc is the
+actual markup for the **current, settled** boards only, embedded as text so the design survives independently of the
+live claude.ai Project artifact it came from. This is the exact, working, visually-verified state of all 3 current
+boards as of **2026-12-25**, including the Manrope typography change, the left-anchored (not centered) content wrapper
+fix, and the full-page-height (`min-height:100vh`) fix.
 
-**Note on scope:** per the project's own decision that early mock/trial-and-error material is unnecessary to carry forward, this export deliberately excludes: the retired deep-violet alternate board (`Hybrid.dc.html`), the frozen GUVI/HCL pixel-match reference board (`GuviSurfaces.dc.html`), the historical 3-board `canvas.json`, and the rejected typography candidates (A/C/D/E, which exist only as a one-off comparison board, not as part of this snapshot). Only the settled, current direction travels into the real build.
+**Note on scope:** per the project's own decision that early mock/trial-and-error material is unnecessary to carry
+forward, this export deliberately excludes: the retired deep-violet alternate board (`Hybrid.dc.html`), the frozen
+GUVI/HCL pixel-match reference board (`GuviSurfaces.dc.html`), the historical 3-board `canvas.json`, and the rejected
+typography candidates (A/C/D/E, which exist only as a one-off comparison board, not as part of this snapshot). Only the
+settled, current direction travels into the real build.
 
 ## canvas.json (current, 3 boards)
 

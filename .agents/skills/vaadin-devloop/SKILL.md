@@ -149,23 +149,23 @@ target/devloop/app.log, daemon.log          logs, under the target application
 
 ## Reading the outcome, in one line each
 
-| Output | Meaning |
-|---|---|
-| `hmr: … pushed 1 stylesheet(s) in place` | CSS is live in the open page, no reload |
-| `hmr: … no browser connected` | the new CSS is on the classpath, but no page was open to push it into — open one and re-apply rather than reporting the change live |
-| `hmr: N theme file(s) pushed in place` | theme CSS is live in the open page, no reload |
-| `hmr: N frontend file(s), applied by Vite (dev server up:…)` | Vite mode: the edit went live when you saved it |
-| `frontend → Failed` with `dev server: [vite] …` | Vite mode: Vite refused to compile the edit — exit `1`. Fix the file it names and re-apply; a restart cannot compile it either |
-| `hot-reload: redefineClasses(1); onHotswap completed=true` | Java hot-swapped, UI refreshed |
-| an `hmr:` line *and* a `hot-reload:` line | a mixed change-set; both halves are live, and `hmr:` answers for the stylesheet |
-| `→ live, but no Vaadin component was redefined` | bytes are live; interact with the view or reload to see it. **Do not re-apply** |
-| `compiling → runtime → restarting → Stable` | the app restarted — reload the page |
-| `restart: classpath changed (...)` | a pom edit moved the app's classpath |
-| `restart: frontend changed (dev bundle rebuild)` | dev-bundle mode: only a Vite build folds a frontend file in, and the restart runs it — slow, and the page needs a reload |
-| `restart: frontend imports changed (MyView)` | a `@JsModule`/`@JavaScript`/`@CssImport`/`@NpmPackage`/`@Theme` was added, changed or removed; those are read at startup, so the class redefining is not enough |
-| `no changes (… pom.xml changed; nothing to recompile or restart)` | a *positive* answer, not a shrug |
-| `compiling → Failed` + diagnostics | fix and re-apply; the app keeps its last good bytes |
-| `app log: N error(s) since the change` | **not a green result** — the change is live and the app threw |
+| Output                                                            | Meaning                                                                                                                                                         |
+|-------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `hmr: … pushed 1 stylesheet(s) in place`                          | CSS is live in the open page, no reload                                                                                                                         |
+| `hmr: … no browser connected`                                     | the new CSS is on the classpath, but no page was open to push it into — open one and re-apply rather than reporting the change live                             |
+| `hmr: N theme file(s) pushed in place`                            | theme CSS is live in the open page, no reload                                                                                                                   |
+| `hmr: N frontend file(s), applied by Vite (dev server up:…)`      | Vite mode: the edit went live when you saved it                                                                                                                 |
+| `frontend → Failed` with `dev server: [vite] …`                   | Vite mode: Vite refused to compile the edit — exit `1`. Fix the file it names and re-apply; a restart cannot compile it either                                  |
+| `hot-reload: redefineClasses(1); onHotswap completed=true`        | Java hot-swapped, UI refreshed                                                                                                                                  |
+| an `hmr:` line *and* a `hot-reload:` line                         | a mixed change-set; both halves are live, and `hmr:` answers for the stylesheet                                                                                 |
+| `→ live, but no Vaadin component was redefined`                   | bytes are live; interact with the view or reload to see it. **Do not re-apply**                                                                                 |
+| `compiling → runtime → restarting → Stable`                       | the app restarted — reload the page                                                                                                                             |
+| `restart: classpath changed (...)`                                | a pom edit moved the app's classpath                                                                                                                            |
+| `restart: frontend changed (dev bundle rebuild)`                  | dev-bundle mode: only a Vite build folds a frontend file in, and the restart runs it — slow, and the page needs a reload                                        |
+| `restart: frontend imports changed (MyView)`                      | a `@JsModule`/`@JavaScript`/`@CssImport`/`@NpmPackage`/`@Theme` was added, changed or removed; those are read at startup, so the class redefining is not enough |
+| `no changes (… pom.xml changed; nothing to recompile or restart)` | a *positive* answer, not a shrug                                                                                                                                |
+| `compiling → Failed` + diagnostics                                | fix and re-apply; the app keeps its last good bytes                                                                                                             |
+| `app log: N error(s) since the change`                            | **not a green result** — the change is live and the app threw                                                                                                   |
 
 `Stable` with an `app log:` line under it is a failure to investigate, not a success.
 
