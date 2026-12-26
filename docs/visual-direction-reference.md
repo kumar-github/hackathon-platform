@@ -121,13 +121,19 @@ Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/700) wit
 
 Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled text field and a primary button.
 
-- Card padding is 18px 20px 12px.
+- Card padding is 16px 20px 12px (a notch less vertically than at the sides; the label line adds its own air above the text).
 - **The button is top-aligned**, offset by the label height (`.hb-quick-add-button`, `margin-top: 24px`) so it lines up
   with the input. Do not bottom-align it: an inline error under the field grows the field and pushes a bottom-aligned
   button down.
-- **The field reserves the error's room while valid** (`vaadin-text-field:not([invalid])` gets `margin-bottom: 24px`), so
-  showing or hiding the error never moves the card or anything below it. The 24px offset is the label height — change
-  both together if the label font changes.
+- **The field reserves the error's room while valid** (`vaadin-text-field:not([invalid])` gets `margin-bottom: 23px` — the error line's 16px glyph + 4px gap + 3px extra), so
+  showing or hiding the error never moves the card or anything below it. The button's 24px offset is the label height — change
+  it if the label font changes; the 23px reserve must equal the error message's height (see below).
+- **Error glyph alignment:** Aura sizes the warning glyph as `1lh` and aligns it to the top of the message line, against
+  the field, with the text baseline below the glyph's bottom edge. `.hb-quick-add vaadin-text-field::part(error-message)`
+  fixes the glyph at 16px, sets `align-items: flex-end` and a 13px `line-height` so the text baseline meets the glyph's
+  bottom line, and adds 3px of top margin so the glyph sits slightly below the field. Apply the same rule to any other
+  field that shows an inline error; if any of those numbers change, re-check that the reserved 23px still equals the
+  message's height.
 - Enter in the field submits, same as the button.
 
 ### Accent color

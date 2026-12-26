@@ -66,12 +66,26 @@
 }
 
 .hb-card.hb-quick-add {
-    padding: 18px 20px 12px;
+    padding: 16px 20px 12px;
 }
 
 /* Reserve the error message's room, so showing it doesn't push the cards below down */
 .hb-quick-add vaadin-text-field:not([invalid]) {
-    margin-bottom: 24px;
+    margin-bottom: 23px;
+}
+
+/*
+ * Aura sizes the warning glyph as 1lh and aligns it to the top of the message line, against the field, with the text
+ * baseline below the glyph's bottom edge. Fix the glyph at 16px, bottom-align it with the text and give the line a
+ * 13px line-height, so the baseline of the text meets the glyph's bottom line. The extra top margin keeps the glyph
+ * slightly below the field.
+ */
+.hb-quick-add vaadin-text-field::part(error-message) {
+    --vaadin-icon-size: 16px;
+    --vaadin-icon-visual-size: 100%;
+    align-items: flex-end;
+    line-height: 13px;
+    margin-top: calc(var(--vaadin-input-field-container-gap, 4px) + 3px);
 }
 
 /* Lines the button up with the input, below the field's label */
