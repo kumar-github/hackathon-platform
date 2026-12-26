@@ -43,6 +43,7 @@ public class SkillClustersView extends Div {
     }
 
     private Div createQuickAdd() {
+        newName.addClassName("hb-reserve-error");
         newName.setPlaceholder("e.g. C# + Angular + ASP.NET Core");
         newName.setClearButtonVisible(true);
         newName.setWidthFull();
@@ -109,6 +110,7 @@ public class SkillClustersView extends Div {
     private void openRenameDialog(SkillClusterRow row) {
         Dialog dialog = new Dialog("Rename skill cluster");
         TextField name = new TextField("Name");
+        name.addClassName("hb-reserve-error");
         name.setValue(row.name());
         name.setWidth("24em");
         Button save = new Button("Save", e -> {

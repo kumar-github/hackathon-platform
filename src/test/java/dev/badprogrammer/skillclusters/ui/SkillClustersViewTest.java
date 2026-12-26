@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import com.vaadin.browserless.BrowserlessUIContext;
+import com.vaadin.flow.component.confirmdialog.ConfirmDialogLocator;
 import com.vaadin.flow.component.grid.GridLocator;
 
 import org.junit.jupiter.api.AfterEach;
@@ -90,6 +91,98 @@ class SkillClustersViewTest {
                         .withLabel("New skill cluster name")
                         .getComponent()
                         .getErrorMessage()).contains("Enter a name");
+    }
+
+    @Test
+    void admin_renames_a_cluster_to_fix_a_typo() {
+        admin.findTextField()
+             .withLabel("New skill cluster name")
+             .setValue("Go + gRPC");
+        admin.findButton()
+             .withText("Add skill cluster")
+             .click();
+
+        clickOnRow("Go + gRPC", "Edit");
+        admin.findTextField()
+             .withLabel("Name")
+             .setValue("Go + gRPC + Docker");
+        admin.findButton()
+             .withText("Save")
+             .click();
+
+        assertThat(clusterNames()).hasSize(13)
+                                  .endsWith("Go + gRPC + Docker")
+                                  .doesNotContain("Go + gRPC");
+        assertThat(admin.findButton()
+                        .withText("Save")
+                        .exists()).as("rename dialog is closed")
+                                  .isFalse();
+    }
+
+    @Test
+    void admin_who_renames_to_another_clusters_name_is_told_it_exists() {
+        clickOnRow("C# + Angular", "Edit");
+        admin.findTextField()
+             .withLabel("Name")
+             .setValue("java + sql");
+        admin.findButton()
+             .withText("Save")
+             .click();
+
+        assertThat(admin.findTextField()
+                        .withLabel("Name")
+                        .getComponent()
+                        .getErrorMessage()).contains("already exists");
+        assertThat(clusterNames()).contains("C# + Angular");
+    }
+
+    @Test
+    void admin_who_cancels_a_rename_changes_nothing() {
+        List<String> before = clusterNames();
+
+        clickOnRow("Java + SQL", "Edit");
+        admin.findTextField()
+             .withLabel("Name")
+             .setValue("Something else");
+        admin.findButton()
+             .withText("Cancel")
+             .click();
+
+        assertThat(clusterNames()).isEqualTo(before);
+    }
+
+    @Test
+    void admin_removes_a_cluster_after_confirming() {
+        clickOnRow("Java + SQL", "Remove");
+
+        ConfirmDialogLocator confirm = admin.find(ConfirmDialogLocator::new);
+        assertThat(confirm.getHeader()).isEqualTo("Remove skill cluster?");
+        assertThat(confirm.getText()).contains("Java + SQL");
+        confirm.confirm();
+
+        assertThat(clusterNames()).hasSize(11)
+                                  .doesNotContain("Java + SQL");
+    }
+
+    @Test
+    void admin_who_cancels_a_removal_keeps_the_cluster() {
+        clickOnRow("Java + SQL", "Remove");
+        admin.find(ConfirmDialogLocator::new)
+             .cancel();
+
+        assertThat(clusterNames()).hasSize(12)
+                                  .contains("Java + SQL");
+    }
+
+    private void clickOnRow(String clusterName, String action) {
+        int row = clusterNames().indexOf(clusterName);
+        assertThat(row).as("row of " + clusterName)
+                       .isGreaterThanOrEqualTo(0);
+        admin.findButton()
+             .withText(action)
+             .inside(admin.findGrid(SkillClusterRow.class)
+                          .getCellComponent(row, 1))
+             .click();
     }
 
     private List<String> clusterNames() {
