@@ -1,0 +1,197 @@
+/* MainLayout: sidebar and top bar */
+
+.hb-shell {
+    --vaadin-app-layout-drawer-width: 248px;
+    /* Aura insets the content as a rounded card; this one theme property turns that geometry off */
+    --aura-app-layout-inset: 0px;
+}
+
+.hb-shell::part(content) {
+    background: var(--hb-background);
+    border: none;
+    border-radius: 0;
+}
+
+.hb-shell::part(drawer) {
+    background: var(--hb-surface);
+    border-inline-end: 1px solid var(--hb-border);
+    box-shadow: none;
+    padding: 20px 0;
+}
+
+.hb-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -.01em;
+}
+
+.hb-brandmark {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: var(--hb-accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.hb-shell vaadin-side-nav {
+    flex: none;
+    margin: 0;
+}
+
+.hb-shell vaadin-side-nav::part(children) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hb-shell vaadin-side-nav::part(label) {
+    margin: 0;
+    padding: 0;
+}
+
+.hb-shell vaadin-side-nav [slot='label'] {
+    margin: 18px 20px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--hb-text-muted);
+    cursor: default;
+}
+
+.hb-shell vaadin-side-nav-item::part(content) {
+    margin: 0 8px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--hb-text);
+}
+
+.hb-shell vaadin-side-nav-item::part(link) {
+    gap: 10px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.hb-shell vaadin-side-nav-item > vaadin-icon,
+.hb-shell .hb-navicowrap > vaadin-icon {
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    flex-shrink: 0;
+    color: var(--hb-text-secondary);
+}
+
+/* Aura's indent spacer would push the badged items out of line with the others */
+.hb-shell vaadin-side-nav-item::part(content)::before {
+    display: none;
+}
+
+/* Hover is neutral; the accent is reserved for the active item */
+.hb-shell vaadin-side-nav-item:not([current])::part(content):hover {
+    background: var(--hb-hover);
+}
+
+.hb-shell vaadin-side-nav-item[current]::part(content) {
+    background: var(--hb-accent-tint);
+    color: var(--hb-accent);
+    border-radius: 0 8px 8px 0;
+    box-shadow: inset 3px 0 0 var(--hb-accent);
+}
+
+.hb-shell vaadin-side-nav-item[current]::part(link) {
+    color: var(--hb-accent);
+    font-weight: 600;
+}
+
+.hb-shell vaadin-side-nav-item[current] vaadin-icon {
+    color: var(--hb-accent);
+}
+
+.hb-navicowrap {
+    position: relative;
+    display: flex;
+    flex: none;
+}
+
+.hb-clonebadge {
+    position: absolute;
+    bottom: -3px;
+    right: -4px;
+    width: 11px;
+    height: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    background: var(--hb-surface);
+}
+
+.hb-shell .hb-clonebadge vaadin-icon {
+    width: 7.5px;
+    height: 7.5px;
+    padding: 0;
+    color: var(--hb-text-muted);
+}
+
+.hb-shell vaadin-side-nav-item:not([current]):hover .hb-clonebadge {
+    background: var(--hb-hover);
+}
+
+.hb-shell vaadin-side-nav-item[current] .hb-clonebadge {
+    background: var(--hb-accent-tint);
+}
+
+/* Sticky translucent top bar */
+.hb-shell::part(navbar) {
+    justify-content: flex-end;
+    min-height: 0;
+    padding: 14px 40px;
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(236, 237, 240, .85);
+    box-shadow: none;
+}
+
+/* The hamburger is only needed once the drawer collapses on narrow viewports */
+.hb-shell:not([overlay]) > vaadin-drawer-toggle {
+    display: none;
+}
+
+.hb-shell > vaadin-drawer-toggle {
+    margin-inline-end: auto;
+}
+
+.hb-identity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 11px;
+    border: 1px solid var(--hb-border);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--hb-text-secondary);
+}
+
+.hb-identity-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--hb-accent);
+}

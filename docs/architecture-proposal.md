@@ -46,6 +46,11 @@ Modules:
 - `reporting` — the three report views + exports
 - `notifications` — email/in-app, deadlines and score publication
 
+Reference data (decided 2026-12-26): each reference-data screen owns its own module, created when the screen is built —
+`skillclusters`, `venues`, `panels`, `stagetypes`, `rubrictemplates`, `problemstatements` (the library). Shared UI lives
+in `base`. Java package names drop the hyphens of the module names above (`hackathoncore`, `aievaluation`,
+`githubintegration`).
+
 ## 1a. Tech stack — finalized (2026-12-25)
 
 Confirmed for the real implementation (moving out of this claude.ai Project into an IntelliJ IDEA + Claude Code build):

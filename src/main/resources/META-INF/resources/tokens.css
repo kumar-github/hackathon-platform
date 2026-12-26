@@ -1,0 +1,14 @@
+/* Hybrid visual direction: see docs/visual-direction-reference.md */
+html {
+    --hb-accent: #4F46E5;
+    --hb-accent-tint: #E6E5FB;
+    --hb-background: #F7F7F8;
+    --hb-surface: #fff;
+    --hb-hover: #F2F3F5;
+    --hb-border: #ECEDF0;
+    --hb-text: #13151A;
+    --hb-text-secondary: #63666F;
+    --hb-text-muted: #A0A4AD;
+    --hb-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --hb-font-heading: 'Manrope', sans-serif;
+}

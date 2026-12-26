@@ -26,13 +26,20 @@ the first vertical slice.
 
 ## Tech stack (finalized, do not re-litigate without a strong reason)
 
-- **Vaadin Flow 25.4.0** (Java, server-driven UI) on **Spring Boot 4.2.0**, **Java 21**
+- **Vaadin Flow 25.4.1** (Java, server-driven UI) on **Spring Boot 4.2.1**, **Java 21**
 - **Maven 3.10.3**, **PostgreSQL 19**, **Flyway** (schema source of truth), **Docker**, **Testcontainers**, **JUnit 6**,
   **Mockito**
-- **Package-by-feature** module structure (`hackathons`, `venues`, `panels`, `stagetypes`, `rubrictemplates`,
-  `problemstatements`, `skillclusters`, plus a shared `web` module for `MainLayout`/`@Layout`). **Spring Modulith is
-  deliberately deferred** — do not add it until there's a concrete need for `ApplicationModules.verify()` or the
-  event-publication registry.
+- **Package-by-feature** module structure under `dev.badprogrammer`:
+    - platform modules: `identity`, `hackathoncore`, `submissions`, `scoring`, `aievaluation`, `githubintegration`,
+      `reporting`, `notifications`
+    - reference-data modules, each created when its screen is built: `skillclusters`, `venues`, `panels`, `stagetypes`,
+      `rubrictemplates`, `problemstatements`
+    - `base` for shared UI (`MainLayout`/`@Layout`, `PageHeader`)
+
+  **Spring Modulith is deliberately deferred** — do not add it until there's a concrete need for
+  `ApplicationModules.verify()` or the event-publication registry.
+- **Styles** live in `src/main/resources/META-INF/resources/`: `styles.css` only imports; put rules in `tokens.css`
+  (colors and fonts, `--hb-*`), `base.css`, `shell.css` (`MainLayout`) or `page.css`.
 - **Persistence: Spring Data JPA (writes) + jOOQ (reads) — not Spring Data JDBC.** One JPA `@Entity` aggregate +
   `JpaRepository` per feature for writes, through the service layer only. jOOQ-generated, type-safe queries for
   everything a Vaadin `Grid`/dashboard/report reads. **Standing rule: JPA entities never reach a Vaadin view** — bind
