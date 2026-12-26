@@ -1,0 +1,158 @@
+package dev.badprogrammer.skillclusters.ui;
+
+import com.vaadin.flow.component.Key;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.grid.GridVariant;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
+
+import dev.badprogrammer.base.ui.PageHeader;
+import dev.badprogrammer.skillclusters.DuplicateSkillClusterNameException;
+import dev.badprogrammer.skillclusters.SkillClusterRow;
+import dev.badprogrammer.skillclusters.SkillClusterService;
+
+/** The org's shared skill taxonomy: quick-add row above a list with rename and remove. */
+@Route("skill-clusters")
+@PageTitle("Skill Clusters")
+public class SkillClustersView extends Div {
+
+    private static final String NAME_REQUIRED = "Enter a name, e.g. Java + Spring Boot + REST";
+
+    private final SkillClusterService service;
+    private final TextField newName = new TextField("New skill cluster name");
+    private final Grid<SkillClusterRow> grid = new Grid<>();
+
+    SkillClustersView(SkillClusterService service) {
+        this.service = service;
+        addClassName("hb-page");
+
+        add(new PageHeader("Skill Clusters").eyebrow("Reference Data")
+                                          .icon("icons/reference-data.svg"));
+        add(createQuickAdd(), createGrid());
+        refresh();
+    }
+
+    private Div createQuickAdd() {
+        newName.setPlaceholder("e.g. C# + Angular + ASP.NET Core");
+        newName.setClearButtonVisible(true);
+        newName.setWidthFull();
+        newName.addKeyPressListener(Key.ENTER, e -> addCluster());
+
+        Button add = new Button("Add skill cluster", VaadinIcon.PLUS.create(), e -> addCluster());
+        add.addThemeVariants(ButtonVariant.PRIMARY);
+
+        HorizontalLayout row = new HorizontalLayout(newName, add);
+        row.setWidthFull();
+        row.setFlexGrow(1, newName);
+        // Top-aligned, so an error message under the field doesn't push the button down
+        row.setDefaultVerticalComponentAlignment(FlexComponent.Alignment.START);
+        add.addClassName("hb-quick-add-button");
+
+        Div card = new Div(row);
+        card.addClassNames("hb-card", "hb-quick-add");
+        return card;
+    }
+
+    private Div createGrid() {
+        grid.addThemeVariants(GridVariant.NO_BORDER);
+        grid.addColumn(SkillClusterRow::name)
+            .setHeader("Name")
+            .setFlexGrow(1);
+        grid.addComponentColumn(this::createActions)
+            .setHeader("")
+            .setAutoWidth(true)
+            .setFlexGrow(0);
+        grid.setAllRowsVisible(true);
+
+        Div card = new Div(grid);
+        card.addClassName("hb-card");
+        return card;
+    }
+
+    private HorizontalLayout createActions(SkillClusterRow row) {
+        Button edit = new Button("Edit", e -> openRenameDialog(row));
+        edit.addThemeVariants(ButtonVariant.TERTIARY);
+        Button remove = new Button("Remove", e -> confirmRemove(row));
+        remove.addThemeVariants(ButtonVariant.TERTIARY, ButtonVariant.ERROR);
+        return new HorizontalLayout(edit, remove);
+    }
+
+    private void addCluster() {
+        String name = newName.getValue();
+        if (name.isBlank()) {
+            newName.setInvalid(true);
+            newName.setErrorMessage(NAME_REQUIRED);
+            return;
+        }
+        try {
+            service.add(name);
+        } catch (DuplicateSkillClusterNameException e) {
+            newName.setInvalid(true);
+            newName.setErrorMessage(e.getMessage());
+            return;
+        }
+        newName.clear();
+        newName.setInvalid(false);
+        refresh();
+    }
+
+    private void openRenameDialog(SkillClusterRow row) {
+        Dialog dialog = new Dialog("Rename skill cluster");
+        TextField name = new TextField("Name");
+        name.setValue(row.name());
+        name.setWidth("24em");
+        Button save = new Button("Save", e -> {
+            if (name.getValue()
+                    .isBlank()) {
+                name.setInvalid(true);
+                name.setErrorMessage(NAME_REQUIRED);
+                return;
+            }
+            try {
+                service.rename(row.id(), name.getValue());
+            } catch (DuplicateSkillClusterNameException ex) {
+                name.setInvalid(true);
+                name.setErrorMessage(ex.getMessage());
+                return;
+            }
+            dialog.close();
+            refresh();
+        });
+        save.addThemeVariants(ButtonVariant.PRIMARY);
+        Button cancel = new Button("Cancel", e -> dialog.close());
+        dialog.add(name);
+        dialog.getFooter()
+              .add(cancel, save);
+        dialog.open();
+        name.focus();
+    }
+
+    private void confirmRemove(SkillClusterRow row) {
+        ConfirmDialog dialog = new ConfirmDialog();
+        dialog.setHeader("Remove skill cluster?");
+        dialog.setText("\"" + row.name() + "\" will be removed from the taxonomy.");
+        dialog.setCancelable(true);
+        dialog.setConfirmText("Remove");
+        dialog.setConfirmButtonTheme("error primary");
+        dialog.addConfirmListener(e -> {
+            service.remove(row.id());
+            Notification.show("Removed " + row.name());
+            refresh();
+        });
+        dialog.open();
+    }
+
+    private void refresh() {
+        grid.setItems(service.findAll());
+    }
+}

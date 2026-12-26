@@ -20,9 +20,10 @@ the first vertical slice.
    treatment, the nav shell, typography (Manrope headings + Inter body). Implement the real Vaadin theme against this.
 6. `docs/visual-direction-source-snapshot.md` — the exact current HTML/CSS markup for the 3 styled reference screens
    (Hackathons list, Create Hackathon, Skill Clusters), as plain markup to translate into real Vaadin components — not
-   meant to be used as-is.
+   meant to be used as-is. **Original mock: its spacing, header and form-row numbers are superseded by the "Real-build
+   conventions" section of doc 5** (see "Conventions from the first slice" below).
 7. `docs/hackathon-platform-preview.html` — open this directly in a browser for a single-file, clickable preview of the
-   current visual direction across all 3 built screens.
+   current visual direction across all 3 built screens. It shows the original mock spacing, not the real build's.
 
 ## Tech stack (finalized, do not re-litigate without a strong reason)
 
@@ -52,6 +53,22 @@ the first vertical slice.
 - **Base theme: Aura, not Lumo.** The Hybrid visual recipe overrides at the raw-CSS/`::part()` level, so it sits on top
   of either theme unaffected — but use Aura for new project setup per Vaadin's current guidance. Never mix `--aura-*`
   and `--lumo-*` custom properties in the same stylesheet.
+
+## Conventions from the first slice (Skill Clusters) — follow these, don't redo them
+
+The Skill Clusters screen is the reference implementation. Each later reference-data screen copies its shape:
+
+- **Look and spacing:** `docs/visual-direction-reference.md` § "Real-build conventions" **overrides the mocks and
+  `visual-direction-source-snapshot.md`** where they differ (page padding 24/32/56, header anatomy and gaps, grid in a
+  card, quick-add row, accent mapping, copy and error wording). Read it before styling any screen.
+- **Page header:** `new PageHeader(title).eyebrow("Reference Data").icon("icons/reference-data.svg")`; add a
+  description only when something non-obvious needs saying.
+- **Feature layout:** `<feature>` (package-private entity + repository, public service, public read record) and
+  `<feature>.ui` (views); a migration per schema change in `db/migration`; a service test and a browserless view test.
+  Details in `docs/architecture-proposal.md` § 1a.
+- **Builds need Docker running** — jOOQ code generation starts a throwaway `postgres:19` at `generate-sources`.
+- **Dev loop:** use `.vaadin/vaadin-dev` (see the `vaadin-devloop` skill) rather than `spring-boot:run`; CSS applies in
+  place, but a Java change that adds a method or field restarts the app.
 
 ## Suggested build order (from the architecture proposal's phasing)
 

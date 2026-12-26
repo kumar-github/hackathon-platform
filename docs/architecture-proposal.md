@@ -87,6 +87,23 @@ before landing here:
   instance) — this needs to be wired up in the very first vertical slice, not added later once the pattern has to be
   retrofitted across features.
 
+**Wired in the first vertical slice, Skill Clusters (2026-12-26) — the conventions every later feature repeats:**
+
+- **Migrations:** `src/main/resources/db/migration`, `V<n>__<snake_case_description>.sql`. Schema changes and reference
+  seed data are separate migrations (`V1__skill_cluster.sql`, `V2__seed_skill_clusters.sql`).
+- **jOOQ codegen:** `org.testcontainers:testcontainers-jooq-codegen-maven-plugin` (0.0.5, matches jOOQ 3.21 and
+  Testcontainers 2.x) at `generate-sources`. It starts a throwaway `postgres:19`, applies the Flyway migrations from
+  `src/main/resources/db/migration`, and generates into `target/generated-sources/jooq`, package
+  `dev.badprogrammer.jooq`. **Docker must be running for any Maven build.** Generated code is not committed. A new
+  migration is picked up by the next build with no extra step.
+- **Feature layout:** `dev.badprogrammer.<feature>` holds the package-private JPA entity + `JpaRepository`, the public
+  `@Service` and the public read record(s); `dev.badprogrammer.<feature>.ui` holds the views. Views depend only on the
+  service and the read records. Packages are `@NullMarked` (`package-info.java`).
+- **Reads vs writes:** the service writes through JPA and reads through jOOQ (`DSLContext`) into a plain record. Writes
+  `flush()` before returning so a jOOQ read in the same transaction sees them.
+- **Tests:** a `@SpringBootTest` + `@Transactional` service test (rolled back, real Postgres via Testcontainers) and a
+  browserless view test per feature, written as use cases.
+
 ## 1b. REST API & Spring Security — reserved now, built later (2026-12-26)
 
 **A REST API will eventually be needed** — a webhook receiver for GitHub, a possible mobile or external consumer,
@@ -303,13 +320,16 @@ Entities (simplified, FK relationships implied):
   Active when the admin finishes the full setup flow (the Problem Statements step), not from any stage's own open date;
   start/end, notes). No `venue list` field — a hackathon's venues are implied by its squads (venue now lives on `Squad`,
   one per squad).
-- `SkillCluster` (name) — reusable master data; shared vocabulary across `Squad`, `PanelMember` expertise, `Rubric`, and
+- `SkillCluster` (id bigint identity, name — non-blank, unique ignoring case via an index on `lower(name)`) — reusable
+  master data; shared vocabulary across `Squad`, `PanelMember` expertise, `Rubric`, and
   `ProblemStatement` — one taxonomy, not separate tag sets per screen. **Now the org's own fixed, externally-maintained
   list**, not sample values: 10 fine-grained Java-stack values ("Java + Spring Boot + REST", "+ Cloud", "+ DevOps", "+
   Cloud + DevOps", "+ React", "+ Angular", "+ Microservice", "+ Messaging", "Java + Python + Spring Boot", "Java + SQL")
   plus 2 values that remain broad for now pending their own fine-grained lists ("C# + Angular", "React + Node.js") — 12
   total. Existing content previously tagged under the old broad "Java + Spring Boot" bucket was remapped to "Java +
-  Spring Boot + REST" as a one-time default.
+  Spring Boot + REST" as a one-time default. Seeded by migration `V2__seed_skill_clusters.sql`. Rename is allowed (also
+  when in use); removal is unrestricted until referencing tables exist, after which it must be blocked or re-pointed
+  (still open).
 - `Venue` (name, kind: COLLEGE | OFFICE | REMOTE, city nullable, state nullable) — reusable master data, reused across
   hackathons by name only (nothing else currently hangs off a specific venue — no contact person, no per-venue notes —
   so it stays a simple reusable label, not a richer profile). **`Institution` has been dropped as a separate entity.** A

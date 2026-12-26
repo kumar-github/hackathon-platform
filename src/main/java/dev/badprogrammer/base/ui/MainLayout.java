@@ -11,6 +11,7 @@ import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.Layout;
 
 import dev.badprogrammer.hackathoncore.ui.HackathonsView;
+import dev.badprogrammer.skillclusters.ui.SkillClustersView;
 
 /**
  * The shared shell of every view: the sidebar navigation and the sticky top bar.

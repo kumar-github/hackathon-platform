@@ -73,6 +73,88 @@ See `visual-direction-source-snapshot.md` for the exact current HTML/CSS of all 
 - A placeholder reference-data glyph (stacked-layers icon, no new color — reuses the existing neutral stroke) marks
   reference-data screens/links app-wide; explicitly a placeholder, to be replaced with something more considered later.
 
+## Real-build conventions — these supersede the mocks wherever they differ (2026-12-26)
+
+The first real screen (Skill Clusters) was built and reviewed in the running app. Several measurements and patterns
+changed from the mocks/snapshot once seen at real size. **Every later screen follows the values below, not the numbers
+in `visual-direction-source-snapshot.md`** (which stays as the original reference markup). The implementation lives in
+`page.css`, `tokens.css` and `base/ui/PageHeader`.
+
+### Page frame
+
+| Thing                       | Mocks / snapshot        | Real build                                 | Why                                                                                              |
+|-----------------------------|-------------------------|--------------------------------------------|--------------------------------------------------------------------------------------------------|
+| Page padding (`.hb-page`)   | 40px 40px 56px          | **24px 32px 56px** (top / sides / bottom)  | The sticky top bar already separates the page from the top edge; 40px on top of it read as a gap. 32px sides pair better with 24px on top and keep the page close to the sidebar. |
+| Max content width           | 980px (per screen)      | 1040px, same on every screen               | One width, set once in `.hb-page`, instead of per-screen values.                                  |
+| Page title (H1)             | Manrope 26px / 700      | Manrope **28px** / 700                     | Reads better as the only large element on a page without a description.                          |
+| Gap between stacked cards   | ~22px                   | 22px (`.hb-card` margin-bottom)            | unchanged                                                                                        |
+| Header → first card         | ~36px (title + 28px)    | **24px**                                   | The gap was sized for a title plus a description; without a description it was too large.        |
+
+### Page header (`PageHeader`)
+
+Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/700) with an optional **glyph** beside it, optional
+**description**. An action button, when present, sits on the right.
+
+- **Eyebrow:** 11px, weight 700, uppercase, 0.05em tracking, `--hb-text-muted`, 6px above the title. Names the section
+  the page belongs to — every Reference Data screen uses "Reference Data".
+- **Glyph:** 16px, `--hb-text-muted`, 9px right of the title text, vertically centered. Reference Data screens use the
+  stacked-layers glyph `icons/reference-data.svg` (the mock's placeholder reference-data glyph, now a real file).
+- **Description is optional and off by default.** The mock's long explanatory paragraph under the title was dropped on
+  Skill Clusters — the screen explains itself and the paragraph added noise. Add one only when something genuinely
+  non-obvious needs saying. When present: 14.5px, `--hb-text-secondary`, max 480px, 8px below the title.
+- **Spacing:** title block → first card is 24px (`.hb-page-header` margin-bottom). The title's own 8px bottom margin only
+  applies when a description follows it (`h1:last-child` has none).
+- **API:** `new PageHeader("Skill Clusters").eyebrow("Reference Data").icon("icons/reference-data.svg")`. The
+  `(title, description)` and `(title, description, action)` constructors still exist for screens that need them.
+
+### Cards, grids and tables
+
+- A list is a Vaadin `Grid` inside a `.hb-card` (flat, 1px `--hb-border`, 12px radius, 8px 14px padding) — not the
+  mock's hand-built `.hb-table`.
+- **Aura paints a `Grid` with its own surface**, which shows as a grey tint inside a white card. `::part(cell)`
+  background overrides do **not** fix it. Set the three documented properties on `.hb-card vaadin-grid`:
+  `--vaadin-grid-background`, `--vaadin-grid-row-background-color`, `--vaadin-grid-cell-background-color`, all
+  `transparent`.
+- Row actions are tertiary `Button`s ("Edit"; "Remove" with the error variant), not the mock's link-buttons.
+
+### Quick-add row (inline "add one" form above a list)
+
+Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled text field and a primary button.
+
+- Card padding is 18px 20px 12px.
+- **The button is top-aligned**, offset by the label height (`.hb-quick-add-button`, `margin-top: 24px`) so it lines up
+  with the input. Do not bottom-align it: an inline error under the field grows the field and pushes a bottom-aligned
+  button down.
+- **The field reserves the error's room while valid** (`vaadin-text-field:not([invalid])` gets `margin-bottom: 24px`), so
+  showing or hiding the error never moves the card or anything below it. The 24px offset is the label height — change
+  both together if the label font changes.
+- Enter in the field submits, same as the button.
+
+### Accent color
+
+Aura's accent is mapped to the project's indigo in `tokens.css` (`--aura-accent-color-light/-dark: var(--hb-accent)`).
+Without it, primary buttons, tertiary button text and focus rings render in Aura's default blue instead of the Hybrid
+indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`), not the `LUMO_*`/`AURA_*` ones.
+
+### Copy and validation messages
+
+- Names say exactly what they act on: field "New skill cluster name", button "Add skill cluster" — not "Add" or "Add
+  cluster". Field labels use sentence case.
+- Validation is **inline under the field**, one line, and tells the user what to enter with a real example from the
+  org's own data: `Enter a name, e.g. Java + Spring Boot + REST`. Duplicates: `A skill cluster named "X" already
+  exists`. Keep messages short enough not to wrap in the field's width.
+- Toasts are for confirmations, not corrections. An alternative considered and not adopted: disable the add button until
+  the field has text, and keep the inline message only for duplicates.
+
+### Left out of the mock on purpose (Skill Clusters)
+
+- The three trailing callouts ("Open questions", "Data model surfaced here", "Reached from the wizard") are design
+  commentary, not product UI. The open questions are carried in `hackathon-mocks-and-decisions.md` instead.
+- The "Used by" column and the "unused" chips are deferred until the referencing tables exist (squads, panel members,
+  rubrics, problem statements). Until then remove always succeeds; once references exist, removal must be blocked or
+  re-pointed (still an open question).
+- The "Manage skill clusters →" drawer on the wizard steps is built with those wizard screens.
+
 ## Base theme guidance (for the real Vaadin build)
 
 **Base theme: Aura, not Lumo.** Vaadin now points new projects at Aura as its current base theme. This is a pure
@@ -94,7 +176,8 @@ unless told otherwise.
 ## Scope note
 
 **Create Hackathon (step 1)**, the **Hackathons list/home screen**, and the first Reference Data screen (**Skill
-Clusters**) have been explored visually. The other 5 wizard steps and the remaining 5 reference-data/template-library
+Clusters**) have been explored visually; Skill Clusters is now also built in the real app, and its measurements are in
+"Real-build conventions" above. The other 5 wizard steps and the remaining 5 reference-data/template-library
 screens (Venues, Panel Directory, Stage Types, Rubric Templates, Problem Statement Library — all already built
 functionally in the working prototype) have **not** been restyled with this Hybrid recipe yet — that work continues in
 the real Vaadin build now, using this recipe as the spec.

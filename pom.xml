@@ -18,6 +18,7 @@
   <properties>
     <java.version>21</java.version>
     <vaadin.version>25.4.1</vaadin.version>
+    <testcontainers-jooq-codegen.version>0.0.5</testcontainers-jooq-codegen.version>
   </properties>
 
   <dependencies>
@@ -150,6 +151,55 @@
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+      <!-- jOOQ sources are generated from the Flyway migrations, applied to a throwaway Postgres (needs Docker). -->
+      <plugin>
+        <groupId>org.testcontainers</groupId>
+        <artifactId>testcontainers-jooq-codegen-maven-plugin</artifactId>
+        <version>${testcontainers-jooq-codegen.version}</version>
+        <dependencies>
+          <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-postgresql</artifactId>
+            <version>${testcontainers.version}</version>
+          </dependency>
+          <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
+          </dependency>
+        </dependencies>
+        <executions>
+          <execution>
+            <id>generate-jooq-sources</id>
+            <phase>generate-sources</phase>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+            <configuration>
+              <database>
+                <type>POSTGRES</type>
+                <containerImage>postgres:19</containerImage>
+              </database>
+              <flyway>
+                <locations>filesystem:src/main/resources/db/migration</locations>
+              </flyway>
+              <jooq>
+                <generator>
+                  <database>
+                    <includes>.*</includes>
+                    <excludes>flyway_schema_history</excludes>
+                    <inputSchema>public</inputSchema>
+                  </database>
+                  <target>
+                    <packageName>dev.badprogrammer.jooq</packageName>
+                    <directory>target/generated-sources/jooq</directory>
+                  </target>
+                </generator>
+              </jooq>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <groupId>com.vaadin</groupId>

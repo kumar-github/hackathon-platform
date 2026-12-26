@@ -4,7 +4,7 @@
     width: 100%;
     max-width: 1040px;
     margin: 0;
-    padding: 40px 40px 56px;
+    padding: 24px 32px 56px;
 }
 
 /* PageHeader */
@@ -13,10 +13,22 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 20px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
+}
+
+.hb-page-header .hb-eyebrow {
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--hb-text-muted);
 }
 
 .hb-page-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     margin: 0 0 8px;
     font-family: var(--hb-font-heading);
     font-size: 28px;
@@ -25,10 +37,52 @@
     color: var(--hb-text);
 }
 
+.hb-page-header h1:last-child {
+    margin-bottom: 0;
+}
+
+.hb-page-header h1 vaadin-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--hb-text-muted);
+}
+
 .hb-page-header p {
     margin: 0;
     max-width: 480px;
     font-size: 14.5px;
     line-height: 1.6;
     color: var(--hb-text-secondary);
+}
+
+/* Flat bordered card, the container of every list and form block */
+.hb-card {
+    box-sizing: border-box;
+    margin-bottom: 22px;
+    background: var(--hb-surface);
+    border: 1px solid var(--hb-border);
+    border-radius: 12px;
+    padding: 8px 14px;
+}
+
+.hb-card.hb-quick-add {
+    padding: 18px 20px 12px;
+}
+
+/* Reserve the error message's room, so showing it doesn't push the cards below down */
+.hb-quick-add vaadin-text-field:not([invalid]) {
+    margin-bottom: 24px;
+}
+
+/* Lines the button up with the input, below the field's label */
+.hb-quick-add-button {
+    margin-top: 24px;
+}
+
+.hb-card vaadin-grid {
+    border: none;
+    /* Aura paints the grid with its own surface; inside a card it should show the card's white */
+    --vaadin-grid-background: transparent;
+    --vaadin-grid-row-background-color: transparent;
+    --vaadin-grid-cell-background-color: transparent;
 }

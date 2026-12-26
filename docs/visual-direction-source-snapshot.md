@@ -1,5 +1,10 @@
 # Admin Visual Direction — Source Snapshot (current state only)
 
+> **Superseded in places (2026-12-26):** this snapshot is the original mock markup and is kept as-is. The real build
+> deliberately differs on page padding, header anatomy and spacing, grid/card treatment, the quick-add row, accent
+> mapping, copy and validation messages. Where this file and `visual-direction-reference.md` § "Real-build conventions"
+> disagree, **that section wins**.
+
 **Why this doc exists:** `visual-direction-reference.md` records the decisions and the recipe in words; this doc is the
 actual markup for the **current, settled** boards only, embedded as text so the design survives independently of the
 live claude.ai Project artifact it came from. This is the exact, working, visually-verified state of all 3 current
