@@ -8,7 +8,9 @@ import jakarta.persistence.Table;
 
 import org.jspecify.annotations.Nullable;
 
-/** Write-side aggregate. Never handed to a view: reads go through {@link SkillClusterRow}. */
+/**
+ * Write-side aggregate. Never handed to a view: reads go through {@link SkillClusterRow}.
+ */
 @Entity
 @Table(name = "skill_cluster")
 class SkillCluster {

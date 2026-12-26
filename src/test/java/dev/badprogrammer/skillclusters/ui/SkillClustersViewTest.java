@@ -1,12 +1,12 @@
 package dev.badprogrammer.skillclusters.ui;
 
 import com.vaadin.browserless.BrowserlessApplicationContext;
-import java.util.List;
-import java.util.stream.IntStream;
-
 import com.vaadin.browserless.BrowserlessUIContext;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialogLocator;
 import com.vaadin.flow.component.grid.GridLocator;
+
+import java.util.List;
+import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

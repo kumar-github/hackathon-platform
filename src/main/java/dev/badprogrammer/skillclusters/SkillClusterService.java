@@ -9,17 +9,27 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static dev.badprogrammer.jooq.tables.SkillCluster.SKILL_CLUSTER;
 
-/** Reads through jOOQ, writes through JPA. */
+/**
+ * Reads through jOOQ, writes through JPA.
+ */
 @Service
 @Transactional
 public class SkillClusterService {
 
     private final SkillClusterRepository repository;
-    private final DSLContext dsl;
+    private final DSLContext             dsl;
 
     SkillClusterService(SkillClusterRepository repository, DSLContext dsl) {
         this.repository = repository;
-        this.dsl = dsl;
+        this.dsl        = dsl;
+    }
+
+    private static String requireName(String name) {
+        String trimmed = name.strip();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException("A skill cluster needs a name");
+        }
+        return trimmed;
     }
 
     @Transactional(readOnly = true)
@@ -30,7 +40,9 @@ public class SkillClusterService {
                   .fetch(r -> new SkillClusterRow(r.get(SKILL_CLUSTER.ID), r.get(SKILL_CLUSTER.NAME)));
     }
 
-    /** @throws DuplicateSkillClusterNameException if the name is taken, ignoring case */
+    /**
+     * @throws DuplicateSkillClusterNameException if the name is taken, ignoring case
+     */
     public void add(String name) {
         String trimmed = requireName(name);
         if (repository.existsByNameIgnoreCase(trimmed)) {
@@ -39,7 +51,9 @@ public class SkillClusterService {
         save(new SkillCluster(trimmed), trimmed);
     }
 
-    /** @throws DuplicateSkillClusterNameException if another cluster has the name, ignoring case */
+    /**
+     * @throws DuplicateSkillClusterNameException if another cluster has the name, ignoring case
+     */
     public void rename(long id, String name) {
         String trimmed = requireName(name);
         if (repository.existsByNameIgnoreCaseAndIdNot(trimmed, id)) {
@@ -51,7 +65,9 @@ public class SkillClusterService {
         repository.flush();
     }
 
-    /** Removing a cluster that no longer exists is a no-op. */
+    /**
+     * Removing a cluster that no longer exists is a no-op.
+     */
     public void remove(long id) {
         repository.deleteById(id);
         repository.flush();
@@ -64,13 +80,5 @@ public class SkillClusterService {
             // Lost a race with a concurrent add of the same name: the unique index is the backstop.
             throw new DuplicateSkillClusterNameException(name);
         }
-    }
-
-    private static String requireName(String name) {
-        String trimmed = name.strip();
-        if (trimmed.isEmpty()) {
-            throw new IllegalArgumentException("A skill cluster needs a name");
-        }
-        return trimmed;
     }
 }

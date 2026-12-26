@@ -1255,9 +1255,10 @@ every icon, no layout shift. Published (version `1798109601-c773`). **Status: bu
     reports, and isn't caused by anything in `styles.css`'s own `font-weight`/`font-family` rules — check Aura's
     smoothing default first if this recurs on a different screen.
 
-41. **First real reference-data screen (Skill Clusters) built; deviations from the mocks recorded as the new standard
-    (2026-12-26).** The screen was built in Vaadin, reviewed in the running app and adjusted over several rounds. The
-    mocks and `visual-direction-source-snapshot.md` stay as the original reference, but **`visual-direction-reference.md`
+41. **First real reference-data screen (Skill Clusters) built; deviations from the mocks recorded as the new standard (
+    2026-12-26).** The screen was built in Vaadin, reviewed in the running app and adjusted over several rounds. The
+    mocks and `visual-direction-source-snapshot.md` stay as the original reference, but
+    **`visual-direction-reference.md`
     § "Real-build conventions" now wins wherever they differ**, so later screens don't redo these corrections. What
     changed and why: (1) page padding 40/40/56 → **24/32/56** — the top bar already separates the page, 40px read as a
     gap; (2) header gets an optional muted **eyebrow** ("Reference Data") and a 16px **glyph** beside the title, both

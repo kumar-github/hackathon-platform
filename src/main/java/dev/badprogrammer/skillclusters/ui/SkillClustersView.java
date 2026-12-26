@@ -21,23 +21,25 @@ import dev.badprogrammer.skillclusters.DuplicateSkillClusterNameException;
 import dev.badprogrammer.skillclusters.SkillClusterRow;
 import dev.badprogrammer.skillclusters.SkillClusterService;
 
-/** The org's shared skill taxonomy: quick-add row above a list with rename and remove. */
+/**
+ * The org's shared skill taxonomy: quick-add row above a list with rename and remove.
+ */
 @Route("skill-clusters")
 @PageTitle("Skill Clusters")
 public class SkillClustersView extends Div {
 
     private static final String NAME_REQUIRED = "Enter a name, e.g. Java + Spring Boot + REST";
 
-    private final SkillClusterService service;
-    private final TextField newName = new TextField("New skill cluster name");
-    private final Grid<SkillClusterRow> grid = new Grid<>();
+    private final SkillClusterService   service;
+    private final TextField             newName = new TextField("New skill cluster name");
+    private final Grid<SkillClusterRow> grid    = new Grid<>();
 
     SkillClustersView(SkillClusterService service) {
         this.service = service;
         addClassName("hb-page");
 
         add(new PageHeader("Skill Clusters").eyebrow("Reference Data")
-                                          .icon("icons/reference-data.svg"));
+                                            .icon("icons/reference-data.svg"));
         add(createQuickAdd(), createGrid());
         refresh();
     }
@@ -111,8 +113,8 @@ public class SkillClustersView extends Div {
     }
 
     private void openRenameDialog(SkillClusterRow row) {
-        Dialog dialog = new Dialog("Rename skill cluster");
-        TextField name = new TextField("Name");
+        Dialog    dialog = new Dialog("Rename skill cluster");
+        TextField name   = new TextField("Name");
         name.addClassName("hb-reserve-error");
         name.setValue(row.name());
         name.setWidth("24em");

@@ -82,18 +82,18 @@ in `visual-direction-source-snapshot.md`** (which stays as the original referenc
 
 ### Page frame
 
-| Thing                       | Mocks / snapshot        | Real build                                 | Why                                                                                              |
-|-----------------------------|-------------------------|--------------------------------------------|--------------------------------------------------------------------------------------------------|
-| Page padding (`.hb-page`)   | 40px 40px 56px          | **24px 32px 56px** (top / sides / bottom)  | The sticky top bar already separates the page from the top edge; 40px on top of it read as a gap. 32px sides pair better with 24px on top and keep the page close to the sidebar. |
-| Max content width           | 980px (per screen)      | 1040px, same on every screen               | One width, set once in `.hb-page`, instead of per-screen values.                                  |
-| Page title (H1)             | Manrope 26px / 700      | Manrope **28px** / 700                     | Reads better as the only large element on a page without a description.                          |
-| Gap between stacked cards   | ~22px                   | 22px (`.hb-card` margin-bottom)            | unchanged                                                                                        |
-| Header → first card         | ~36px (title + 28px)    | **24px**                                   | The gap was sized for a title plus a description; without a description it was too large.        |
+| Thing                     | Mocks / snapshot     | Real build                                | Why                                                                                                                                                                               |
+|---------------------------|----------------------|-------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Page padding (`.hb-page`) | 40px 40px 56px       | **24px 32px 56px** (top / sides / bottom) | The sticky top bar already separates the page from the top edge; 40px on top of it read as a gap. 32px sides pair better with 24px on top and keep the page close to the sidebar. |
+| Max content width         | 980px (per screen)   | 1040px, same on every screen              | One width, set once in `.hb-page`, instead of per-screen values.                                                                                                                  |
+| Page title (H1)           | Manrope 26px / 700   | Manrope **28px** / 700                    | Reads better as the only large element on a page without a description.                                                                                                           |
+| Gap between stacked cards | ~22px                | 22px (`.hb-card` margin-bottom)           | unchanged                                                                                                                                                                         |
+| Header → first card       | ~36px (title + 28px) | **24px**                                  | The gap was sized for a title plus a description; without a description it was too large.                                                                                         |
 
 ### Page header (`PageHeader`)
 
-Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/700) with an optional **glyph** beside it, optional
-**description**. An action button, when present, sits on the right.
+Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/700) with an optional **glyph** beside it,
+optional **description**. An action button, when present, sits on the right.
 
 - **Eyebrow:** 11px, weight 700, uppercase, 0.05em tracking, `--hb-text-muted`, 6px above the title. Names the section
   the page belongs to — every Reference Data screen uses "Reference Data".
@@ -102,7 +102,8 @@ Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/700) wit
 - **Description is optional and off by default.** The mock's long explanatory paragraph under the title was dropped on
   Skill Clusters — the screen explains itself and the paragraph added noise. Add one only when something genuinely
   non-obvious needs saying. When present: 14.5px, `--hb-text-secondary`, max 480px, 8px below the title.
-- **Spacing:** title block → first card is 24px (`.hb-page-header` margin-bottom). The title's own 8px bottom margin only
+- **Spacing:** title block → first card is 24px (`.hb-page-header` margin-bottom). The title's own 8px bottom margin
+  only
   applies when a description follows it (`h1:last-child` has none).
 - **API:** `new PageHeader("Skill Clusters").eyebrow("Reference Data").icon("icons/reference-data.svg")`. The
   `(title, description)` and `(title, description, action)` constructors still exist for screens that need them.
@@ -115,32 +116,41 @@ Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/700) wit
   background overrides do **not** fix it. Set the three documented properties on `.hb-card vaadin-grid`:
   `--vaadin-grid-background`, `--vaadin-grid-row-background-color`, `--vaadin-grid-cell-background-color`, all
   `transparent`.
-- Row actions are tertiary `Button`s ("Rename" where the only editable thing is the name, "Edit" where there are more fields; "Remove" with the error variant), not the mock's link-buttons.
+- Row actions are tertiary `Button`s ("Rename" where the only editable thing is the name, "Edit" where there are more
+  fields; "Remove" with the error variant), not the mock's link-buttons.
 
 ### Quick-add row (inline "add one" form above a list)
 
 Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled text field and a primary button.
 
-- Card padding is 16px 20px 12px (a notch less vertically than at the sides; the label line adds its own air above the text).
+- Card padding is 16px 20px 12px (a notch less vertically than at the sides; the label line adds its own air above the
+  text).
 - **The button is top-aligned**, offset by the label height (`.hb-quick-add-button`, `margin-top: 24px`) so it lines up
   with the input. Do not bottom-align it: an inline error under the field grows the field and pushes a bottom-aligned
   button down.
-- **The field reserves the error's room while valid** (the `hb-reserve-error` class, `base.css`: `margin-bottom: 23px` while not `[invalid]` — the error line's 16px glyph + 4px gap + 3px extra), so
-  showing or hiding the error never moves the card or anything below it. The button's 24px offset is the label height — change
+- **The field reserves the error's room while valid** (the `hb-reserve-error` class, `base.css`: `margin-bottom: 23px`
+  while not `[invalid]` — the error line's 16px glyph + 4px gap + 3px extra), so
+  showing or hiding the error never moves the card or anything below it. The button's 24px offset is the label height —
+  change
   it if the label font changes; the 23px reserve must equal the error message's height (see below).
-- **Error glyph alignment (global, in `base.css`):** Aura sizes the warning glyph as `1lh` and aligns it to the top of the
+- **Error glyph alignment (global, in `base.css`):** Aura sizes the warning glyph as `1lh` and aligns it to the top of
+  the
   message line, against the field, with the text baseline below the glyph's bottom edge. The rule on every field's
   `::part(error-message)` fixes the glyph at 16px, sets `align-items: flex-end` and a 13px `line-height` so the text
   baseline meets the glyph's bottom line, and adds 3px of top margin so the glyph sits slightly below the field. It
   applies to fields in dialogs and any future form automatically. The message is 23px tall (16px glyph + 4px field gap +
   3px). To stop an error from resizing its container, add the `hb-reserve-error` class to the field: the quick-add
   field and the fields in dialogs (e.g. the rename dialog) use it. Fields in a layout that may grow don't need it.
-- **Confirm dialogs:** `base.css` zeroes `--vaadin-focus-ring-width` on a `ConfirmDialog`'s confirm button. Vaadin focuses it
+- **Confirm dialogs:** `base.css` zeroes `--vaadin-focus-ring-width` on a `ConfirmDialog`'s confirm button. Vaadin
+  focuses it
   on open and shows the ring even after a mouse click, which looks wrong on the red button. Cancel and all other buttons
   keep their keyboard focus ring.
-- **Row action buttons:** give Rename/Edit/Remove-style tertiary buttons in a grid row the `hb-row-action` class (`base.css` zeroes
-  `--vaadin-focus-ring-width`), so closing their dialog with Escape doesn't leave a ring on the row. Also give the actions column
-  `setPartNameGenerator(row -> "row-actions")`: `base.css` hides the grid cell's focus box for that part, so Escape doesn't draw
+- **Row action buttons:** give Rename/Edit/Remove-style tertiary buttons in a grid row the `hb-row-action` class
+  (`base.css` zeroes
+  `--vaadin-focus-ring-width`), so closing their dialog with Escape doesn't leave a ring on the row. Also give the
+  actions column
+  `setPartNameGenerator(row -> "row-actions")`: `base.css` hides the grid cell's focus box for that part, so Escape
+  doesn't draw
   one box around both buttons. Data cells keep the grid's cell focus ring.
 - Enter in the field submits, same as the button.
 

@@ -12,7 +12,7 @@ import com.vaadin.flow.component.icon.SvgIcon;
 public class PageHeader extends Div {
 
     private final Div text = new Div();
-    private final H1 title;
+    private final H1  title;
 
     public PageHeader(String title) {
         addClassName("hb-page-header");
@@ -31,7 +31,9 @@ public class PageHeader extends Div {
         add(action);
     }
 
-    /** A small muted label above the title that names the section the page belongs to. */
+    /**
+     * A small muted label above the title that names the section the page belongs to.
+     */
     public PageHeader eyebrow(String eyebrow) {
         Div label = new Div(eyebrow);
         label.addClassName("hb-eyebrow");
@@ -39,7 +41,9 @@ public class PageHeader extends Div {
         return this;
     }
 
-    /** A small muted glyph beside the title, from an SVG under the web root, such as {@code icons/x.svg}. */
+    /**
+     * A small muted glyph beside the title, from an SVG under the web root, such as {@code icons/x.svg}.
+     */
     public PageHeader icon(String svgPath) {
         title.add(new SvgIcon(svgPath));
         return this;
