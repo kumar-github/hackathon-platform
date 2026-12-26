@@ -82,13 +82,13 @@ public class SkillClustersView extends Div {
     }
 
     private HorizontalLayout createActions(SkillClusterRow row) {
-        Button edit = new Button("Edit", e -> openRenameDialog(row));
-        edit.addThemeVariants(ButtonVariant.TERTIARY);
+        Button rename = new Button("Rename", e -> openRenameDialog(row));
+        rename.addThemeVariants(ButtonVariant.TERTIARY);
         Button remove = new Button("Remove", e -> confirmRemove(row));
         remove.addThemeVariants(ButtonVariant.TERTIARY, ButtonVariant.ERROR);
-        edit.addClassName("hb-row-action");
+        rename.addClassName("hb-row-action");
         remove.addClassName("hb-row-action");
-        return new HorizontalLayout(edit, remove);
+        return new HorizontalLayout(rename, remove);
     }
 
     private void addCluster() {

@@ -66,6 +66,19 @@ The Skill Clusters screen is the reference implementation. Each later reference-
 - **Feature layout:** `<feature>` (package-private entity + repository, public service, public read record) and
   `<feature>.ui` (views); a migration per schema change in `db/migration`; a service test and a browserless view test.
   Details in `docs/architecture-proposal.md` § 1a.
+- **Naming:**
+    - **Packages:** lowercase, no underscores. A reference-data package is the plural of what it manages
+      (`skillclusters`, `venues`, `stagetypes`); platform modules are named for the capability (`identity`, `scoring`).
+    - **Entity, repository, service:** singular, named for the entity (`SkillCluster`, `SkillClusterRepository`,
+      `SkillClusterService`); the read record is `<Entity>Row`.
+    - **Views:** the screen title as shown in the sidebar and `@PageTitle`, spaces removed, plus `View`
+      (`SkillClustersView`, `PanelDirectoryView`, `ProblemStatementLibraryView`). Don't pluralize or singularize to
+      match the package: the label decides, so class name and sidebar label can't drift apart.
+    - **Routes:** the same title in kebab-case (`skill-clusters`, `panel-directory`).
+    - **A view lives in its feature's `ui` sub-package.** The remaining placeholder views in `base/ui` move there when
+      their screen is built.
+    - **Row actions:** "Rename" when the name is the only editable field, "Edit" when the record has more fields;
+      "Remove" for delete.
 - **Builds need Docker running** — jOOQ code generation starts a throwaway `postgres:19` at `generate-sources`.
 - **Dev loop:** use `.vaadin/vaadin-dev` (see the `vaadin-devloop` skill) rather than `spring-boot:run`; CSS applies in
   place, but a Java change that adds a method or field restarts the app.

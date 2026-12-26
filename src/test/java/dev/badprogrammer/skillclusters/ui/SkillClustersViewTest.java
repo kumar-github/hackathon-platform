@@ -102,7 +102,7 @@ class SkillClustersViewTest {
              .withText("Add skill cluster")
              .click();
 
-        clickOnRow("Go + gRPC", "Edit");
+        clickOnRow("Go + gRPC", "Rename");
         admin.findTextField()
              .withLabel("Name")
              .setValue("Go + gRPC + Docker");
@@ -121,7 +121,7 @@ class SkillClustersViewTest {
 
     @Test
     void admin_who_renames_to_another_clusters_name_is_told_it_exists() {
-        clickOnRow("C# + Angular", "Edit");
+        clickOnRow("C# + Angular", "Rename");
         admin.findTextField()
              .withLabel("Name")
              .setValue("java + sql");
@@ -140,7 +140,7 @@ class SkillClustersViewTest {
     void admin_who_cancels_a_rename_changes_nothing() {
         List<String> before = clusterNames();
 
-        clickOnRow("Java + SQL", "Edit");
+        clickOnRow("Java + SQL", "Rename");
         admin.findTextField()
              .withLabel("Name")
              .setValue("Something else");

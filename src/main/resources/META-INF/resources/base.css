@@ -56,7 +56,7 @@ vaadin-confirm-dialog > vaadin-button[slot='confirm-button'] {
 }
 
 /*
- * Row action buttons (Edit, Remove) open a dialog and get focus back when it closes. Vaadin shows the focus ring on
+ * Row action buttons (Rename, Remove) open a dialog and get focus back when it closes. Vaadin shows the focus ring on
  * that restored focus after Escape, which looks like a stray highlight on a text button. Zero the ring width on these
  * buttons only.
  */

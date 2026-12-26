@@ -115,7 +115,7 @@ Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/700) wit
   background overrides do **not** fix it. Set the three documented properties on `.hb-card vaadin-grid`:
   `--vaadin-grid-background`, `--vaadin-grid-row-background-color`, `--vaadin-grid-cell-background-color`, all
   `transparent`.
-- Row actions are tertiary `Button`s ("Edit"; "Remove" with the error variant), not the mock's link-buttons.
+- Row actions are tertiary `Button`s ("Rename" where the only editable thing is the name, "Edit" where there are more fields; "Remove" with the error variant), not the mock's link-buttons.
 
 ### Quick-add row (inline "add one" form above a list)
 
@@ -138,7 +138,7 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
 - **Confirm dialogs:** `base.css` zeroes `--vaadin-focus-ring-width` on a `ConfirmDialog`'s confirm button. Vaadin focuses it
   on open and shows the ring even after a mouse click, which looks wrong on the red button. Cancel and all other buttons
   keep their keyboard focus ring.
-- **Row action buttons:** give Edit/Remove-style tertiary buttons in a grid row the `hb-row-action` class (`base.css` zeroes
+- **Row action buttons:** give Rename/Edit/Remove-style tertiary buttons in a grid row the `hb-row-action` class (`base.css` zeroes
   `--vaadin-focus-ring-width`), so closing their dialog with Escape doesn't leave a ring on the row. Also give the actions column
   `setPartNameGenerator(row -> "row-actions")`: `base.css` hides the grid cell's focus box for that part, so Escape doesn't draw
   one box around both buttons. Data cells keep the grid's cell focus ring.
