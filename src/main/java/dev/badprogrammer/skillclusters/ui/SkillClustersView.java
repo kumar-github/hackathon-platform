@@ -10,6 +10,7 @@ import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
@@ -153,7 +154,8 @@ public class SkillClustersView extends Div {
         dialog.setConfirmButtonTheme("error primary");
         dialog.addConfirmListener(e -> {
             service.remove(row.id());
-            Notification.show("Removed " + row.name());
+            Notification.show("Removed " + row.name(), 5000, Notification.Position.TOP_END)
+                        .addThemeVariants(NotificationVariant.SUCCESS);
             refresh();
         });
         dialog.open();

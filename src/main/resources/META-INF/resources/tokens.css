@@ -15,4 +15,7 @@ html {
     /* Aura's accent drives primary buttons, tertiary button text and focus rings */
     --aura-accent-color-light: var(--hb-accent);
     --aura-accent-color-dark: var(--hb-accent);
+
+    /* Notifications use a dark scheme, so they stand out against the light UI */
+    --aura-notification-color-scheme: dark;
 }
