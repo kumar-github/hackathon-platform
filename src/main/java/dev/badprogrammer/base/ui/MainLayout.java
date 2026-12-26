@@ -1,80 +1,76 @@
 package dev.badprogrammer.base.ui;
 
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.applayout.AppLayout;
-import com.vaadin.flow.component.avatar.Avatar;
-import com.vaadin.flow.component.avatar.AvatarVariant;
+import com.vaadin.flow.component.applayout.DrawerToggle;
+import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.SvgIcon;
-import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.Scroller;
-import com.vaadin.flow.component.orderedlayout.ScrollerVariant;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.Layout;
-import com.vaadin.flow.server.menu.MenuConfiguration;
-import com.vaadin.flow.server.menu.MenuEntry;
 
+import dev.badprogrammer.hackathoncore.ui.HackathonsView;
+
+/**
+ * The shared shell of every view: the sidebar navigation and the sticky top bar.
+ */
 @Layout
 public final class MainLayout extends AppLayout {
 
     MainLayout() {
         setPrimarySection(Section.DRAWER);
-        addToDrawer(createApplicationHeader(), createApplicationDrawer(), createApplicationFooter());
+        addClassName("hb-shell");
+        addToDrawer(createBrand(), createHomeNav(), createReferenceDataNav());
+        addToNavbar(new DrawerToggle(), createIdentityBadge());
     }
 
-    private Component createApplicationHeader() {
-        // TODO Replace with real application logo and name
-        var appLogo = new Avatar("My Application");
-        appLogo.addClassName("app-logo");
-        appLogo.addThemeVariants(AvatarVariant.AURA_FILLED, AvatarVariant.XSMALL);
-
-        var appName = new Span("My Application");
-        appName.addClassName("app-name");
-
-        var header = new HorizontalLayout(appLogo, appName);
-        header.setAlignItems(FlexComponent.Alignment.CENTER);
-        header.setPadding(true);
-        return header;
+    private static SvgIcon icon(String name) {
+        return new SvgIcon("icons/nav/" + name + ".svg");
     }
 
-    private Component createApplicationDrawer() {
-        var scroller = new Scroller(createSideNav());
-        scroller.addThemeVariants(ScrollerVariant.OVERFLOW_INDICATORS);
-        return scroller;
+    /**
+     * An icon with the clone badge that marks a clone-then-edit template library.
+     */
+    private static Component templateIcon(String name) {
+        var badge = new Span(icon("clone"));
+        badge.addClassName("hb-clonebadge");
+        var wrapper = new Div(icon(name), badge);
+        wrapper.addClassName("hb-navicowrap");
+        return wrapper;
     }
 
-    private Component createApplicationFooter() {
-        var footer = new VerticalLayout(new Span("Made with ❤️ with Vaadin"));
-        footer.setAlignItems(FlexComponent.Alignment.CENTER);
-        footer.addClassName("app-footer");
-        return footer;
+    private Component createBrand() {
+        var mark = new Span("H");
+        mark.addClassName("hb-brandmark");
+        var brand = new Div(mark, new Span("Hackathon Platform"));
+        brand.addClassName("hb-brand");
+        return brand;
     }
 
-    private SideNav createSideNav() {
+    private SideNav createHomeNav() {
         var nav = new SideNav();
-        nav.setMinWidth(200, Unit.PIXELS);
-        MenuConfiguration.getMenuEntries()
-                         .forEach(entry -> nav.addItem(createSideNavItem(entry)));
+        nav.addItem(new SideNavItem("Hackathons", HackathonsView.class, icon("hackathons")));
         return nav;
     }
 
-    private SideNavItem createSideNavItem(MenuEntry menuEntry) {
-        if (menuEntry.icon() != null) {
-            Component icon = null;
-            if (menuEntry.icon()
-                         .contains(".svg")) {
-                icon = new SvgIcon(menuEntry.icon());
-            } else {
-                icon = new Icon(menuEntry.icon());
-            }
-            return new SideNavItem(menuEntry.title(), menuEntry.menuClass(), icon);
-        } else {
-            return new SideNavItem(menuEntry.title(), menuEntry.menuClass());
-        }
+    private SideNav createReferenceDataNav() {
+        var nav = new SideNav("Reference Data");
+        nav.addItem(new SideNavItem("Skill Clusters", SkillClustersView.class, icon("skill-clusters")),
+                    new SideNavItem("Venues", VenuesView.class, icon("venues")),
+                    new SideNavItem("Panel Directory", PanelDirectoryView.class, icon("panel-directory")),
+                    new SideNavItem("Stage Types", StageTypesView.class, icon("stage-types")),
+                    new SideNavItem("Rubric Templates", RubricTemplatesView.class, templateIcon("rubric-templates")),
+                    new SideNavItem("Problem Statement Library", ProblemStatementLibraryView.class,
+                                    templateIcon("problem-statement-library")));
+        return nav;
+    }
+
+    private Component createIdentityBadge() {
+        var dot = new Span();
+        dot.addClassName("hb-identity-dot");
+        var badge = new Div(dot, new Span("Admin"));
+        badge.addClassName("hb-identity");
+        return badge;
     }
 }

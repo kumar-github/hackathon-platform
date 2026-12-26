@@ -54,9 +54,17 @@ this after the `taskGrid.addColumn(...)` block:
 
 ```java
 taskGrid.addItemClickListener(event ->
-    Notification.show("Due: " + Optional.ofNullable(event.getItem().getDueDate())
-        .map(LocalDate::toString)
-        .orElse("no due date")));
+        Notification.
+
+show("Due: "+Optional.ofNullable(event.getItem().
+
+getDueDate())
+        .
+
+map(LocalDate::toString)
+        .
+
+orElse("no due date")));
 ```
 
 Add the import: `import java.time.LocalDate;`
