@@ -1,25 +1,31 @@
 # Hackathon Platform — Initial Architecture Proposal
 
-Status: draft for discussion, v1.10 (2026-12-26) — adds sections 1a (tech stack finalized, 2026-12-25), 1b (REST API &
-Spring Security shape reserved, 2026-12-26), 1c (fully separate UI/API processes considered and rejected, 2026-12-26),
-and 1d (Dockerfile for production, compose.yaml for local dev only, 2026-12-26) since v1.8. The admin UI's visual
-direction is now confirmed: Frost ("Bad Programmer") was evaluated and did not suit this app; the "Hybrid" system from
-the dedicated visual-direction artifact (see `claude/visual-direction-reference.md`) is the design system going forward,
-final unless the user says otherwise. Section 2 below updated accordingly. Carried over from the prior round: the
-working prototype implements the full 6-step Admin wizard end to end, including `PanelAssignment` (many-to-many
-panel↔squad, honoring the derived remote-capable requirement, with reassignment/swap audit-logged to `AuditLog` per the
-already-confirmed core decision). This round also split `StageType` out as its own reference-data entity (name,
-is_scored), reusable across hackathons like `SkillCluster`, rather than a hardcoded enum on `Stage` — `is_scored` is
-what now decides whether a stage counts toward the hackathon's weighted score and needs a rubric, replacing a hardcoded
-list of "which stage types are scored" that used to live in code. Carried over from the prior round: squad lead dropped
-from scope, roster re-upload is merge/upsert by email, stage- and rubric-weight totals are structurally enforced at
-100%, unplaced auto-assign candidates stop-and-flag, per-candidate stage scores roll up to a squad ranking by averaging,
-problem-statement pool is shared/first-come across squads in a cluster, and a statement locks once any squad has picked
-it. Carried over from before that: `Institution` is dropped as a separate entity (merged into `Venue`), `Submission`
-gains a design-stage-only review/retry loop, `ScoreEntry` gains per-entry notes, `AIReview` is restructured around what
-panel members actually need and may now seed a draft `ScoreEntry` for a human to confirm, `Candidate` gains a final
-selection decision, and a new `PanelDiscussionMeeting` entity covers remote sessions (see
-`claude/hackathon-mocks-and-decisions.md` for the full discussion log).
+Status: draft for discussion, v1.13 (2026-12-28) — reconciles this doc with the user's own local working copy by
+restoring three items that had dropped out of this project doc though already decided: the reference-data module-split
+(Section 1's modules list), the "wired in the first vertical slice" build conventions (Section 1a), and `SkillCluster`'s
+full column/constraint/migration detail (Section 3). Also updates section 1e: `open-java-format` evaluated and rejected
+(no chain-alignment option, non-configurable by design); IntelliJ's own built-in Java formatter adopted instead for
+stream/method-chain alignment, with a CI-enforcement gap flagged as open. `mise` still noted, not yet adopted. Carried
+from v1.11/v1.10: sections 1a (tech stack finalized, 2026-12-25), 1b (REST API & Spring Security shape reserved,
+2026-12-26), 1c (fully separate UI/API processes considered and rejected, 2026-12-26), and 1d (Dockerfile for
+production, compose.yaml for local dev only, 2026-12-26). The admin UI's visual direction is now confirmed: Frost ("Bad
+Programmer") was evaluated and did not suit this app; the "Hybrid" system from the dedicated visual-direction artifact
+(see `claude/visual-direction-reference.md`) is the design system going forward, final unless the user says otherwise.
+Section 2 below updated accordingly. Carried over from the prior round: the working prototype implements the full 6-step
+Admin wizard end to end, including `PanelAssignment` (many-to-many panel↔squad, honoring the derived remote-capable
+requirement, with reassignment/swap audit-logged to `AuditLog` per the already-confirmed core decision). This round also
+split `StageType` out as its own reference-data entity (name, is_scored), reusable across hackathons like
+`SkillCluster`, rather than a hardcoded enum on `Stage` — `is_scored` is what now decides whether a stage counts toward
+the hackathon's weighted score and needs a rubric, replacing a hardcoded list of "which stage types are scored" that
+used to live in code. Carried over from the prior round: squad lead dropped from scope, roster re-upload is merge/upsert
+by email, stage- and rubric-weight totals are structurally enforced at 100%, unplaced auto-assign candidates
+stop-and-flag, per-candidate stage scores roll up to a squad ranking by averaging, problem-statement pool is
+shared/first-come across squads in a cluster, and a statement locks once any squad has picked it. Carried over from
+before that: `Institution` is dropped as a separate entity (merged into `Venue`), `Submission` gains a design-stage-only
+review/retry loop, `ScoreEntry` gains per-entry notes, `AIReview` is restructured around what panel members actually
+need and may now seed a draft `ScoreEntry` for a human to confirm, `Candidate` gains a final selection decision, and a
+new `PanelDiscussionMeeting` entity covers remote sessions (see `claude/hackathon-mocks-and-decisions.md` for the full
+discussion log).
 
 ## 1. Shape of the system
 
@@ -126,9 +132,9 @@ beans, ordered):
 @Order(0)
 SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
     http.securityMatcher("/api/**")
-        .sessionManagement(c -> c.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .authorizeHttpRequests(auth -> auth.requestMatchers("/api/v1/**")
-                                           .authenticated());
+            .sessionManagement(c -> c.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(auth -> auth
+                    .requestMatchers("/api/v1/**").authenticated());
     // token/API-key auth filter goes here — not session + CSRF
     return http.build();
 }
@@ -137,9 +143,8 @@ SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
 @Order(1)
 SecurityFilterChain vaadinFilterChain(HttpSecurity http) throws Exception {
     return http.with(VaadinSecurityConfigurer.vaadin(), c -> {
-                   c.loginView(LoginView.class);
-               })
-               .build();
+        c.loginView(LoginView.class);
+    }).build();
 }
 ```
 
@@ -262,6 +267,54 @@ for, no extra config needed.
 - Not adopted now, and not needed for this app's scale: using `compose.yaml` to orchestrate app+db together as a
   deployment mechanism (relevant only for a non-Kubernetes deploy target, which isn't the current plan).
 
+## 1e. Dev tooling — formatter decided, `mise` still pending (2026-12-28)
+
+**`open-java-format` (https://openjavaformat.dev) — evaluated, rejected.** Deterministic, zero-config Java formatter
+(120-char lines, matches palantir-java-format 2.98.0 conventions), with a Maven `check` goal and an IntelliJ plugin.
+Rejected specifically because it breaks a long method/stream chain one call per line at a single fixed indent, with no
+option to align the dots in a column — confirmed both from the tool's own docs ("no line-length setting, no indentation
+setting and no per-team dialect... one style, nothing to tune") and from a real formatted sample, which showed
+`.filter(...)`/`.map(...)`/`.collect(...)` each flush at one indent level, not aligned under the receiver's dot. No
+suppression/off-on mechanism was checked before moving on, since the non-configurable design made that moot for routine
+use.
+
+**Decision: use IntelliJ's own built-in Java formatter instead**, specifically for dot-aligned chains. Settings →
+Editor → Code Style → Java → Wrapping and Braces → **Chained method calls: "Wrap always"**, plus **"Align when
+multiline"** ticked — this reformats a stream chain to:
+
+```java
+people.stream()
+      .
+
+filter(person ->person.
+
+getAge() >30)
+        .
+
+map(person ->person.
+
+getName())
+        .
+
+collect(Collectors.toList());
+```
+
+This setting applies to constructor-builder chains too, not just plain method chains.
+
+**Open item — CI enforcement gap.** IntelliJ's formatter only runs inside the IDE (reformat shortcut), unlike
+`open-java-format`'s Maven `check` goal, which was command-line/CI-runnable. There is currently no build-level guarantee
+that committed code matches this style. Two directions, undecided: (a) export the IntelliJ code style as an
+`.editorconfig` and find/accept a CI formatter that honors it, or (b) accept CI as lint-only (no auto-reformat),
+trusting the IDE setting plus code review. Revisit once the first vertical slice exists and this starts mattering in
+practice, not before.
+
+**`mise` (https://mise.jdx.dev) — still noted, not yet adopted.** A dev-tool version manager + task runner + env-var
+loader (asdf-style). Would pin Java 21 and Node (Vaadin's frontend/Vite build already auto-installs its own private Node
+under `~/.vaadin` even with none on PATH — `mise` would just make that version explicit and reproducible instead of
+silently auto-selected) per-repo, and could load per-environment env vars (DB URL, ports) without a hand-rolled `.env`
+/export script. Not a replacement for Testcontainers/Docker (Postgres stays there) or Maven's own build lifecycle. Add
+if/when toolchain drift across machines becomes a problem worth solving — not before.
+
 ## 2. Frontend recommendation
 
 **Vaadin Flow (Java, server-driven UI) on Spring Boot**, not a separate SPA. Reasoning:
@@ -321,15 +374,14 @@ Entities (simplified, FK relationships implied):
   start/end, notes). No `venue list` field — a hackathon's venues are implied by its squads (venue now lives on `Squad`,
   one per squad).
 - `SkillCluster` (id bigint identity, name — non-blank, unique ignoring case via an index on `lower(name)`) — reusable
-  master data; shared vocabulary across `Squad`, `PanelMember` expertise, `Rubric`, and
-  `ProblemStatement` — one taxonomy, not separate tag sets per screen. **Now the org's own fixed, externally-maintained
-  list**, not sample values: 10 fine-grained Java-stack values ("Java + Spring Boot + REST", "+ Cloud", "+ DevOps", "+
-  Cloud + DevOps", "+ React", "+ Angular", "+ Microservice", "+ Messaging", "Java + Python + Spring Boot", "Java + SQL")
-  plus 2 values that remain broad for now pending their own fine-grained lists ("C# + Angular", "React + Node.js") — 12
-  total. Existing content previously tagged under the old broad "Java + Spring Boot" bucket was remapped to "Java +
-  Spring Boot + REST" as a one-time default. Seeded by migration `V2__seed_skill_clusters.sql`. Rename is allowed (also
-  when in use); removal is unrestricted until referencing tables exist, after which it must be blocked or re-pointed
-  (still open).
+  master data; shared vocabulary across `Squad`, `PanelMember` expertise, `Rubric`, and `ProblemStatement` — one
+  taxonomy, not separate tag sets per screen. **Now the org's own fixed, externally-maintained list**, not sample
+  values: 10 fine-grained Java-stack values ("Java + Spring Boot + REST", "+ Cloud", "+ DevOps", "+ Cloud + DevOps", "+
+  React", "+ Angular", "+ Microservice", "+ Messaging", "Java + Python + Spring Boot", "Java + SQL") plus 2 values that
+  remain broad for now pending their own fine-grained lists ("C# + Angular", "React + Node.js") — 12 total. Existing
+  content previously tagged under the old broad "Java + Spring Boot" bucket was remapped to "Java + Spring Boot + REST"
+  as a one-time default. Seeded by migration `V2__seed_skill_clusters.sql`. Rename is allowed (also when in use);
+  removal is unrestricted until referencing tables exist, after which it must be blocked or re-pointed (still open).
 - `Venue` (name, kind: COLLEGE | OFFICE | REMOTE, city nullable, state nullable) — reusable master data, reused across
   hackathons by name only (nothing else currently hangs off a specific venue — no contact person, no per-venue notes —
   so it stays a simple reusable label, not a richer profile). **`Institution` has been dropped as a separate entity.** A
