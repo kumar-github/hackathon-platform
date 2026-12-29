@@ -2,7 +2,8 @@
 html {
     --hb-accent: #4F46E5;
     --hb-accent-tint: #E6E5FB;
-    --hb-background: #F7F7F8;
+    /*--hb-background: #F7F7F8;*/
+    --hb-background: #F2F2F4;
     --hb-surface: #fff;
     --hb-hover: #F2F3F5;
     --hb-border: #ECEDF0;

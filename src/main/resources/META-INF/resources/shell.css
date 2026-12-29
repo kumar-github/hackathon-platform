@@ -14,7 +14,8 @@
 
 .hb-shell::part(drawer) {
     background: var(--hb-surface);
-    border-inline-end: 1px solid var(--hb-border);
+    /*sidebar border removal*/
+    /*border-inline-end: 1px solid var(--hb-border);*/
     box-shadow: none;
     padding: 20px 0;
 }
@@ -109,7 +110,9 @@
 .hb-shell vaadin-side-nav-item[current]::part(content) {
     background: var(--hb-accent-tint);
     color: var(--hb-accent);
-    border-radius: 0 8px 8px 0;
+    /*for rounded rectangle selected item*/
+    /*border-radius: 0 8px 8px 0;*/
+    border-radius: 8px;
     box-shadow: inset 3px 0 0 var(--hb-accent);
 }
 
@@ -164,7 +167,8 @@
     background: rgba(255, 255, 255, .95);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-    border-bottom: 1px solid rgba(236, 237, 240, .85);
+    /*sidebar border removal*/
+    /*border-bottom: 1px solid rgba(236, 237, 240, .85);*/
     box-shadow: none;
 }
 
