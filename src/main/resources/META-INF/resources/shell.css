@@ -110,10 +110,7 @@
 .hb-shell vaadin-side-nav-item[current]::part(content) {
     background: var(--hb-accent-tint);
     color: var(--hb-accent);
-    /*for rounded rectangle selected item*/
-    /*border-radius: 0 8px 8px 0;*/
     border-radius: 8px;
-    box-shadow: inset 3px 0 0 var(--hb-accent);
 }
 
 .hb-shell vaadin-side-nav-item[current]::part(link) {
