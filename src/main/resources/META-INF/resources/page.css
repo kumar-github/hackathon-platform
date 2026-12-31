@@ -18,7 +18,7 @@
 
 .hb-page-header .hb-eyebrow {
     margin-bottom: 6px;
-    font-size: 11px;
+    font-size: var(--aura-font-size-xs);
     font-weight: 700;
     letter-spacing: .05em;
     text-transform: uppercase;
@@ -30,8 +30,7 @@
     align-items: center;
     gap: 9px;
     margin: 0 0 8px;
-    /*font-family: var(--hb-font-heading);*/
-    font-family: var(--hb-font-heading), sans-serif;
+    font-family: var(--hb-font-heading);
     font-size: 28px;
     font-weight: 800;
     letter-spacing: -.015em;
@@ -50,8 +49,8 @@
 
 .hb-page-header p {
     margin: 0;
-    max-width: 480px;
-    font-size: 14.5px;
+    max-width: 60ch;
+    font-size: var(--aura-font-size-m);
     line-height: 1.6;
     color: var(--hb-text-secondary);
 }

@@ -4,18 +4,11 @@
     --vaadin-app-layout-drawer-width: 248px;
     /* Aura insets the content as a rounded card; this one theme property turns that geometry off */
     --aura-app-layout-inset: 0px;
-}
-
-.hb-shell::part(content) {
-    background: var(--hb-background);
-    border: none;
-    border-radius: 0;
+    --aura-app-layout-border-width: 0px;
 }
 
 .hb-shell::part(drawer) {
     background: var(--hb-surface);
-    /*sidebar border removal*/
-    /*border-inline-end: 1px solid var(--hb-border);*/
     box-shadow: none;
     padding: 20px 0;
 }
@@ -25,10 +18,9 @@
     align-items: center;
     gap: 10px;
     padding: 0 20px 20px;
-    /*font-family: var(--hb-font-heading);*/
-    font-family: var(--hb-font-heading), sans-serif;
+    font-family: var(--hb-font-heading);
     font-weight: 800;
-    font-size: 14px;
+    font-size: var(--aura-font-size-m);
     letter-spacing: -.01em;
 }
 
@@ -41,20 +33,24 @@
     justify-content: center;
     border-radius: 7px;
     background: var(--hb-accent);
-    color: #fff;
+    color: var(--aura-accent-contrast-color);
     font-weight: 700;
-    font-size: 13px;
+    font-size: var(--aura-font-size-s);
 }
 
 .hb-shell vaadin-side-nav {
     flex: none;
     margin: 0;
-}
-
-.hb-shell vaadin-side-nav::part(children) {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    --vaadin-side-nav-items-gap: 2px;
+    --vaadin-side-nav-item-gap: 10px;
+    --vaadin-side-nav-item-border-radius: 8px;
+    --vaadin-side-nav-item-font-size: var(--aura-font-size-s);
+    --vaadin-side-nav-item-font-weight: 500;
+    --vaadin-side-nav-item-line-height: normal;
+    --vaadin-side-nav-item-text-color: var(--hb-text);
+    --vaadin-side-nav-label-font-size: var(--aura-font-size-xs);
+    --vaadin-side-nav-label-font-weight: 700;
+    --vaadin-side-nav-label-color: var(--hb-text-muted);
 }
 
 .hb-shell vaadin-side-nav::part(label) {
@@ -64,12 +60,9 @@
 
 .hb-shell vaadin-side-nav [slot='label'] {
     margin: 16px 20px 8px;
-    font-size: 11px;
-    font-weight: 700;
     line-height: normal;
     letter-spacing: .05em;
     text-transform: uppercase;
-    color: var(--hb-text-muted);
     cursor: default;
 }
 
@@ -77,19 +70,13 @@
     margin: 0 8px;
     padding: 0;
     border: none;
-    border-radius: 8px;
     background: transparent;
-    color: var(--hb-text);
 }
 
 .hb-shell vaadin-side-nav-item::part(link) {
-    gap: 10px;
     min-height: 36px;
     padding: 0 12px;
     align-items: center;
-    font-size: 13.5px;
-    font-weight: 500;
-    line-height: normal;
     white-space: nowrap;
 }
 
@@ -115,7 +102,6 @@
 .hb-shell vaadin-side-nav-item[current]::part(content) {
     background: var(--hb-accent-tint);
     color: var(--hb-accent);
-    border-radius: 8px;
 }
 
 .hb-shell vaadin-side-nav-item[current]::part(link) {
@@ -165,16 +151,12 @@
     background: var(--hb-accent-tint);
 }
 
-/* Sticky translucent top bar */
+/* Top bar */
 .hb-shell::part(navbar) {
     justify-content: flex-end;
     min-height: 0;
     padding: 14px 40px;
-    background: rgba(255, 255, 255, .95);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    /*sidebar border removal*/
-    /*border-bottom: 1px solid rgba(236, 237, 240, .85);*/
+    background: var(--hb-surface);
     box-shadow: none;
 }
 
@@ -192,7 +174,7 @@
     align-items: center;
     gap: 8px;
     padding: 5px 0;
-    font-size: 12px;
+    font-size: var(--aura-font-size-xs);
     font-weight: 600;
     color: var(--hb-text-secondary);
 }

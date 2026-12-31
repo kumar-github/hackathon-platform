@@ -13,9 +13,19 @@ html {
     --hb-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --hb-font-heading: 'Manrope', sans-serif;
 
-    /* Aura's accent drives primary buttons, tertiary button text and focus rings */
+    /*
+     * Feed Aura the brand values, so everything it computes (borders, field and dialog surfaces, secondary text, grid
+     * and overlay colours) follows them, instead of overriding component by component. Light scheme only: base.css
+     * pins color-scheme to light, so the dark values are not set.
+     */
+    --aura-background-color-light: var(--hb-background);
+    --aura-neutral-light: var(--hb-text);
     --aura-accent-color-light: var(--hb-accent);
     --aura-accent-color-dark: var(--hb-accent);
+    --aura-app-background: var(--hb-background);
+    --aura-font-family: var(--hb-font-body);
+    /* Aura antialiases text, which looks thinner on macOS than the reference design */
+    --aura-font-smoothing: auto;
 
     /* Notifications use a dark scheme, so they stand out against the light UI */
     --aura-notification-color-scheme: dark;

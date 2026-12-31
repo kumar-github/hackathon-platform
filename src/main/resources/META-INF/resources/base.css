@@ -6,16 +6,6 @@ html {
 html, body {
     height: 100%;
     margin: 0;
-    background: var(--hb-background);
-    color: var(--hb-text);
-    font-family: var(--hb-font-body);
-}
-
-/* Aura antialiases text, which looks thinner on macOS than the reference design */
-html body,
-html body * {
-    -webkit-font-smoothing: auto;
-    -moz-osx-font-smoothing: auto;
 }
 
 /*
