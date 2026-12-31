@@ -241,7 +241,9 @@ padding 16/16/40px, cards 4px 8px (quick-add 12px 12px 8px), H1 24px, navbar sid
 wraps so its button drops under the field at full width. On desktop the navbar's side padding is 32px so the identity chip
 lines up with the page's right edge. `AppLayout`'s own breakpoints still turn the drawer into an overlay with a hamburger,
 and Aura forces its app-layout inset to 0 below 800px wide. The content column stays left-anchored at 1040px on wide
-screens (open decision whether to centre it).
+screens: at 1920px about 40% of the content area to its right is empty, which was reviewed and accepted. If a screen
+needs more width, raise it for that screen's needs (about 1200px) rather than centring: anchoring to the sidebar is the
+settled direction.
 
 ### Page titles
 

@@ -1475,7 +1475,8 @@ Final implementation, confirmed via a screenshot of the running app:
     **Tried and abandoned:** making Cancel the default focus of the `ConfirmDialog` (`setAutofocus` and a server-side
     `focus()` both lose to the component's own focus on the confirm button). **Still open, awaiting a decision:** (a)
     swap the remove confirmation for a plain `Dialog` so Cancel can be the default (rewrites two tests); (b) centre or
-    widen the left-anchored 1040px column on very wide screens; (c) keep or drop the page-header glyph that repeats the
+    widen the left-anchored 1040px column on very wide screens — **decided: keep it left-anchored at 1040px**, revisit
+    only when a screen that needs more width (wizard steps, panel directory, reports) exists; (c) keep or drop the page-header glyph that repeats the
     eyebrow — **decided: dropped** (`PageHeader.icon(...)` stays in the API, unused). *(A fourth item, (d) raise `--hb-border` contrast, was closed by the user on review: card edges are
     decorative, not controls, and faint borders with background-only zone separation are the settled direction of
     entries #41–#42; the earlier wording that called the 1.17:1 card border an accessibility gap overstated it, and the
