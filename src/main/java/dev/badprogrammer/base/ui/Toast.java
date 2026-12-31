@@ -1,8 +1,7 @@
 package dev.badprogrammer.base.ui;
 
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.Icon;
-import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.icon.SvgIcon;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
@@ -22,7 +21,7 @@ public final class Toast {
      * Confirms a completed action: a check glyph and the message, in the {@code SUCCESS} variant.
      */
     public static Notification success(String message) {
-        Icon glyph = VaadinIcon.CHECK_CIRCLE.create();
+        SvgIcon glyph = new SvgIcon("icons/check-circle.svg");
         glyph.addClassName("hb-toast-glyph");
 
         HorizontalLayout content = new HorizontalLayout(glyph, new Span(message));

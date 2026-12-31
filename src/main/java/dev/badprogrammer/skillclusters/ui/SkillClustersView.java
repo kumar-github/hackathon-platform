@@ -9,7 +9,7 @@ import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.icon.SvgIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
@@ -39,8 +39,7 @@ public class SkillClustersView extends Div {
         this.service = service;
         addClassName("hb-page");
 
-        add(new PageHeader("Skill Clusters").eyebrow("Reference Data")
-                .icon("icons/reference-data.svg"));
+        add(new PageHeader("Skill Clusters").eyebrow("Reference Data"));
         add(createQuickAdd(), createGrid());
         refresh();
     }
@@ -54,7 +53,7 @@ public class SkillClustersView extends Div {
         newName.addKeyDownListener(Key.ENTER, e -> addCluster());
         newName.addValueChangeListener(e -> newName.setInvalid(false));
 
-        Button add = new Button("Add skill cluster", VaadinIcon.PLUS.create(), e -> addCluster());
+        Button add = new Button("Add skill cluster", new SvgIcon("icons/plus.svg"), e -> addCluster());
         add.addThemeVariants(ButtonVariant.PRIMARY);
 
         HorizontalLayout row = new HorizontalLayout(newName, add);
@@ -133,6 +132,8 @@ public class SkillClustersView extends Div {
         name.setWidth("min(24em, 100%)");
         name.setMaxLength(MAX_NAME_LENGTH);
         name.addValueChangeListener(e -> name.setInvalid(false));
+        // A stray click outside must not throw away what was typed; Cancel and Escape still close it
+        dialog.setCloseOnOutsideClick(false);
         Button save = new Button("Save", e -> {
             if (name.getValue()
                     .isBlank()) {

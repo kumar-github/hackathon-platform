@@ -1476,9 +1476,15 @@ Final implementation, confirmed via a screenshot of the running app:
     `focus()` both lose to the component's own focus on the confirm button). **Still open, awaiting a decision:** (a)
     swap the remove confirmation for a plain `Dialog` so Cancel can be the default (rewrites two tests); (b) centre or
     widen the left-anchored 1040px column on very wide screens; (c) keep or drop the page-header glyph that repeats the
-    eyebrow; (d) raise `--hb-border` contrast (changes every card edge). **Done afterwards, one item at a time:** brand
+    eyebrow — **decided: dropped** (`PageHeader.icon(...)` stays in the API, unused). *(A fourth item, (d) raise `--hb-border` contrast, was closed by the user on review: card edges are
+    decorative, not controls, and faint borders with background-only zone separation are the settled direction of
+    entries #41–#42; the earlier wording that called the 1.17:1 card border an accessibility gap overstated it, and the
+    visual-direction doc now records it as deliberate.)* **Done afterwards, one item at a time:** brand
     block is now a link home; the clone badge is `aria-hidden` and the two template nav items have a tooltip explaining
-    it; the dead `setPartNameGenerator("row-actions")` was removed. **Open, not yet done:** confirm-dialog copy
-    (consequences, typographic quotes, undo); dialogs closing on outside click discard typed input; one icon system
-    instead of two; deriving `--hb-border`/`--hb-hover` from Aura; marking unbuilt nav items.
+    it; the dead `setPartNameGenerator("row-actions")` was removed; the rename dialog no longer closes on an outside
+    click; the two remaining `VaadinIcon`s (Add button, toast) became our own SVGs; nav items of unbuilt screens carry a
+    "Soon" `Badge` (derived from `PlaceholderView`). The tag narrowed the label of "Problem Statement Library" until it
+    was cut off with an ellipsis; widening the 248px drawer was rejected, so nav labels now wrap instead of truncating.
+    **Open, not yet done:** confirm-dialog copy (consequences, typographic quotes, undo), to be done last. Deriving
+    `--hb-border`/`--hb-hover` from Aura was dropped along with (d): it would only risk changing the approved look.
     **Status: decided and built for items 1–4; the open list above is worked through one item at a time.**

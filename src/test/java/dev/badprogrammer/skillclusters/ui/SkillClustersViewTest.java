@@ -3,6 +3,7 @@ package dev.badprogrammer.skillclusters.ui;
 import com.vaadin.browserless.BrowserlessApplicationContext;
 import com.vaadin.browserless.BrowserlessUIContext;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialogLocator;
+import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.GridLocator;
 import com.vaadin.flow.component.notification.NotificationLocator;
 import dev.badprogrammer.skillclusters.SkillClusterRow;
@@ -150,6 +151,15 @@ class SkillClustersViewTest {
         assertThat(admin.find(NotificationLocator::new)
                 .exists()).as("a toast")
                 .isTrue();
+    }
+
+    @Test
+    void rename_dialog_does_not_close_when_the_admin_clicks_outside_it() {
+        clickOnRow("Java + SQL", "Rename");
+
+        assertThat(admin.find(Dialog.class)
+                .single()
+                .isCloseOnOutsideClick()).isFalse();
     }
 
     @Test

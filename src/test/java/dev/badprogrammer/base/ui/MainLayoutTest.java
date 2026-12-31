@@ -2,6 +2,7 @@ package dev.badprogrammer.base.ui;
 
 import com.vaadin.browserless.BrowserlessApplicationContext;
 import com.vaadin.browserless.BrowserlessUIContext;
+import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.RouterLink;
 import dev.badprogrammer.hackathoncore.ui.HackathonsView;
@@ -54,6 +55,30 @@ class MainLayoutTest {
                     .hasSize(2)
                     .allSatisfy(item -> assertThat(item.getTooltip()
                             .getText()).contains("clone"));
+        } finally {
+            window.getUser()
+                    .close();
+        }
+    }
+
+    @Test
+    void screens_that_are_not_built_yet_are_tagged_soon() {
+        BrowserlessUIContext window = app.newUser()
+                .newWindow();
+        try {
+            window.navigate("venues", VenuesView.class);
+
+            var tagged = window.find(SideNavItem.class)
+                    .all()
+                    .stream()
+                    .filter(item -> item.getSuffixComponent() instanceof Badge badge
+                            && badge.getText().equals("Soon"))
+                    .map(SideNavItem::getLabel)
+                    .toList();
+
+            assertThat(tagged).containsExactly("Hackathons", "Venues", "Panel Directory", "Stage Types",
+                    "Rubric Templates", "Problem Statement Library")
+                    .doesNotContain("Skill Clusters");
         } finally {
             window.getUser()
                     .close();

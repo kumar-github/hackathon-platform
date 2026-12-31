@@ -3,6 +3,7 @@ package dev.badprogrammer.base.ui;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
+import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.SvgIcon;
@@ -59,8 +60,20 @@ public final class MainLayout extends AppLayout {
      * meaning is also given as a tooltip, which is announced to assistive technology and shown on hover and keyboard
      * focus.
      */
+    /**
+     * Tags a nav item "Soon" while its screen is still a {@link PlaceholderView}, so a placeholder doesn't look like a
+     * working screen. The tag disappears by itself once the view stops extending {@code PlaceholderView}.
+     */
+    private static SideNavItem navItem(String label, Class<? extends Component> view, Component icon) {
+        var item = new SideNavItem(label, view, icon);
+        if (PlaceholderView.class.isAssignableFrom(view)) {
+            item.setSuffixComponent(new Badge("Soon"));
+        }
+        return item;
+    }
+
     private static SideNavItem templateItem(String label, Class<? extends Component> view, String iconName) {
-        var item = new SideNavItem(label, view, templateIcon(iconName));
+        var item = navItem(label, view, templateIcon(iconName));
         item.setTooltipText("A template library: clone a template, then edit your copy");
         return item;
     }
@@ -79,16 +92,16 @@ public final class MainLayout extends AppLayout {
     private SideNav createHomeNav() {
         var nav = new SideNav();
         nav.getElement().setAttribute("aria-label", "Main");
-        nav.addItem(new SideNavItem("Hackathons", HackathonsView.class, navIcon("hackathons")));
+        nav.addItem(navItem("Hackathons", HackathonsView.class, navIcon("hackathons")));
         return nav;
     }
 
     private SideNav createReferenceDataNav() {
         var nav = new SideNav("Reference Data");
-        nav.addItem(new SideNavItem("Skill Clusters", SkillClustersView.class, navIcon("skill-clusters")),
-                new SideNavItem("Venues", VenuesView.class, navIcon("venues")),
-                new SideNavItem("Panel Directory", PanelDirectoryView.class, navIcon("panel-directory")),
-                new SideNavItem("Stage Types", StageTypesView.class, navIcon("stage-types")),
+        nav.addItem(navItem("Skill Clusters", SkillClustersView.class, navIcon("skill-clusters")),
+                navItem("Venues", VenuesView.class, navIcon("venues")),
+                navItem("Panel Directory", PanelDirectoryView.class, navIcon("panel-directory")),
+                navItem("Stage Types", StageTypesView.class, navIcon("stage-types")),
                 templateItem("Rubric Templates", RubricTemplatesView.class, "rubric-templates"),
                 templateItem("Problem Statement Library", ProblemStatementLibraryView.class,
                         "problem-statement-library"));

@@ -101,20 +101,22 @@ in `visual-direction-source-snapshot.md`** (which stays as the original referenc
 
 ### Page header (`PageHeader`)
 
-Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/800) with an optional **glyph** beside it,
-optional **description**. An action button, when present, sits on the right.
+Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/800), optional **description**.
+An action button, when present, sits on the right. There is no glyph by default.
 
 - **Eyebrow:** 12px (`--aura-font-size-xs`), weight 700, uppercase, 0.05em tracking, `--hb-text-muted`, 6px above the title. Names the section
   the page belongs to — every Reference Data screen uses "Reference Data".
-- **Glyph:** 16px, `--hb-text-muted`, 9px right of the title text, vertically centered. Reference Data screens use the
-  stacked-layers glyph `icons/reference-data.svg` (the mock's placeholder reference-data glyph, now a real file).
+- **No title glyph by default (2026-12-31).** The mock's stacked-layers glyph beside the title was dropped: it repeated
+  the eyebrow ("Reference Data") on every page and carried no information of its own. `PageHeader.icon(...)` still
+  exists (16px, `--hb-text-muted`, 9px right of the title) for a page where a glyph tells the user something the
+  eyebrow doesn't; `icons/reference-data.svg` is kept for that.
 - **Description is optional and off by default.** The mock's long explanatory paragraph under the title was dropped on
   Skill Clusters — the screen explains itself and the paragraph added noise. Add one only when something genuinely
   non-obvious needs saying. When present: `--aura-font-size-m`, `--hb-text-secondary`, max 60ch, 8px below the title.
 - **Spacing:** title block → first card is 24px (`.hb-page-header` margin-bottom). The title's own 8px bottom margin
   only
   applies when a description follows it (`h1:last-child` has none).
-- **API:** `new PageHeader("Skill Clusters").eyebrow("Reference Data").icon("icons/reference-data.svg")`. The
+- **API:** `new PageHeader("Skill Clusters").eyebrow("Reference Data")`. The
   `(title, description)` and `(title, description, action)` constructors still exist for screens that need them.
 
 ### Cards, grids and tables
@@ -203,8 +205,11 @@ indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`
 
 - **Text contrast ≥ 4.5:1.** `--hb-text-muted` is `#686C75` (5.3:1 on white, 4.7:1 on the page background); it was
   `#A0A4AD` (2.5:1 / 2.2:1) and failed AA. `--hb-text-secondary` is `#555861`. Check any new colour against both
-  `--hb-surface` and `--hb-background`. Known gap: `--hb-border` (`#ECEDF0`) is 1.17:1 on white, a deliberate soft look
-  for card edges that is below the 3:1 non-text guideline (open decision).
+  `--hb-surface` and `--hb-background`. **Borders are deliberately faint.** `--hb-border` (`#ECEDF0`, 1.17:1 on white) is
+  used only for the 1px edge of `.hb-card`; zones are told apart by background (white sidebar, navbar and cards on the
+  `#F2F2F4` page) with no shell border at all (decision log entries #41–#42). The 3:1 non-text rule (WCAG 1.4.11) applies
+  to the boundary of controls a user must find, such as input fields, and those draw their own Aura-computed borders;
+  a decorative card edge is not one. Do not raise `--hb-border`, and do not add a border to the sidebar or navbar.
 - **Never remove a focus ring** (see Quick-add row).
 - **Repeated or icon-only controls get an accessible name:** row buttons name their row; the drawer toggle has
   `setAriaLabel("Toggle navigation")`; the empty actions header is a visually hidden "Actions"; decorative marks (the "H"
@@ -215,6 +220,19 @@ indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`
   section label.
 - **Controls look like what they are:** the "Admin" identity chip is plain text with a dot, not a bordered pill, because
   it is not interactive.
+
+### Icons, dialogs and unbuilt screens (2026-12-31)
+
+- **One icon system: our own SVGs.** Every icon is a stroke SVG under `META-INF/resources/icons/` shown with `SvgIcon`
+  (`currentColor`, 1.8px stroke; the Add button's plus is 2.2px). Do not use `VaadinIcon`, so the font-icon set never
+  mixes with ours. To add an icon, draw it on a 24×24 grid in the same style.
+- **A dialog that holds typed input does not close on an outside click** (`setCloseOnOutsideClick(false)`); Cancel and
+  Escape still close it.
+- **Unbuilt screens are tagged.** `MainLayout.navItem(...)` adds a `Badge("Soon")` suffix to any nav item whose view
+  extends `PlaceholderView`, so the tag goes away by itself when the screen is built and stops extending it.
+- **Nav labels wrap instead of truncating.** A long label next to a tag ("Problem Statement Library") wraps to two lines
+  (`white-space: normal` on the item's link part; single-line items keep their 36px height). This also keeps text
+  readable at high browser zoom.
 
 ### Responsive behaviour (2026-12-31)
 

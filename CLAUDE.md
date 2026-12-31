@@ -61,7 +61,7 @@ The Skill Clusters screen is the reference implementation. Each later reference-
 - **Look and spacing:** `docs/visual-direction-reference.md` § "Real-build conventions" **overrides the mocks and
   `visual-direction-source-snapshot.md`** where they differ (page padding 24/32/56, header anatomy and gaps, grid in a
   card, quick-add row, accent mapping, copy and error wording). Read it before styling any screen.
-- **Page header:** `new PageHeader(title).eyebrow("Reference Data").icon("icons/reference-data.svg")`; add a
+- **Page header:** `new PageHeader(title).eyebrow("Reference Data")` (no title glyph; `.icon(...)` exists but is unused); add a
   description only when something non-obvious needs saying.
 - **Feature layout:** `<feature>` (package-private entity + repository, public service, public read record) and
   `<feature>.ui` (views); a migration per schema change in `db/migration`; a service test and a browserless view test.
@@ -89,6 +89,8 @@ The Skill Clusters screen is the reference implementation. Each later reference-
     - Fonts are self-hosted; never add an external font, icon or script URL. Declare only `@PageTitle` on a view:
       `PageTitleConfig` appends ` · Hackathon Platform`.
     - Confirm every completed change with `Toast.success` ("Added/Renamed to/Removed X"); no toast when nothing changed.
+    - Icons are our own SVGs via `SvgIcon` (`icons/`), never `VaadinIcon`. A nav item for an unbuilt screen gets its "Soon"
+      tag automatically from `PlaceholderView`.
     - Narrow-viewport rules (≤600px) live in `page.css` and `shell.css`; check a new screen at 390px wide.
 - **Builds need Docker running** — jOOQ code generation starts a throwaway `postgres:19` at `generate-sources`.
 - **Dev loop:** use `.vaadin/vaadin-dev` (see the `vaadin-devloop` skill) rather than `spring-boot:run`; CSS applies in
