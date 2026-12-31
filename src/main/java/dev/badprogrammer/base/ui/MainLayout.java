@@ -22,7 +22,9 @@ public final class MainLayout extends AppLayout {
         setPrimarySection(Section.DRAWER);
         addClassName("hb-shell");
         addToDrawer(createBrand(), createHomeNav(), createReferenceDataNav());
-        addToNavbar(new DrawerToggle(), createIdentityBadge());
+        var toggle = new DrawerToggle();
+        toggle.setAriaLabel("Toggle navigation");
+        addToNavbar(toggle, createIdentityBadge());
     }
 
     private static SvgIcon icon(String name) {
@@ -53,6 +55,7 @@ public final class MainLayout extends AppLayout {
     private Component createBrand() {
         var mark = new Span("H");
         mark.addClassName("hb-brandmark");
+        mark.getElement().setAttribute("aria-hidden", "true");
         var brand = new Div(mark, new Span("Hackathon Platform"));
         brand.addClassName("hb-brand");
         return brand;
@@ -60,6 +63,7 @@ public final class MainLayout extends AppLayout {
 
     private SideNav createHomeNav() {
         var nav = new SideNav();
+        nav.getElement().setAttribute("aria-label", "Main");
         nav.addItem(new SideNavItem("Hackathons", HackathonsView.class, navIcon("hackathons")));
         return nav;
     }

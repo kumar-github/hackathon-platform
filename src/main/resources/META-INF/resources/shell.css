@@ -191,9 +191,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 11px;
-    border: 1px solid var(--hb-border);
-    border-radius: 8px;
+    padding: 5px 0;
     font-size: 12px;
     font-weight: 600;
     color: var(--hb-text-secondary);

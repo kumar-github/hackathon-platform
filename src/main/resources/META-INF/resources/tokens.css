@@ -2,14 +2,14 @@
 html {
     --hb-accent: #4F46E5;
     --hb-accent-tint: #E6E5FB;
-    /*--hb-background: #F7F7F8;*/
     --hb-background: #F2F2F4;
     --hb-surface: #fff;
     --hb-hover: #F2F3F5;
     --hb-border: #ECEDF0;
     --hb-text: #13151A;
-    --hb-text-secondary: #63666F;
-    --hb-text-muted: #A0A4AD;
+    --hb-text-secondary: #555861;
+    /* 4.7:1 on the page background, 5.3:1 on white (WCAG AA); was #A0A4AD at 2.2:1 */
+    --hb-text-muted: #686C75;
     --hb-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --hb-font-heading: 'Manrope', sans-serif;
 

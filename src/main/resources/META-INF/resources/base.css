@@ -46,35 +46,19 @@ html body * {
 }
 
 
-/*
- * ConfirmDialog focuses its confirm button when it opens, and Vaadin sets focus-ring on any programmatic focus, so the
- * red Remove button showed a blue ring even after a mouse click. Zero the ring width on that button only: Cancel and
- * every other button keep their keyboard focus ring, and Enter still triggers the confirm button.
- */
-vaadin-confirm-dialog > vaadin-button[slot='confirm-button'] {
-    --vaadin-focus-ring-width: 0px;
-}
-
-/*
- * Row action buttons (Rename, Remove) open a dialog and get focus back when it closes. Vaadin shows the focus ring on
- * that restored focus after Escape, which looks like a stray highlight on a text button. Zero the ring width on these
- * buttons only.
- */
-.hb-row-action {
-    --vaadin-focus-ring-width: 0px;
-}
-
-/*
- * The grid cell that holds the row action buttons draws its own focus ring around both buttons when Escape moves focus
- * from a button up to the cell. Hide that box for action cells only (column part name "row-actions"); cells that hold
- * data keep the grid's cell focus ring.
- */
-vaadin-grid::part(row-actions focused-cell) {
-    outline: none;
-    --vaadin-focus-ring-width: 0px;
-}
-
 /* The check glyph in a success toast (Toast.success): Aura's green text colour, which adapts to the dark card */
 .hb-toast-glyph {
     color: var(--aura-green-text);
+}
+
+/* Text for assistive technology only, e.g. the header of a column that holds just buttons */
+.hb-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }

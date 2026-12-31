@@ -8,6 +8,7 @@ import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -27,6 +28,7 @@ import dev.badprogrammer.skillclusters.SkillClusterService;
 @PageTitle("Skill Clusters")
 public class SkillClustersView extends Div {
 
+    private static final int MAX_NAME_LENGTH = 100;
     private static final String NAME_REQUIRED = "Enter a name, e.g. Java + Spring Boot + REST";
 
     private final SkillClusterService service;
@@ -48,7 +50,9 @@ public class SkillClustersView extends Div {
         newName.setPlaceholder("e.g. C# + Angular + ASP.NET Core");
         newName.setClearButtonVisible(true);
         newName.setWidthFull();
-        newName.addKeyPressListener(Key.ENTER, e -> addCluster());
+        newName.setMaxLength(MAX_NAME_LENGTH);
+        newName.addKeyDownListener(Key.ENTER, e -> addCluster());
+        newName.addValueChangeListener(e -> newName.setInvalid(false));
 
         Button add = new Button("Add skill cluster", VaadinIcon.PLUS.create(), e -> addCluster());
         add.addThemeVariants(ButtonVariant.PRIMARY);
@@ -71,11 +75,12 @@ public class SkillClustersView extends Div {
                 .setHeader("Name")
                 .setFlexGrow(1);
         grid.addComponentColumn(this::createActions)
-                .setHeader("")
+                .setHeader(visuallyHidden("Actions"))
                 .setAutoWidth(true)
                 .setFlexGrow(0)
                 .setPartNameGenerator(row -> "row-actions");
         grid.setAllRowsVisible(true);
+        grid.setEmptyStateText("No skill clusters yet. Add the first one above.");
 
         Div card = new Div(grid);
         card.addClassName("hb-card");
@@ -87,9 +92,16 @@ public class SkillClustersView extends Div {
         rename.addThemeVariants(ButtonVariant.TERTIARY);
         Button remove = new Button("Remove", e -> confirmRemove(row));
         remove.addThemeVariants(ButtonVariant.TERTIARY, ButtonVariant.ERROR);
-        rename.addClassName("hb-row-action");
-        remove.addClassName("hb-row-action");
+        // Every row has the same visible text, so give assistive technology the row's name too
+        rename.setAriaLabel("Rename " + row.name());
+        remove.setAriaLabel("Remove " + row.name());
         return new HorizontalLayout(rename, remove);
+    }
+
+    private static Span visuallyHidden(String text) {
+        Span span = new Span(text);
+        span.addClassName("hb-visually-hidden");
+        return span;
     }
 
     private void addCluster() {
@@ -109,6 +121,7 @@ public class SkillClustersView extends Div {
         newName.clear();
         newName.setInvalid(false);
         refresh();
+        newName.focus();
     }
 
     private void openRenameDialog(SkillClusterRow row) {
@@ -116,7 +129,9 @@ public class SkillClustersView extends Div {
         TextField name = new TextField("Name");
         name.addClassName("hb-reserve-error");
         name.setValue(row.name());
-        name.setWidth("24em");
+        name.setWidth("min(24em, 100%)");
+        name.setMaxLength(MAX_NAME_LENGTH);
+        name.addValueChangeListener(e -> name.setInvalid(false));
         Button save = new Button("Save", e -> {
             if (name.getValue()
                     .isBlank()) {
@@ -135,6 +150,7 @@ public class SkillClustersView extends Div {
             refresh();
         });
         save.addThemeVariants(ButtonVariant.PRIMARY);
+        save.addClickShortcut(Key.ENTER);
         Button cancel = new Button("Cancel", e -> dialog.close());
         dialog.add(name);
         dialog.getFooter()
