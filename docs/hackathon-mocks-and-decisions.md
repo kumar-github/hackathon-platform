@@ -1489,6 +1489,10 @@ Final implementation, confirmed via a screenshot of the running app:
     click; the two remaining `VaadinIcon`s (Add button, toast) became our own SVGs; nav items of unbuilt screens carry a
     "Soon" `Badge` (derived from `PlaceholderView`). The tag narrowed the label of "Problem Statement Library" until it
     was cut off with an ellipsis; widening the 248px drawer was rejected, so nav labels now wrap instead of truncating.
-    **Open, not yet done:** confirm-dialog copy (consequences, typographic quotes, undo), to be done last. Deriving
+    **Confirm-dialog copy, done last:** the remove confirmation now reads “<name>” will be removed from the taxonomy. This can’t be undone.
+    (typographic quotes and apostrophe, written as `\u` escapes in the source so the file encoding can't mangle them).
+    **Not done, deliberately:** a sentence on what happens to hackathons/problem statements that use the cluster, which can't
+    be written until those tables exist (the architecture proposal lists "cluster in use" as an open question), and an
+    "Undo" toast action, which is a separate design choice. Deriving
     `--hb-border`/`--hb-hover` from Aura was dropped along with (d): it would only risk changing the approved look.
     **Status: decided and built for items 1–4; the open list above is worked through one item at a time.**

@@ -200,7 +200,8 @@ class SkillClustersViewTest {
 
         ConfirmDialogLocator confirm = admin.find(ConfirmDialogLocator::new);
         assertThat(confirm.getHeader()).isEqualTo("Remove skill cluster?");
-        assertThat(confirm.getText()).contains("Java + SQL");
+        assertThat(confirm.getText()).contains("\u201CJava + SQL\u201D")
+                .contains("can\u2019t be undone");
         confirm.confirm();
 
         assertThat(clusterNames()).hasSize(11)

@@ -156,6 +156,9 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   applies to fields in dialogs and any future form automatically. The message is 23px tall (16px glyph + 4px field gap +
   3px). To stop an error from resizing its container, add the `hb-reserve-error` class to the field: the quick-add
   field and the fields in dialogs (e.g. the rename dialog) use it. Fields in a layout that may grow don't need it.
+- **Confirmation copy.** Name the item in typographic quotes (“…”, never straight `"`) and say when an action can't be
+  undone: ““Java + SQL” will be removed from the taxonomy. This can’t be undone.” Write the characters as `\u201C`/`\u201D`/`\u2019`
+  escapes in Java source.
 - **Focus rings are never suppressed.** An earlier version zeroed `--vaadin-focus-ring-width` on the confirm button,
   on `hb-row-action` buttons and on the grid's action cell to hide the ring Vaadin restores after a dialog closes. That
   also hid the ring from keyboard users (WCAG 2.4.7), including on the destructive default button, so those rules are

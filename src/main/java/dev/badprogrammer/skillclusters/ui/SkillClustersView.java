@@ -170,7 +170,8 @@ public class SkillClustersView extends Div {
     private void confirmRemove(SkillClusterRow row) {
         ConfirmDialog dialog = new ConfirmDialog();
         dialog.setHeader("Remove skill cluster?");
-        dialog.setText("\"" + row.name() + "\" will be removed from the taxonomy.");
+        // Typographic quotes and apostrophe, spelled as escapes so the source encoding can't mangle them
+        dialog.setText("\u201C" + row.name() + "\u201D will be removed from the taxonomy. This can\u2019t be undone.");
         dialog.setCancelable(true);
         dialog.setConfirmText("Remove");
         dialog.setConfirmButtonTheme("error primary");
