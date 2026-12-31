@@ -54,7 +54,7 @@ public class SkillClustersView extends Div {
         newName.addKeyDownListener(Key.ENTER, e -> addCluster());
         // EAGER: the default only reports a change on blur/Enter, so the error would stay until the field is left
         newName.setValueChangeMode(ValueChangeMode.EAGER);
-        newName.addValueChangeListener(e -> newName.setInvalid(false));
+        keepMissingNameErrorUntilNamed(newName);
 
         Button add = new Button("Add skill cluster", new SvgIcon("icons/plus.svg"), e -> addCluster());
         add.addThemeVariants(ButtonVariant.PRIMARY);
@@ -100,6 +100,24 @@ public class SkillClustersView extends Div {
         return new HorizontalLayout(rename, remove);
     }
 
+    /**
+     * Vaadin re-validates a field on every value change and, with no constraints set, counts any value (even just
+     * spaces) as valid, which would clear our "name is required" error. Put it back while the value is blank; real
+     * text clears it, and so does any other message, as before.
+     */
+    private static void keepMissingNameErrorUntilNamed(TextField field) {
+        field.addValueChangeListener(e -> {
+            if (e.getValue().isBlank()) {
+                if (NAME_REQUIRED.equals(field.getErrorMessage())) {
+                    field.setInvalid(true);
+                }
+            } else {
+                field.setInvalid(false);
+                field.setErrorMessage("");
+            }
+        });
+    }
+
     private static Span visuallyHidden(String text) {
         Span span = new Span(text);
         span.addClassName("hb-visually-hidden");
@@ -135,7 +153,7 @@ public class SkillClustersView extends Div {
         name.setWidth("min(24em, 100%)");
         name.setMaxLength(MAX_NAME_LENGTH);
         name.setValueChangeMode(ValueChangeMode.EAGER);
-        name.addValueChangeListener(e -> name.setInvalid(false));
+        keepMissingNameErrorUntilNamed(name);
         // A stray click outside must not throw away what was typed; Cancel and Escape still close it
         dialog.setCloseOnOutsideClick(false);
         Button save = new Button("Save", e -> {

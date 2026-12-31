@@ -92,7 +92,24 @@ class SkillClustersViewTest {
         assertThat(admin.findTextField()
                 .withLabel("New skill cluster name")
                 .getComponent()
-                .getErrorMessage()).isEqualTo("Enter a name.");
+                .getErrorMessage()).isEqualTo("Skill cluster name is required.");
+    }
+
+    @Test
+    void the_missing_name_error_stays_while_the_field_holds_only_spaces_and_clears_once_there_is_text() {
+        admin.findButton()
+                .withText("Add skill cluster")
+                .click();
+        var field = admin.findTextField()
+                .withLabel("New skill cluster name");
+
+        field.setValue("   ");
+        assertThat(field.getComponent()
+                .isInvalid()).isTrue();
+
+        field.setValue("Go");
+        assertThat(field.getComponent()
+                .isInvalid()).isFalse();
     }
 
     @Test

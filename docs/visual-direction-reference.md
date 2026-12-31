@@ -264,8 +264,10 @@ data (it takes precedence over the generator).
 - Names say exactly what they act on: field "New skill cluster name", button "Add skill cluster" — not "Add" or "Add
   cluster". Field labels use sentence case.
 - Validation is **inline under the field**, one line, and says what is wrong or missing without repeating what the
-  field already shows: `Enter a name.` The field's placeholder carries the example (`e.g. C# + Angular + ASP.NET Core`),
-  so the message must not add a second one (changed 2026-12-31; the earlier wording put an example in both). Duplicates: `A skill cluster named "X" already
+  field already shows: `Skill cluster name is required.` The field's placeholder carries the example
+  (`e.g. C# + Angular + ASP.NET Core`), so the message must not add a second one (changed 2026-12-31; the earlier wording
+  put an example in both). The error stays while the field is empty or only spaces and clears on the first real
+  character (Vaadin clears it on any change by itself, so `keepMissingNameErrorUntilNamed` puts it back for blanks). Duplicates: `A skill cluster named "X" already
   exists`. Keep messages short enough not to wrap in the field's width.
 - Toasts are for confirmations, not corrections. An alternative considered and not adopted: disable the add button until
   the field has text, and keep the inline message only for duplicates.
