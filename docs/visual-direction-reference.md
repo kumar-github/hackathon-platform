@@ -161,7 +161,11 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   also hid the ring from keyboard users (WCAG 2.4.7), including on the destructive default button, so those rules are
   gone. Do not add them back. Known limit: `ConfirmDialog` focuses its confirm button on open whatever the server asks
   (`setAutofocus` and a server-side `focus()` on a custom Cancel button were both tried and lose), so Enter on a remove
-  confirmation removes. Making Cancel the default needs a plain `Dialog` instead (open decision).
+  confirmation removes. **Decided (2026-12-31): keep `ConfirmDialog` for every confirmation.** Swapping in a hand-built
+  `Dialog` would drift from the component's look and from Vaadin's convention, and would have to be re-matched for each
+  future confirmation. The residual risk is small: the dialog opens only after a deliberate click on Remove, and the
+  focus ring now shows where Enter lands. If safer deletes are wanted later, add an "Undo" action to the removal toast
+  rather than replacing the dialog.
 - **Notifications:** show them with `Toast.success(message)` (`base/ui`): top right, 5 s, `SUCCESS` variant and a
   check-circle glyph
   in green before the message. Every completed change confirms the same way ("Added X", "Renamed to X", "Removed X");

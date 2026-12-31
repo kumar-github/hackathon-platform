@@ -1473,8 +1473,11 @@ Final implementation, confirmed via a screenshot of the running app:
     the two Latin font files preloaded. Verified: all requests are same-origin (no Google Fonts, no Instrument Sans),
     `<html lang="en">` was already set, desktop and 390px layouts checked in the browser.
     **Tried and abandoned:** making Cancel the default focus of the `ConfirmDialog` (`setAutofocus` and a server-side
-    `focus()` both lose to the component's own focus on the confirm button). **Still open, awaiting a decision:** (a)
-    swap the remove confirmation for a plain `Dialog` so Cancel can be the default (rewrites two tests); (b) centre or
+    `focus()` both lose to the component's own focus on the confirm button). **Decisions on the review's open items:** (a) swap the remove confirmation for a plain `Dialog` so Cancel can be the
+    default — **decided: no, keep `ConfirmDialog`** (it is Vaadin's component for this and defines the dialog's look; a
+    hand-built one would drift from it and need re-matching for every future confirmation; Enter on the focused Remove
+    button confirming is the standard behaviour, now with a visible focus ring, and an undo toast is the better safeguard
+    if one is wanted); (b) centre or
     widen the left-anchored 1040px column on very wide screens — **decided: keep it left-anchored at 1040px**, revisit
     only when a screen that needs more width (wizard steps, panel directory, reports) exists; (c) keep or drop the page-header glyph that repeats the
     eyebrow — **decided: dropped** (`PageHeader.icon(...)` stays in the API, unused). *(A fourth item, (d) raise `--hb-border` contrast, was closed by the user on review: card edges are
