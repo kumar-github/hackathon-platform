@@ -6,6 +6,8 @@ import com.vaadin.flow.component.confirmdialog.ConfirmDialogLocator;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.GridLocator;
 import com.vaadin.flow.component.notification.NotificationLocator;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.data.value.ValueChangeMode;
 import dev.badprogrammer.skillclusters.SkillClusterRow;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -90,7 +92,7 @@ class SkillClustersViewTest {
         assertThat(admin.findTextField()
                 .withLabel("New skill cluster name")
                 .getComponent()
-                .getErrorMessage()).contains("Enter a name");
+                .getErrorMessage()).isEqualTo("Enter a name.");
     }
 
     @Test
@@ -151,6 +153,14 @@ class SkillClustersViewTest {
         assertThat(admin.find(NotificationLocator::new)
                 .exists()).as("a toast")
                 .isTrue();
+    }
+
+    @Test
+    void quick_add_field_reports_every_keystroke_so_an_error_clears_while_typing() {
+        // browserless setValue() fires the listener whatever the mode, so the mode itself is what must be asserted
+        assertThat(admin.find(TextField.class)
+                .single()
+                .getValueChangeMode()).isEqualTo(ValueChangeMode.EAGER);
     }
 
     @Test

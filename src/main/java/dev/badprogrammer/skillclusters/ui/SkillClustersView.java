@@ -13,6 +13,7 @@ import com.vaadin.flow.component.icon.SvgIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import dev.badprogrammer.base.ui.PageHeader;
@@ -29,7 +30,7 @@ import dev.badprogrammer.skillclusters.SkillClusterService;
 public class SkillClustersView extends Div {
 
     private static final int MAX_NAME_LENGTH = 100;
-    private static final String NAME_REQUIRED = "Enter a name, e.g. Java + Spring Boot + REST";
+    private static final String NAME_REQUIRED = "Skill cluster name is required.";
 
     private final SkillClusterService service;
     private final TextField newName = new TextField("New skill cluster name");
@@ -46,11 +47,13 @@ public class SkillClustersView extends Div {
 
     private Div createQuickAdd() {
         newName.addClassName("hb-reserve-error");
-        newName.setPlaceholder("e.g. C# + Angular + ASP.NET Core");
+        newName.setPlaceholder("e.g. Java + Spring Boot + REST");
         newName.setClearButtonVisible(true);
         newName.setWidthFull();
         newName.setMaxLength(MAX_NAME_LENGTH);
         newName.addKeyDownListener(Key.ENTER, e -> addCluster());
+        // EAGER: the default only reports a change on blur/Enter, so the error would stay until the field is left
+        newName.setValueChangeMode(ValueChangeMode.EAGER);
         newName.addValueChangeListener(e -> newName.setInvalid(false));
 
         Button add = new Button("Add skill cluster", new SvgIcon("icons/plus.svg"), e -> addCluster());
@@ -131,6 +134,7 @@ public class SkillClustersView extends Div {
         name.setValue(row.name());
         name.setWidth("min(24em, 100%)");
         name.setMaxLength(MAX_NAME_LENGTH);
+        name.setValueChangeMode(ValueChangeMode.EAGER);
         name.addValueChangeListener(e -> name.setInvalid(false));
         // A stray click outside must not throw away what was typed; Cancel and Escape still close it
         dialog.setCloseOnOutsideClick(false);
