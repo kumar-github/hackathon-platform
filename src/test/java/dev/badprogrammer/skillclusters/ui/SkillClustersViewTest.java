@@ -4,10 +4,7 @@ import com.vaadin.browserless.BrowserlessApplicationContext;
 import com.vaadin.browserless.BrowserlessUIContext;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialogLocator;
 import com.vaadin.flow.component.grid.GridLocator;
-
-import java.util.List;
-import java.util.stream.IntStream;
-
+import dev.badprogrammer.skillclusters.SkillClusterRow;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,7 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
-import dev.badprogrammer.skillclusters.SkillClusterRow;
+import java.util.List;
+import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -31,108 +29,108 @@ class SkillClustersViewTest {
     @BeforeEach
     void adminOpensSkillClusters() {
         admin = app.newUser()
-                   .newWindow();
+                .newWindow();
         admin.navigate("skill-clusters", SkillClustersView.class);
     }
 
     @AfterEach
     void adminLeaves() {
         admin.getUser()
-             .close();
+                .close();
     }
 
     @Test
     void admin_sees_the_whole_taxonomy() {
         assertThat(clusterNames()).hasSize(12)
-                                  .contains("Java + SQL", "React + Node.js");
+                .contains("Java + SQL", "React + Node.js");
     }
 
     @Test
     void admin_adds_a_cluster_and_the_field_is_cleared() {
         admin.findTextField()
-             .withLabel("New skill cluster name")
-             .setValue("Go + gRPC");
+                .withLabel("New skill cluster name")
+                .setValue("Go + gRPC");
         admin.findButton()
-             .withText("Add skill cluster")
-             .click();
+                .withText("Add skill cluster")
+                .click();
 
         assertThat(clusterNames()).hasSize(13)
-                                  .endsWith("Go + gRPC");
+                .endsWith("Go + gRPC");
         assertThat(admin.findTextField()
-                        .withLabel("New skill cluster name")
-                        .getComponent()
-                        .getValue()).isEmpty();
+                .withLabel("New skill cluster name")
+                .getComponent()
+                .getValue()).isEmpty();
     }
 
     @Test
     void admin_who_adds_an_existing_cluster_is_told_it_exists() {
         admin.findTextField()
-             .withLabel("New skill cluster name")
-             .setValue("java + sql");
+                .withLabel("New skill cluster name")
+                .setValue("java + sql");
         admin.findButton()
-             .withText("Add skill cluster")
-             .click();
+                .withText("Add skill cluster")
+                .click();
 
         assertThat(clusterNames()).hasSize(12);
         assertThat(admin.findTextField()
-                        .withLabel("New skill cluster name")
-                        .getComponent()
-                        .getErrorMessage()).contains("already exists");
+                .withLabel("New skill cluster name")
+                .getComponent()
+                .getErrorMessage()).contains("already exists");
     }
 
     @Test
     void admin_who_adds_without_a_name_is_told_what_is_needed() {
         admin.findButton()
-             .withText("Add skill cluster")
-             .click();
+                .withText("Add skill cluster")
+                .click();
 
         assertThat(clusterNames()).hasSize(12);
         assertThat(admin.findTextField()
-                        .withLabel("New skill cluster name")
-                        .getComponent()
-                        .getErrorMessage()).contains("Enter a name");
+                .withLabel("New skill cluster name")
+                .getComponent()
+                .getErrorMessage()).contains("Enter a name");
     }
 
     @Test
     void admin_renames_a_cluster_to_fix_a_typo() {
         admin.findTextField()
-             .withLabel("New skill cluster name")
-             .setValue("Go + gRPC");
+                .withLabel("New skill cluster name")
+                .setValue("Go + gRPC");
         admin.findButton()
-             .withText("Add skill cluster")
-             .click();
+                .withText("Add skill cluster")
+                .click();
 
         clickOnRow("Go + gRPC", "Rename");
         admin.findTextField()
-             .withLabel("Name")
-             .setValue("Go + gRPC + Docker");
+                .withLabel("Name")
+                .setValue("Go + gRPC + Docker");
         admin.findButton()
-             .withText("Save")
-             .click();
+                .withText("Save")
+                .click();
 
         assertThat(clusterNames()).hasSize(13)
-                                  .endsWith("Go + gRPC + Docker")
-                                  .doesNotContain("Go + gRPC");
+                .endsWith("Go + gRPC + Docker")
+                .doesNotContain("Go + gRPC");
         assertThat(admin.findButton()
-                        .withText("Save")
-                        .exists()).as("rename dialog is closed")
-                                  .isFalse();
+                .withText("Save")
+                .exists()).as("rename dialog is closed")
+                .isFalse();
     }
 
     @Test
     void admin_who_renames_to_another_clusters_name_is_told_it_exists() {
         clickOnRow("C# + Angular", "Rename");
         admin.findTextField()
-             .withLabel("Name")
-             .setValue("java + sql");
+                .withLabel("Name")
+                .setValue("java + sql");
         admin.findButton()
-             .withText("Save")
-             .click();
+                .withText("Save")
+                .click();
 
         assertThat(admin.findTextField()
-                        .withLabel("Name")
-                        .getComponent()
-                        .getErrorMessage()).contains("already exists");
+                .withLabel("Name")
+                .getComponent()
+                .getErrorMessage()).contains("already exists");
         assertThat(clusterNames()).contains("C# + Angular");
     }
 
@@ -142,11 +140,11 @@ class SkillClustersViewTest {
 
         clickOnRow("Java + SQL", "Rename");
         admin.findTextField()
-             .withLabel("Name")
-             .setValue("Something else");
+                .withLabel("Name")
+                .setValue("Something else");
         admin.findButton()
-             .withText("Cancel")
-             .click();
+                .withText("Cancel")
+                .click();
 
         assertThat(clusterNames()).isEqualTo(before);
     }
@@ -161,35 +159,35 @@ class SkillClustersViewTest {
         confirm.confirm();
 
         assertThat(clusterNames()).hasSize(11)
-                                  .doesNotContain("Java + SQL");
+                .doesNotContain("Java + SQL");
     }
 
     @Test
     void admin_who_cancels_a_removal_keeps_the_cluster() {
         clickOnRow("Java + SQL", "Remove");
         admin.find(ConfirmDialogLocator::new)
-             .cancel();
+                .cancel();
 
         assertThat(clusterNames()).hasSize(12)
-                                  .contains("Java + SQL");
+                .contains("Java + SQL");
     }
 
     private void clickOnRow(String clusterName, String action) {
         int row = clusterNames().indexOf(clusterName);
         assertThat(row).as("row of " + clusterName)
-                       .isGreaterThanOrEqualTo(0);
+                .isGreaterThanOrEqualTo(0);
         admin.findButton()
-             .withText(action)
-             .inside(admin.findGrid(SkillClusterRow.class)
-                          .getCellComponent(row, 1))
-             .click();
+                .withText(action)
+                .inside(admin.findGrid(SkillClusterRow.class)
+                        .getCellComponent(row, 1))
+                .click();
     }
 
     private List<String> clusterNames() {
         GridLocator<SkillClusterRow> grid = admin.findGrid(SkillClusterRow.class);
         return IntStream.range(0, grid.size())
-                        .mapToObj(grid::getRow)
-                        .map(SkillClusterRow::name)
-                        .toList();
+                .mapToObj(grid::getRow)
+                .map(SkillClusterRow::name)
+                .toList();
     }
 }

@@ -18,9 +18,9 @@ class SkillClusterServiceTest {
     @Test
     void org_taxonomy_of_twelve_clusters_is_there_from_the_start() {
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                                     .hasSize(12)
-                                     .startsWith("Java + Spring Boot + REST")
-                                     .endsWith("C# + Angular", "React + Node.js");
+                .hasSize(12)
+                .startsWith("Java + Spring Boot + REST")
+                .endsWith("C# + Angular", "React + Node.js");
     }
 
     @Test
@@ -28,8 +28,8 @@ class SkillClusterServiceTest {
         service.add("  Go + gRPC ");
 
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                                     .hasSize(13)
-                                     .endsWith("Go + gRPC");
+                .hasSize(13)
+                .endsWith("Go + gRPC");
     }
 
     @Test
@@ -50,8 +50,8 @@ class SkillClusterServiceTest {
         service.rename(id, "Java + Spring Boot");
 
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                                     .contains("Java + Spring Boot")
-                                     .doesNotContain("Java + Sprng Boot");
+                .contains("Java + Spring Boot")
+                .doesNotContain("Java + Sprng Boot");
     }
 
     @Test
@@ -61,7 +61,7 @@ class SkillClusterServiceTest {
         service.rename(id, "JAVA + SQL");
 
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                                     .contains("JAVA + SQL");
+                .contains("JAVA + SQL");
     }
 
     @Test
@@ -77,17 +77,17 @@ class SkillClusterServiceTest {
         service.remove(idOf("Java + SQL"));
 
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                                     .hasSize(11)
-                                     .doesNotContain("Java + SQL");
+                .hasSize(11)
+                .doesNotContain("Java + SQL");
     }
 
     private long idOf(String name) {
         return service.findAll()
-                      .stream()
-                      .filter(r -> r.name()
-                                    .equals(name))
-                      .findFirst()
-                      .orElseThrow()
-                      .id();
+                .stream()
+                .filter(r -> r.name()
+                        .equals(name))
+                .findFirst()
+                .orElseThrow()
+                .id();
     }
 }

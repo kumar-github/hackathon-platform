@@ -30,9 +30,10 @@
     align-items: center;
     gap: 9px;
     margin: 0 0 8px;
-    font-family: var(--hb-font-heading);
+    /*font-family: var(--hb-font-heading);*/
+    font-family: var(--hb-font-heading), sans-serif;
     font-size: 28px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: -.015em;
     color: var(--hb-text);
 }

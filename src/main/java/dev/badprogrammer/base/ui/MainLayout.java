@@ -9,7 +9,6 @@ import com.vaadin.flow.component.icon.SvgIcon;
 import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.Layout;
-
 import dev.badprogrammer.hackathoncore.ui.HackathonsView;
 import dev.badprogrammer.skillclusters.ui.SkillClustersView;
 
@@ -28,6 +27,16 @@ public final class MainLayout extends AppLayout {
 
     private static SvgIcon icon(String name) {
         return new SvgIcon("icons/nav/" + name + ".svg");
+    }
+
+    /**
+     * An icon in the shared 20x20 alignment box, so icons of different natural shapes sit centered on a common
+     * footprint regardless of their own geometry.
+     */
+    private static Component navIcon(String name) {
+        var wrapper = new Div(icon(name));
+        wrapper.addClassName("hb-navicowrap");
+        return wrapper;
     }
 
     /**
@@ -51,19 +60,19 @@ public final class MainLayout extends AppLayout {
 
     private SideNav createHomeNav() {
         var nav = new SideNav();
-        nav.addItem(new SideNavItem("Hackathons", HackathonsView.class, icon("hackathons")));
+        nav.addItem(new SideNavItem("Hackathons", HackathonsView.class, navIcon("hackathons")));
         return nav;
     }
 
     private SideNav createReferenceDataNav() {
         var nav = new SideNav("Reference Data");
-        nav.addItem(new SideNavItem("Skill Clusters", SkillClustersView.class, icon("skill-clusters")),
-                    new SideNavItem("Venues", VenuesView.class, icon("venues")),
-                    new SideNavItem("Panel Directory", PanelDirectoryView.class, icon("panel-directory")),
-                    new SideNavItem("Stage Types", StageTypesView.class, icon("stage-types")),
-                    new SideNavItem("Rubric Templates", RubricTemplatesView.class, templateIcon("rubric-templates")),
-                    new SideNavItem("Problem Statement Library", ProblemStatementLibraryView.class,
-                                    templateIcon("problem-statement-library")));
+        nav.addItem(new SideNavItem("Skill Clusters", SkillClustersView.class, navIcon("skill-clusters")),
+                new SideNavItem("Venues", VenuesView.class, navIcon("venues")),
+                new SideNavItem("Panel Directory", PanelDirectoryView.class, navIcon("panel-directory")),
+                new SideNavItem("Stage Types", StageTypesView.class, navIcon("stage-types")),
+                new SideNavItem("Rubric Templates", RubricTemplatesView.class, templateIcon("rubric-templates")),
+                new SideNavItem("Problem Statement Library", ProblemStatementLibraryView.class,
+                        templateIcon("problem-statement-library")));
         return nav;
     }
 

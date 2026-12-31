@@ -14,7 +14,6 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-
 import dev.badprogrammer.base.ui.PageHeader;
 import dev.badprogrammer.base.ui.Toast;
 import dev.badprogrammer.skillclusters.DuplicateSkillClusterNameException;
@@ -30,16 +29,16 @@ public class SkillClustersView extends Div {
 
     private static final String NAME_REQUIRED = "Enter a name, e.g. Java + Spring Boot + REST";
 
-    private final SkillClusterService   service;
-    private final TextField             newName = new TextField("New skill cluster name");
-    private final Grid<SkillClusterRow> grid    = new Grid<>();
+    private final SkillClusterService service;
+    private final TextField newName = new TextField("New skill cluster name");
+    private final Grid<SkillClusterRow> grid = new Grid<>();
 
     SkillClustersView(SkillClusterService service) {
         this.service = service;
         addClassName("hb-page");
 
         add(new PageHeader("Skill Clusters").eyebrow("Reference Data")
-                                            .icon("icons/reference-data.svg"));
+                .icon("icons/reference-data.svg"));
         add(createQuickAdd(), createGrid());
         refresh();
     }
@@ -69,13 +68,13 @@ public class SkillClustersView extends Div {
     private Div createGrid() {
         grid.addThemeVariants(GridVariant.NO_BORDER);
         grid.addColumn(SkillClusterRow::name)
-            .setHeader("Name")
-            .setFlexGrow(1);
+                .setHeader("Name")
+                .setFlexGrow(1);
         grid.addComponentColumn(this::createActions)
-            .setHeader("")
-            .setAutoWidth(true)
-            .setFlexGrow(0)
-            .setPartNameGenerator(row -> "row-actions");
+                .setHeader("")
+                .setAutoWidth(true)
+                .setFlexGrow(0)
+                .setPartNameGenerator(row -> "row-actions");
         grid.setAllRowsVisible(true);
 
         Div card = new Div(grid);
@@ -113,8 +112,8 @@ public class SkillClustersView extends Div {
     }
 
     private void openRenameDialog(SkillClusterRow row) {
-        Dialog    dialog = new Dialog("Rename skill cluster");
-        TextField name   = new TextField("Name");
+        Dialog dialog = new Dialog("Rename skill cluster");
+        TextField name = new TextField("Name");
         name.addClassName("hb-reserve-error");
         name.setValue(row.name());
         name.setWidth("24em");
@@ -139,7 +138,7 @@ public class SkillClustersView extends Div {
         Button cancel = new Button("Cancel", e -> dialog.close());
         dialog.add(name);
         dialog.getFooter()
-              .add(cancel, save);
+                .add(cancel, save);
         dialog.open();
         name.focus();
     }
