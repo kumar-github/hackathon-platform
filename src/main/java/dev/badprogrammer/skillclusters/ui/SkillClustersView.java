@@ -59,6 +59,7 @@ public class SkillClustersView extends Div {
 
         HorizontalLayout row = new HorizontalLayout(newName, add);
         row.setWidthFull();
+        row.addClassName("hb-quick-add-row");
         row.setFlexGrow(1, newName);
         // Top-aligned, so an error message under the field doesn't push the button down
         row.setDefaultVerticalComponentAlignment(FlexComponent.Alignment.START);
@@ -70,7 +71,7 @@ public class SkillClustersView extends Div {
     }
 
     private Div createGrid() {
-        grid.addThemeVariants(GridVariant.NO_BORDER);
+        grid.addThemeVariants(GridVariant.NO_BORDER, GridVariant.WRAP_CELL_CONTENT);
         grid.addColumn(SkillClusterRow::name)
                 .setHeader("Name")
                 .setFlexGrow(1);

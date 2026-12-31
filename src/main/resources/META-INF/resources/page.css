@@ -81,3 +81,34 @@
     --vaadin-grid-row-background-color: transparent;
     --vaadin-grid-cell-background-color: transparent;
 }
+
+/*
+ * Narrow viewports (phones, small tablets): the page gives back some of its side padding, and the
+ * quick-add row wraps so the button drops under the field at full width instead of squeezing it.
+ */
+@media (max-width: 600px) {
+    .hb-page {
+        padding: 16px 16px 40px;
+    }
+
+    .hb-card {
+        padding: 4px 8px;
+    }
+
+    .hb-card.hb-quick-add {
+        padding: 12px 12px 8px;
+    }
+
+    .hb-page-header h1 {
+        font-size: 24px;
+    }
+
+    .hb-quick-add-row {
+        flex-wrap: wrap;
+    }
+
+    .hb-quick-add-button {
+        width: 100%;
+        margin-top: 0;
+    }
+}

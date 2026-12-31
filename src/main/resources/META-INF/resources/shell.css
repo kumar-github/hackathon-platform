@@ -155,7 +155,8 @@
 .hb-shell::part(navbar) {
     justify-content: flex-end;
     min-height: 0;
-    padding: 14px 40px;
+    /* Same side padding as .hb-page, so the identity chip lines up with the page's right edge */
+    padding: 14px 32px;
     background: var(--hb-surface);
     box-shadow: none;
 }
@@ -184,4 +185,10 @@
     height: 6px;
     border-radius: 50%;
     background: var(--hb-accent);
+}
+
+@media (max-width: 600px) {
+    .hb-shell::part(navbar) {
+        padding: 10px 16px;
+    }
 }
