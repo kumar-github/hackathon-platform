@@ -123,6 +123,7 @@ public class SkillClustersView extends Div {
         newName.setInvalid(false);
         refresh();
         newName.focus();
+        Toast.success("Added " + name.strip());
     }
 
     private void openRenameDialog(SkillClusterRow row) {
@@ -149,6 +150,7 @@ public class SkillClustersView extends Div {
             }
             dialog.close();
             refresh();
+            Toast.success("Renamed to " + name.getValue().strip());
         });
         save.addThemeVariants(ButtonVariant.PRIMARY);
         save.addClickShortcut(Key.ENTER);
