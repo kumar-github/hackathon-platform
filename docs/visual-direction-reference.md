@@ -233,6 +233,12 @@ indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`
 - **One icon system: our own SVGs.** Every icon is a stroke SVG under `META-INF/resources/icons/` shown with `SvgIcon`
   (`currentColor`, 1.8px stroke; the Add button's plus is 2.2px). Do not use `VaadinIcon`, so the font-icon set never
   mixes with ours. To add an icon, draw it on a 24×24 grid in the same style.
+- **Grids don't select rows unless selection does something.** `grid.setSelectionMode(Grid.SelectionMode.NONE)`: the
+  default single selection paints a flat, edge-to-edge highlight (square corners inside a rounded card) that implies
+  rows are clickable and is announced as "selected". Turn selection on per screen only for a real purpose (picking
+  members, bulk actions) and style it then. **Rows have no hover tint either (decided 2026-12-31):** the grid's
+  transparent row/cell backgrounds inside the card most likely hide Aura's hover (not traced), and rows aren't clickable, so a tint would hint at
+  a click that does nothing. Dividers separate rows. Revisit only if scanning wide rows to their buttons proves hard.
 - **A dialog that holds typed input does not close on an outside click** (`setCloseOnOutsideClick(false)`); Cancel and
   Escape still close it.
 - **Unbuilt screens are tagged.** `MainLayout.navItem(...)` adds a `Badge("Soon")` suffix to any nav item whose view

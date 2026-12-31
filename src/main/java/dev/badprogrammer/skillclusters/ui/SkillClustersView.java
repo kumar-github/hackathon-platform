@@ -74,6 +74,8 @@ public class SkillClustersView extends Div {
 
     private Div createGrid() {
         grid.addThemeVariants(GridVariant.NO_BORDER, GridVariant.WRAP_CELL_CONTENT);
+        // Rows do nothing when selected (the actions are the row buttons), so don't offer a highlight that implies they do
+        grid.setSelectionMode(Grid.SelectionMode.NONE);
         grid.addColumn(SkillClusterRow::name)
                 .setHeader("Name")
                 .setFlexGrow(1);

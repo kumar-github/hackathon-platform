@@ -4,7 +4,9 @@ import com.vaadin.browserless.BrowserlessApplicationContext;
 import com.vaadin.browserless.BrowserlessUIContext;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialogLocator;
 import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridLocator;
+import com.vaadin.flow.component.grid.GridNoneSelectionModel;
 import com.vaadin.flow.component.notification.NotificationLocator;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
@@ -110,6 +112,13 @@ class SkillClustersViewTest {
         field.setValue("Go");
         assertThat(field.getComponent()
                 .isInvalid()).isFalse();
+    }
+
+    @Test
+    void grid_rows_cannot_be_selected_because_selecting_one_does_nothing() {
+        assertThat(admin.find(Grid.class)
+                .single()
+                .getSelectionModel()).isInstanceOf(GridNoneSelectionModel.class);
     }
 
     @Test
