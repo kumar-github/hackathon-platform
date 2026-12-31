@@ -3,6 +3,7 @@ package dev.badprogrammer.base.ui;
 import com.vaadin.browserless.BrowserlessApplicationContext;
 import com.vaadin.browserless.BrowserlessUIContext;
 import com.vaadin.flow.component.sidenav.SideNavItem;
+import com.vaadin.flow.router.RouterLink;
 import dev.badprogrammer.hackathoncore.ui.HackathonsView;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +28,32 @@ class MainLayoutTest {
                     .all()).extracting(SideNavItem::getLabel)
                     .containsExactly("Hackathons", "Skill Clusters", "Venues", "Panel Directory",
                             "Stage Types", "Rubric Templates", "Problem Statement Library");
+        } finally {
+            window.getUser()
+                    .close();
+        }
+    }
+
+    @Test
+    void brand_links_home_and_template_libraries_explain_their_clone_badge() {
+        BrowserlessUIContext window = app.newUser()
+                .newWindow();
+        try {
+            window.navigate("venues", VenuesView.class);
+
+            RouterLink brand = window.find(RouterLink.class)
+                    .all()
+                    .getFirst();
+            assertThat(brand.getElement()
+                    .getTextRecursively()).endsWith("Hackathon Platform");
+            assertThat(brand.getHref()).isEmpty();
+
+            assertThat(window.find(SideNavItem.class)
+                    .all()).filteredOn(item -> item.getLabel()
+                            .matches("Rubric Templates|Problem Statement Library"))
+                    .hasSize(2)
+                    .allSatisfy(item -> assertThat(item.getTooltip()
+                            .getText()).contains("clone"));
         } finally {
             window.getUser()
                     .close();

@@ -1476,8 +1476,9 @@ Final implementation, confirmed via a screenshot of the running app:
     `focus()` both lose to the component's own focus on the confirm button). **Still open, awaiting a decision:** (a)
     swap the remove confirmation for a plain `Dialog` so Cancel can be the default (rewrites two tests); (b) centre or
     widen the left-anchored 1040px column on very wide screens; (c) keep or drop the page-header glyph that repeats the
-    eyebrow; (d) raise `--hb-border` contrast (changes every card edge). **Open, not yet done:** brand block as a link home;
-    tooltip/text alternative for the clone badge; confirm-dialog copy (consequences, typographic quotes, undo); dialogs
-    closing on outside click discard typed input; one icon system instead of two; removal of the now-dead
-    `setPartNameGenerator("row-actions")`; deriving `--hb-border`/`--hb-hover` from Aura; marking unbuilt nav items.
+    eyebrow; (d) raise `--hb-border` contrast (changes every card edge). **Done afterwards, one item at a time:** brand
+    block is now a link home; the clone badge is `aria-hidden` and the two template nav items have a tooltip explaining
+    it; the dead `setPartNameGenerator("row-actions")` was removed. **Open, not yet done:** confirm-dialog copy
+    (consequences, typographic quotes, undo); dialogs closing on outside click discard typed input; one icon system
+    instead of two; deriving `--hb-border`/`--hb-hover` from Aura; marking unbuilt nav items.
     **Status: decided and built for items 1–4; the open list above is worked through one item at a time.**

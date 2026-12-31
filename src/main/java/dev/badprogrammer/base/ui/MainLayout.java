@@ -9,6 +9,7 @@ import com.vaadin.flow.component.icon.SvgIcon;
 import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.Layout;
+import com.vaadin.flow.router.RouterLink;
 import dev.badprogrammer.hackathoncore.ui.HackathonsView;
 import dev.badprogrammer.skillclusters.ui.SkillClustersView;
 
@@ -47,16 +48,30 @@ public final class MainLayout extends AppLayout {
     private static Component templateIcon(String name) {
         var badge = new Span(icon("clone"));
         badge.addClassName("hb-clonebadge");
+        badge.getElement().setAttribute("aria-hidden", "true");
         var wrapper = new Div(icon(name), badge);
         wrapper.addClassName("hb-navicowrap");
         return wrapper;
+    }
+
+    /**
+     * A nav item for a clone-then-edit template library. The clone badge on its icon is only a picture, so the same
+     * meaning is also given as a tooltip, which is announced to assistive technology and shown on hover and keyboard
+     * focus.
+     */
+    private static SideNavItem templateItem(String label, Class<? extends Component> view, String iconName) {
+        var item = new SideNavItem(label, view, templateIcon(iconName));
+        item.setTooltipText("A template library: clone a template, then edit your copy");
+        return item;
     }
 
     private Component createBrand() {
         var mark = new Span("H");
         mark.addClassName("hb-brandmark");
         mark.getElement().setAttribute("aria-hidden", "true");
-        var brand = new Div(mark, new Span("Hackathon Platform"));
+        // The brand is a link home, like on most sites; the mark is decorative, so the link's name is the app's name
+        var brand = new RouterLink(HackathonsView.class);
+        brand.add(mark, new Span("Hackathon Platform"));
         brand.addClassName("hb-brand");
         return brand;
     }
@@ -74,9 +89,9 @@ public final class MainLayout extends AppLayout {
                 new SideNavItem("Venues", VenuesView.class, navIcon("venues")),
                 new SideNavItem("Panel Directory", PanelDirectoryView.class, navIcon("panel-directory")),
                 new SideNavItem("Stage Types", StageTypesView.class, navIcon("stage-types")),
-                new SideNavItem("Rubric Templates", RubricTemplatesView.class, templateIcon("rubric-templates")),
-                new SideNavItem("Problem Statement Library", ProblemStatementLibraryView.class,
-                        templateIcon("problem-statement-library")));
+                templateItem("Rubric Templates", RubricTemplatesView.class, "rubric-templates"),
+                templateItem("Problem Statement Library", ProblemStatementLibraryView.class,
+                        "problem-statement-library"));
         return nav;
     }
 

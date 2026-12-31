@@ -208,7 +208,9 @@ indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`
 - **Never remove a focus ring** (see Quick-add row).
 - **Repeated or icon-only controls get an accessible name:** row buttons name their row; the drawer toggle has
   `setAriaLabel("Toggle navigation")`; the empty actions header is a visually hidden "Actions"; decorative marks (the "H"
-  brand mark) are `aria-hidden`.
+  brand mark, the clone badge) are `aria-hidden`. The brand block is a `RouterLink` home, named by the app's name. The two
+  clone-then-edit template items (Rubric Templates, Problem Statement Library) carry a tooltip that says what the badge
+  means, which is also announced to assistive technology; create them with `MainLayout.templateItem(...)`.
 - **Landmarks are labelled:** the first `SideNav` has `aria-label="Main"`, the second is labelled by its "Reference Data"
   section label.
 - **Controls look like what they are:** the "Admin" identity chip is plain text with a dot, not a bordered pill, because

@@ -78,8 +78,7 @@ public class SkillClustersView extends Div {
         grid.addComponentColumn(this::createActions)
                 .setHeader(visuallyHidden("Actions"))
                 .setAutoWidth(true)
-                .setFlexGrow(0)
-                .setPartNameGenerator(row -> "row-actions");
+                .setFlexGrow(0);
         grid.setAllRowsVisible(true);
         grid.setEmptyStateText("No skill clusters yet. Add the first one above.");
 
