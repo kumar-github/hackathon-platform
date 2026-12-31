@@ -141,8 +141,13 @@ public class SkillClustersView extends Div {
                 name.setErrorMessage(NAME_REQUIRED);
                 return;
             }
+            String newName = name.getValue().strip();
+            if (newName.equals(row.name())) {
+                dialog.close();
+                return;
+            }
             try {
-                service.rename(row.id(), name.getValue());
+                service.rename(row.id(), newName);
             } catch (DuplicateSkillClusterNameException ex) {
                 name.setInvalid(true);
                 name.setErrorMessage(ex.getMessage());
@@ -150,7 +155,7 @@ public class SkillClustersView extends Div {
             }
             dialog.close();
             refresh();
-            Toast.success("Renamed to " + name.getValue().strip());
+            Toast.success("Renamed to " + newName);
         });
         save.addThemeVariants(ButtonVariant.PRIMARY);
         save.addClickShortcut(Key.ENTER);

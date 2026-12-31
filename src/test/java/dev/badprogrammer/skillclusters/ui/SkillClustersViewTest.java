@@ -4,6 +4,7 @@ import com.vaadin.browserless.BrowserlessApplicationContext;
 import com.vaadin.browserless.BrowserlessUIContext;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialogLocator;
 import com.vaadin.flow.component.grid.GridLocator;
+import com.vaadin.flow.component.notification.NotificationLocator;
 import dev.badprogrammer.skillclusters.SkillClusterRow;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -115,6 +116,40 @@ class SkillClustersViewTest {
                 .withText("Save")
                 .exists()).as("rename dialog is closed")
                 .isFalse();
+    }
+
+    @Test
+    void admin_who_saves_a_rename_without_changing_the_name_gets_no_toast() {
+        List<String> before = clusterNames();
+
+        clickOnRow("Java + SQL", "Rename");
+        admin.findButton()
+                .withText("Save")
+                .click();
+
+        assertThat(clusterNames()).isEqualTo(before);
+        assertThat(admin.findButton()
+                .withText("Save")
+                .exists()).as("rename dialog is closed")
+                .isFalse();
+        assertThat(admin.find(NotificationLocator::new)
+                .exists()).as("a toast")
+                .isFalse();
+    }
+
+    @Test
+    void admin_who_renames_a_cluster_gets_a_toast() {
+        clickOnRow("Java + SQL", "Rename");
+        admin.findTextField()
+                .withLabel("Name")
+                .setValue("Java + SQL + JPA");
+        admin.findButton()
+                .withText("Save")
+                .click();
+
+        assertThat(admin.find(NotificationLocator::new)
+                .exists()).as("a toast")
+                .isTrue();
     }
 
     @Test
