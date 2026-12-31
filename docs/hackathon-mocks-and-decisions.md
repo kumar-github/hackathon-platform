@@ -1,6 +1,7 @@
 # Hackathon Platform — Admin UI Mocks & Decision Log
 
-Status: living log, last updated 2026-12-31 (entries added through #43 — REST API & Spring Security shape reserved,
+Status: living log, last updated 2026-12-31 (entries added through #44 — UI/UX review pass: accessibility, tokens fed to
+Aura, responsive rules, page titles, with its open decisions, entry #44; earlier through #43 — REST API & Spring Security shape reserved,
 entry #37; fully separate UI/API processes considered and rejected, entry #38; Dockerfile vs. compose.yaml decided,
 entry #39; Aura's `font-smoothing: antialiased` found to thin sidebar text vs. the static mock, reset to browser default
 app-wide, entry #40; shell borders removed and content-area background bumped to `#F2F2F4` for background-only zone
@@ -1450,3 +1451,33 @@ Final implementation, confirmed via a screenshot of the running app:
   identified as a false positive — the linter can't resolve custom-property contents, and `tokens.css`'s
   `--hb-font-heading: 'Manrope', sans-serif` already ends in a valid generic. Left as a cosmetic, optional cleanup
   (`font-family: var(--hb-font-heading), sans-serif`), not applied, since the user didn't ask for it to be fixed.
+
+44. **UI/UX review pass over the first slice (Skill Clusters + shell) — what changed, what was decided against, and what
+    is still open (2026-12-31).** A read-only review of the CSS, `MainLayout`, `PageHeader`, `Toast` and the Skill
+    Clusters view against the Vaadin 25.4 docs was followed by fixes in this order, each committed on branch
+    `ui-ux-improvements`: **(1) accessibility and flows** — `--hb-text-muted` darkened from `#A0A4AD` (2.5:1) to `#686C75`
+    (5.3:1 on white) and secondary text to `#555861`, which retires the "pre-existing `#A0A4AD`-on-white label contrast"
+    note carried in entries around #27–#31; the three focus-ring suppressions in `base.css` removed (they hid the ring from
+    keyboard users, including on the destructive default button of the remove confirmation); row buttons given
+    `aria-label`s that name the row, a visually hidden "Actions" column header, a labelled drawer toggle and main nav,
+    `aria-hidden` on the brand mark; the "Admin" chip lost its button-like border; Enter handled with `keydown`, Enter
+    saves in dialogs, errors clear on typing, `maxLength(100)`, focus returns to the field after an add; grid empty
+    state. **(2) Aura token alignment** — `tokens.css` now feeds Aura (`--aura-background-color-light`,
+    `--aura-neutral-light`, `--aura-app-background`, `--aura-font-family`, `--aura-font-smoothing: auto`), the side nav and
+    app layout use their documented properties instead of `::part()` overrides, font sizes use `--aura-font-size-*`, and
+    the translucent/blurred navbar became a plain surface; the universal-selector smoothing reset from entry #40 was
+    replaced by the documented property (same visual result). **(3) Responsive pass** — ≤600px rules for page/card/navbar
+    padding, H1 size and the quick-add row wrapping; grid cells wrap instead of truncating; navbar side padding aligned to
+    the page's 32px. **(4) Polish** — consistent add/rename/remove toasts (and none when a rename changes nothing); tab
+    titles `<View> · Hackathon Platform` through an application-wide `PageTitleGenerator`; the unused `@Push` removed;
+    the two Latin font files preloaded. Verified: all requests are same-origin (no Google Fonts, no Instrument Sans),
+    `<html lang="en">` was already set, desktop and 390px layouts checked in the browser.
+    **Tried and abandoned:** making Cancel the default focus of the `ConfirmDialog` (`setAutofocus` and a server-side
+    `focus()` both lose to the component's own focus on the confirm button). **Still open, awaiting a decision:** (a)
+    swap the remove confirmation for a plain `Dialog` so Cancel can be the default (rewrites two tests); (b) centre or
+    widen the left-anchored 1040px column on very wide screens; (c) keep or drop the page-header glyph that repeats the
+    eyebrow; (d) raise `--hb-border` contrast (changes every card edge). **Open, not yet done:** brand block as a link home;
+    tooltip/text alternative for the clone badge; confirm-dialog copy (consequences, typographic quotes, undo); dialogs
+    closing on outside click discard typed input; one icon system instead of two; removal of the now-dead
+    `setPartNameGenerator("row-actions")`; deriving `--hb-border`/`--hb-hover` from Aura; marking unbuilt nav items.
+    **Status: decided and built for items 1–4; the open list above is worked through one item at a time.**

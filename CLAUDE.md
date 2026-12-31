@@ -79,6 +79,17 @@ The Skill Clusters screen is the reference implementation. Each later reference-
       their screen is built.
     - **Row actions:** "Rename" when the name is the only editable field, "Edit" when the record has more fields;
       "Remove" for delete.
+- **Theme wiring and accessibility (from the UI/UX review, 2026-12-31) — details in `docs/visual-direction-reference.md`:**
+    - `tokens.css` feeds Aura (`--aura-background-color-light`, `--aura-neutral-light`, `--aura-font-family`, …). Prefer a
+      documented `--vaadin-*`/`--aura-*` property over a `::part()` override; use `--aura-font-size-*`, not px.
+    - **Never suppress a focus ring** (`--vaadin-focus-ring-width: 0`, `outline: none`). Colours must keep ≥ 4.5:1 text
+      contrast (`--hb-text-muted` is `#686C75`).
+    - Repeated row buttons get `setAriaLabel("Rename " + name)`; empty or icon-only headers and buttons get an accessible
+      name (`.hb-visually-hidden` for text).
+    - Fonts are self-hosted; never add an external font, icon or script URL. Declare only `@PageTitle` on a view:
+      `PageTitleConfig` appends ` · Hackathon Platform`.
+    - Confirm every completed change with `Toast.success` ("Added/Renamed to/Removed X"); no toast when nothing changed.
+    - Narrow-viewport rules (≤600px) live in `page.css` and `shell.css`; check a new screen at 390px wide.
 - **Builds need Docker running** — jOOQ code generation starts a throwaway `postgres:19` at `generate-sources`.
 - **Dev loop:** use `.vaadin/vaadin-dev` (see the `vaadin-devloop` skill) rather than `spring-boot:run`; CSS applies in
   place, but a Java change that adds a method or field restarts the app.

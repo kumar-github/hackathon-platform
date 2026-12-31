@@ -20,8 +20,15 @@ only at heading size where the character registers) without touching anything sm
 all stay exactly as they were.
 
 **Standing rule:** any H1/H2/H3-level heading (page titles, and section/card titles once a screen has them as distinct
-elements, not just bold list/row text) uses Manrope (weights 700/800, loaded via Google Fonts alongside Inter); body,
+elements, not just bold list/row text) uses Manrope (weights 700/800); body,
 labels, table/list text, captions, and buttons stay Inter.
+
+**Fonts are self-hosted (real build).** Inter and Manrope ship as woff2 files under `META-INF/resources/fonts/`
+(latin and latin-ext subsets, SIL OFL licences alongside), declared in `fonts.css`. The app makes no request to Google
+Fonts or any other external host — keep it that way (a screen must not add a CDN font, icon or script). The two Latin
+files are preloaded from `AppShellConfig` so they start downloading with `styles.css` instead of after the `@import`
+chain. Aura's own default font (Instrument Sans) is never fetched, because `--aura-font-family` is set to Inter in
+`tokens.css`. The H1 and the sidebar brand use Manrope **800** (decision log entry #43).
 
 ## Current state: 3 boards
 
@@ -52,7 +59,8 @@ See `visual-direction-source-snapshot.md` for the exact current HTML/CSS of all 
 - **Status chip component** — a small pill (pale tint bg + accent text), shown next to the breadcrumb (e.g. "Draft").
   Reusable pattern for hackathon/candidate/panel status elsewhere in the app.
 - **Sticky, translucent header** — `position:sticky;top:0`, `background:rgba(255,255,255,.95)`,
-  `backdrop-filter:blur(6px)`.
+  `backdrop-filter:blur(6px)`. *(Mock only. The real build uses a plain `--hb-surface` top bar with no blur: in
+  `AppLayout` nothing scrolls under the navbar, so the blur had nothing to blur.)*
 - **Slightly tightened geometry** vs. a looser baseline — card radius, button/field/segment radii and paddings nudged
   down one notch, deliberately not matched to a denser reference's full compactness — a middle point between airy and
   dense.
@@ -62,7 +70,8 @@ See `visual-direction-source-snapshot.md` for the exact current HTML/CSS of all 
   background + bold label; hover (non-active) gets a neutral gray tint only, never the accent color. Two of the six
   Reference Data items (Rubric Templates, Problem Statement Library) carry a small (11px) clone/duplicate glyph badge on
   their icon, cueing the clone-then-edit template-library pattern vs. the other four's flat pick-from-a-list pattern. No
-  collapse-to-icon-rail. Width ~248px, no responsive/mobile variant (internal desktop admin tool). Icons: one
+  collapse-to-icon-rail. Width ~248px. *(Mock had no responsive variant; the real build keeps `AppLayout`'s overlay
+  drawer with a hamburger on narrow viewports and adds the ≤600px rules in "Responsive behaviour" below.)* Icons: one
   thin-stroke line icon per item (1.8px stroke).
 - **Content wrapper anchors left** (`margin:0`, not `margin:0 auto`) — every screen anchors to the sidebar at a fixed
   offset regardless of window width or its own max-width; `margin:0 auto` was tried first and discarded because it
@@ -86,22 +95,22 @@ in `visual-direction-source-snapshot.md`** (which stays as the original referenc
 |---------------------------|----------------------|-------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Page padding (`.hb-page`) | 40px 40px 56px       | **24px 32px 56px** (top / sides / bottom) | The sticky top bar already separates the page from the top edge; 40px on top of it read as a gap. 32px sides pair better with 24px on top and keep the page close to the sidebar. |
 | Max content width         | 980px (per screen)   | 1040px, same on every screen              | One width, set once in `.hb-page`, instead of per-screen values.                                                                                                                  |
-| Page title (H1)           | Manrope 26px / 700   | Manrope **28px** / 700                    | Reads better as the only large element on a page without a description.                                                                                                           |
+| Page title (H1)           | Manrope 26px / 700   | Manrope **28px** / **800**                | Reads better as the only large element on a page without a description. 800 per decision log entry #43; 24px at ≤600px.                                                           |
 | Gap between stacked cards | ~22px                | 22px (`.hb-card` margin-bottom)           | unchanged                                                                                                                                                                         |
 | Header → first card       | ~36px (title + 28px) | **24px**                                  | The gap was sized for a title plus a description; without a description it was too large.                                                                                         |
 
 ### Page header (`PageHeader`)
 
-Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/700) with an optional **glyph** beside it,
+Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/800) with an optional **glyph** beside it,
 optional **description**. An action button, when present, sits on the right.
 
-- **Eyebrow:** 11px, weight 700, uppercase, 0.05em tracking, `--hb-text-muted`, 6px above the title. Names the section
+- **Eyebrow:** 12px (`--aura-font-size-xs`), weight 700, uppercase, 0.05em tracking, `--hb-text-muted`, 6px above the title. Names the section
   the page belongs to — every Reference Data screen uses "Reference Data".
 - **Glyph:** 16px, `--hb-text-muted`, 9px right of the title text, vertically centered. Reference Data screens use the
   stacked-layers glyph `icons/reference-data.svg` (the mock's placeholder reference-data glyph, now a real file).
 - **Description is optional and off by default.** The mock's long explanatory paragraph under the title was dropped on
   Skill Clusters — the screen explains itself and the paragraph added noise. Add one only when something genuinely
-  non-obvious needs saying. When present: 14.5px, `--hb-text-secondary`, max 480px, 8px below the title.
+  non-obvious needs saying. When present: `--aura-font-size-m`, `--hb-text-secondary`, max 60ch, 8px below the title.
 - **Spacing:** title block → first card is 24px (`.hb-page-header` margin-bottom). The title's own 8px bottom margin
   only
   applies when a description follows it (`h1:last-child` has none).
@@ -117,14 +126,18 @@ optional **description**. An action button, when present, sits on the right.
   `--vaadin-grid-background`, `--vaadin-grid-row-background-color`, `--vaadin-grid-cell-background-color`, all
   `transparent`.
 - Row actions are tertiary `Button`s ("Rename" where the only editable thing is the name, "Edit" where there are more
-  fields; "Remove" with the error variant), not the mock's link-buttons.
+  fields; "Remove" with the error variant), not the mock's link-buttons. Every row repeats the same visible text, so give
+  each button `setAriaLabel("Rename " + row.name())`; the actions column's header is a visually hidden "Actions"
+  (`.hb-visually-hidden`), not an empty string.
+- Use `GridVariant.WRAP_CELL_CONTENT` so long names wrap instead of truncating with "…" on a phone, and
+  `setEmptyStateText(...)` so an empty list says what to do instead of showing a blank card.
 
 ### Quick-add row (inline "add one" form above a list)
 
 Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled text field and a primary button.
 
 - Card padding is 16px 20px 12px (a notch less vertically than at the sides; the label line adds its own air above the
-  text).
+  text); 12px 12px 8px at ≤600px.
 - **The button is top-aligned**, offset by the label height (`.hb-quick-add-button`, `margin-top: 24px`) so it lines up
   with the input. Do not bottom-align it: an inline error under the field grows the field and pushes a bottom-aligned
   button down.
@@ -141,29 +154,81 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   applies to fields in dialogs and any future form automatically. The message is 23px tall (16px glyph + 4px field gap +
   3px). To stop an error from resizing its container, add the `hb-reserve-error` class to the field: the quick-add
   field and the fields in dialogs (e.g. the rename dialog) use it. Fields in a layout that may grow don't need it.
-- **Confirm dialogs:** `base.css` zeroes `--vaadin-focus-ring-width` on a `ConfirmDialog`'s confirm button. Vaadin
-  focuses it
-  on open and shows the ring even after a mouse click, which looks wrong on the red button. Cancel and all other buttons
-  keep their keyboard focus ring.
-- **Row action buttons:** give Rename/Edit/Remove-style tertiary buttons in a grid row the `hb-row-action` class
-  (`base.css` zeroes
-  `--vaadin-focus-ring-width`), so closing their dialog with Escape doesn't leave a ring on the row. Also give the
-  actions column
-  `setPartNameGenerator(row -> "row-actions")`: `base.css` hides the grid cell's focus box for that part, so Escape
-  doesn't draw
-  one box around both buttons. Data cells keep the grid's cell focus ring.
+- **Focus rings are never suppressed.** An earlier version zeroed `--vaadin-focus-ring-width` on the confirm button,
+  on `hb-row-action` buttons and on the grid's action cell to hide the ring Vaadin restores after a dialog closes. That
+  also hid the ring from keyboard users (WCAG 2.4.7), including on the destructive default button, so those rules are
+  gone. Do not add them back. Known limit: `ConfirmDialog` focuses its confirm button on open whatever the server asks
+  (`setAutofocus` and a server-side `focus()` on a custom Cancel button were both tried and lose), so Enter on a remove
+  confirmation removes. Making Cancel the default needs a plain `Dialog` instead (open decision).
 - **Notifications:** show them with `Toast.success(message)` (`base/ui`): top right, 5 s, `SUCCESS` variant and a
   check-circle glyph
-  in green before the message. `tokens.css`
+  in green before the message. Every completed change confirms the same way ("Added X", "Renamed to X", "Removed X");
+  a save that changes nothing (same name) just closes the dialog with no toast. `tokens.css`
   sets `--aura-notification-color-scheme: dark`, so every notification is a dark card that stands out against the light
   UI.
-- Enter in the field submits, same as the button.
+- Enter in the field submits, same as the button (`addKeyDownListener`, not the deprecated `keypress`); Enter in a
+  dialog's field triggers its primary button (`addClickShortcut(Key.ENTER)`). After a successful add, focus returns to
+  the field. The inline error clears as soon as the user types. Name fields have `setMaxLength(100)`. Dialog fields use
+  `min(24em, 100%)` so they never overflow a phone.
+
+### Tokens fed to Aura (2026-12-31)
+
+`tokens.css` owns the brand values (`--hb-*`) **and hands them to Aura**, so everything Aura computes (borders, field,
+dialog and grid surfaces, secondary text, overlay colours) follows them instead of being overridden component by
+component:
+
+| Aura property                       | Set to                  | Replaces                                              |
+|-------------------------------------|-------------------------|-------------------------------------------------------|
+| `--aura-background-color-light`     | `--hb-background`       | per-component background overrides                    |
+| `--aura-neutral-light`              | `--hb-text`             | hardcoded body/text colour                            |
+| `--aura-app-background`             | `--hb-background`       | `html, body { background }` and `::part(content)`     |
+| `--aura-font-family`                | `--hb-font-body`        | `body { font-family }`                                |
+| `--aura-font-smoothing`             | `auto`                  | the `html body *` universal-selector reset (#40)      |
+| `--aura-accent-color-light/-dark`   | `--hb-accent`           | (unchanged)                                           |
+
+Prefer a documented `--vaadin-*` / `--aura-*` property over a `::part()` override whenever one exists: the side nav
+uses `--vaadin-side-nav-item-*`, `--vaadin-side-nav-items-gap` and `--vaadin-side-nav-label-*`, and the app layout uses
+`--aura-app-layout-inset` and `--aura-app-layout-border-width`. `::part()` is kept only for states Aura exposes no
+property for (nav hover/current, the 36px item height). Font sizes use Aura's rem tokens (`--aura-font-size-xs/s/m`),
+not px, so they follow the user's font scaling. The app is light-scheme only (`color-scheme: light` in `base.css`), so
+no dark values are set.
 
 ### Accent color
 
 Aura's accent is mapped to the project's indigo in `tokens.css` (`--aura-accent-color-light/-dark: var(--hb-accent)`).
 Without it, primary buttons, tertiary button text and focus rings render in Aura's default blue instead of the Hybrid
 indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`), not the `LUMO_*`/`AURA_*` ones.
+
+### Accessibility conventions (2026-12-31)
+
+- **Text contrast ≥ 4.5:1.** `--hb-text-muted` is `#686C75` (5.3:1 on white, 4.7:1 on the page background); it was
+  `#A0A4AD` (2.5:1 / 2.2:1) and failed AA. `--hb-text-secondary` is `#555861`. Check any new colour against both
+  `--hb-surface` and `--hb-background`. Known gap: `--hb-border` (`#ECEDF0`) is 1.17:1 on white, a deliberate soft look
+  for card edges that is below the 3:1 non-text guideline (open decision).
+- **Never remove a focus ring** (see Quick-add row).
+- **Repeated or icon-only controls get an accessible name:** row buttons name their row; the drawer toggle has
+  `setAriaLabel("Toggle navigation")`; the empty actions header is a visually hidden "Actions"; decorative marks (the "H"
+  brand mark) are `aria-hidden`.
+- **Landmarks are labelled:** the first `SideNav` has `aria-label="Main"`, the second is labelled by its "Reference Data"
+  section label.
+- **Controls look like what they are:** the "Admin" identity chip is plain text with a dot, not a bordered pill, because
+  it is not interactive.
+
+### Responsive behaviour (2026-12-31)
+
+Desktop is the primary target, but the app must stay usable on a phone. Below `600px` (`page.css`, `shell.css`): page
+padding 16/16/40px, cards 4px 8px (quick-add 12px 12px 8px), H1 24px, navbar side padding 16px, and the quick-add row
+wraps so its button drops under the field at full width. On desktop the navbar's side padding is 32px so the identity chip
+lines up with the page's right edge. `AppLayout`'s own breakpoints still turn the drawer into an overlay with a hamburger,
+and Aura forces its app-layout inset to 0 below 800px wide. The content column stays left-anchored at 1040px on wide
+screens (open decision whether to centre it).
+
+### Page titles
+
+Views declare only `@PageTitle("Skill Clusters")`. `config/PageTitleConfig` registers an application-wide
+`PageTitleGenerator` bean that turns it into the tab title `Skill Clusters · Hackathon Platform`, so several open tabs can
+be told apart. Don't put the app name in a view's `@PageTitle`, and don't use `HasDynamicTitle` unless a title depends on
+data (it takes precedence over the generator).
 
 ### Copy and validation messages
 
@@ -190,7 +255,10 @@ indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`
 substitution with no risk to the Hybrid visual direction: both themes work by setting CSS custom properties on `html`
 (`--aura-*` or `--lumo-*`), which components read to paint their defaults, while the Hybrid recipe overrides at the
 raw-CSS/`::part()` level (hex values, flat borders, no shadow) rather than by setting either theme's variables — so it
-sits on top of whichever base theme is loaded, unaffected by the choice. Aura's flatter, less-rounded default geometry
+sits on top of whichever base theme is loaded, unaffected by the choice. *(Updated 2026-12-31: the real build does set
+Aura's colour, font and accent properties in `tokens.css` so Aura's computed colours follow the brand; see "Tokens fed
+to Aura". It no longer overrides component by component where a documented property exists. The Hybrid look is still
+flat and bordered.)* Aura's flatter, less-rounded default geometry
 is if anything a closer starting point for Hybrid's flat/bordered look than Lumo's softer defaults. Standing rule: never
 mix `--aura-*` and `--lumo-*` custom properties in the same stylesheet.
 
