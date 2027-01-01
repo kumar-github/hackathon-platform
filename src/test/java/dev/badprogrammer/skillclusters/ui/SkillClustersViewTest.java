@@ -135,6 +135,20 @@ class SkillClustersViewTest {
     }
 
     @Test
+    void row_actions_are_icon_buttons_that_carry_the_hover_class() {
+        var actions = admin.find(Button.class, admin.findGrid(SkillClusterRow.class)
+                        .getCellComponent(0, 1))
+                .all();
+
+        assertThat(actions).hasSize(2)
+                .allSatisfy(button -> {
+                    assertThat(button.getClassNames()).contains("hb-row-icon");
+                    assertThat(button.getText()).isEmpty();
+                    assertThat(button.getIcon()).isNotNull();
+                });
+    }
+
+    @Test
     void admin_renames_a_cluster_to_fix_a_typo() {
         admin.findTextField()
                 .withLabel("New skill cluster name")

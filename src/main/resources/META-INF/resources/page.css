@@ -112,3 +112,15 @@
         margin-top: 0;
     }
 }
+
+/*
+ * Icon-only row actions (pencil, trash): Aura's own hover tint on a tertiary button is about 3%, which is invisible on a
+ * bare icon. A soft 10% tint of the icon's own colour (blue for Rename, red for Remove) on hover only. Background only,
+ * so size, spacing and alignment don't change. Scoped to .hb-row-icon.
+ */
+@media (any-hover: hover) {
+    .hb-row-icon:hover {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+}
+

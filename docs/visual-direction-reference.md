@@ -127,10 +127,16 @@ An action button, when present, sits on the right. There is no glyph by default.
   background overrides do **not** fix it. Set the three documented properties on `.hb-card vaadin-grid`:
   `--vaadin-grid-background`, `--vaadin-grid-row-background-color`, `--vaadin-grid-cell-background-color`, all
   `transparent`.
-- Row actions are tertiary `Button`s ("Rename" where the only editable thing is the name, "Edit" where there are more
-  fields; "Remove" with the error variant), not the mock's link-buttons. Every row repeats the same visible text, so give
-  each button `setAriaLabel("Rename " + row.name())`; the actions column's header is a visually hidden "Actions"
-  (`.hb-visually-hidden`), not an empty string.
+- **Row actions are icon-only tertiary `Button`s (changed 2027-01-01; the text buttons were too loud and repeated on
+  every row).** A pencil (`icons/pencil.svg`) for Rename/Edit and a trash can (`icons/trash.svg`) for Remove (error
+  variant), built by `rowAction(...)` in `SkillClustersView`. The words move to the tooltip (`setTooltipText`: "Rename" where
+  the only editable thing is the name, "Edit" where there are more fields, "Remove") and to the aria-label, which also
+  names the row (`setAriaLabel("Rename " + row.name())`), since every row has the same icons. Colours are unchanged from
+  the text buttons (Rename accent, Remove red), always visible. On hover the button gets a soft 10% tint of its own
+  colour (`.hb-row-icon:hover` at the end of `page.css`, background only, so size, spacing and alignment don't change);
+  Aura's own tertiary hover tint is about 3%, invisible on a bare icon. A muted-at-rest / colour-on-hover variant was
+  considered and not adopted. The actions column's header is a visually hidden "Actions" (`.hb-visually-hidden`), not an
+  empty string.
 - Use `GridVariant.WRAP_CELL_CONTENT` so long names wrap instead of truncating with "…" on a phone, and
   `setEmptyStateText(...)` so an empty list says what to do instead of showing a blank card.
 
@@ -233,9 +239,14 @@ indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`
 
 ### Icons, dialogs and unbuilt screens (2026-12-31)
 
-- **One icon system: our own SVGs.** Every icon is a stroke SVG under `META-INF/resources/icons/` shown with `SvgIcon`
-  (`currentColor`, 1.8px stroke; the Add button's plus is 2.2px). Do not use `VaadinIcon`, so the font-icon set never
-  mixes with ours. To add an icon, draw it on a 24×24 grid in the same style.
+- **One icon system: stroke SVG files, shown with `SvgIcon`.** Every icon is an SVG under `META-INF/resources/icons/`
+  (`currentColor`, 24×24). Our own nav/plus/check icons are drawn at 1.8px (plus 2.2px). Icons taken from an established
+  set come from **Lucide** (ISC licence, Feather-derived icons MIT): the row actions `pencil.svg` and `trash.svg` are
+  Lucide's, unedited at its native 2px stroke (the slight difference from our 1.8px was accepted); `LICENSE-lucide.txt`
+  beside them is its full licence text and must stay. Prefer a Lucide icon to drawing one: a hand-drawn pencil and trash
+  can were tried and rejected as not optically tuned. Files are saved in the project; never load an icon from a URL. Do
+  not use `VaadinIcon`, so the font-icon set never mixes with ours. Lucide renames icons (`trash-2` is now `trash`), so
+  check the name in its repository before downloading.
 - **Grids don't select rows unless selection does something.** `grid.setSelectionMode(Grid.SelectionMode.NONE)`: the
   default single selection paints a flat, edge-to-edge highlight (square corners inside a rounded card) that implies
   rows are clickable and is announced as "selected". Turn selection on per screen only for a real purpose (picking

@@ -1495,6 +1495,13 @@ Final implementation, confirmed via a screenshot of the running app:
     main page was checked at desktop and phone widths, not the dialogs, and no test covers dialog size. Fixed with a fixed
     24em plus a separate `setMaxWidth("100%")` (verified by the user at desktop and phone width); a test pins both values.
     **Lesson:** after any sizing change, open every dialog at desktop and phone width.
+    **Icon row actions, redone (2027-01-01):** the first attempt (hand-drawn icons, muted colours, and a dialog width
+    workaround) was reverted in full and redone step by step: Lucide `pencil`/`trash` downloaded with its licence, then
+    the buttons swapped (user checked both dialogs at desktop and phone width), then a soft hover tint. Colours stay as the
+    text buttons had them; muted-at-rest was offered and declined.
+    **Postponed, not decided:** a narrower column (about 720px) for Skill Clusters only, via a view-scoped modifier class
+    (generic `.hb-page` untouched). Revisit once at least one more reference-data screen exists to compare widths
+    against; the open concern is the width jumping between sidebar items and the empty space growing on wide screens.
     **Confirm-dialog copy, done last:** the remove confirmation now reads “<name>” will be removed from the taxonomy. This can’t be undone.
     (typographic quotes and apostrophe, written as `\u` escapes in the source so the file encoding can't mangle them).
     **Not done, deliberately:** a sentence on what happens to hackathons/problem statements that use the cluster, which can't

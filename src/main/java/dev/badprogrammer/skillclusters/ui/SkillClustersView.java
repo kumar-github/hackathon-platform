@@ -108,6 +108,7 @@ public class SkillClustersView extends Div {
     private static Button rowAction(String icon, String action, SkillClusterRow row,
             ComponentEventListener<ClickEvent<Button>> onClick) {
         Button button = new Button(new SvgIcon(icon), onClick);
+        button.addClassName("hb-row-icon");
         button.setAriaLabel(action + " " + row.name());
         button.setTooltipText(action);
         return button;

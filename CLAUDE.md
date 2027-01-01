@@ -77,8 +77,9 @@ The Skill Clusters screen is the reference implementation. Each later reference-
     - **Routes:** the same title in kebab-case (`skill-clusters`, `panel-directory`).
     - **A view lives in its feature's `ui` sub-package.** The remaining placeholder views in `base/ui` move there when
       their screen is built.
-    - **Row actions:** "Rename" when the name is the only editable field, "Edit" when the record has more fields;
-      "Remove" for delete.
+    - **Row actions:** icon-only (Lucide pencil and trash can), via a `rowAction(...)` helper like
+      `SkillClustersView`'s. The words are the tooltip and aria-label: "Rename" when the name is the only editable field,
+      "Edit" when the record has more fields; "Remove" for delete.
 - **Theme wiring and accessibility (from the UI/UX review, 2026-12-31) — details in `docs/visual-direction-reference.md`:**
     - `tokens.css` feeds Aura (`--aura-background-color-light`, `--aura-neutral-light`, `--aura-font-family`, …). Prefer a
       documented `--vaadin-*`/`--aura-*` property over a `::part()` override; use `--aura-font-size-*`, not px.
@@ -89,7 +90,8 @@ The Skill Clusters screen is the reference implementation. Each later reference-
     - Fonts are self-hosted; never add an external font, icon or script URL. Declare only `@PageTitle` on a view:
       `PageTitleConfig` appends ` · Hackathon Platform`.
     - Confirm every completed change with `Toast.success` ("Added/Renamed to/Removed X"); no toast when nothing changed.
-    - Icons are our own SVGs via `SvgIcon` (`icons/`), never `VaadinIcon`. A nav item for an unbuilt screen gets its "Soon"
+    - Icons are SVG files in `icons/` shown via `SvgIcon`, never `VaadinIcon`; take new ones from Lucide (licence file is in
+      `icons/`), don't hand-draw. Never load an icon from a URL. A nav item for an unbuilt screen gets its "Soon"
       tag automatically from `PlaceholderView`.
     - Narrow-viewport rules (≤600px) live in `page.css` and `shell.css`; check a new screen at 390px wide.
 - **Builds need Docker running** — jOOQ code generation starts a throwaway `postgres:19` at `generate-sources`.
