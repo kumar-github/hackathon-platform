@@ -1,5 +1,7 @@
 package dev.badprogrammer.skillclusters.ui;
 
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -92,14 +94,23 @@ public class SkillClustersView extends Div {
     }
 
     private HorizontalLayout createActions(SkillClusterRow row) {
-        Button rename = new Button("Rename", e -> openRenameDialog(row));
+        Button rename = rowAction("icons/pencil.svg", "Rename", row, e -> openRenameDialog(row));
         rename.addThemeVariants(ButtonVariant.TERTIARY);
-        Button remove = new Button("Remove", e -> confirmRemove(row));
+        Button remove = rowAction("icons/trash.svg", "Remove", row, e -> confirmRemove(row));
         remove.addThemeVariants(ButtonVariant.TERTIARY, ButtonVariant.ERROR);
-        // Every row has the same visible text, so give assistive technology the row's name too
-        rename.setAriaLabel("Rename " + row.name());
-        remove.setAriaLabel("Remove " + row.name());
         return new HorizontalLayout(rename, remove);
+    }
+
+    /**
+     * An icon-only row action. With no visible text, the tooltip is the sighted user's label and the aria-label (which
+     * also names the row, as every row has the same icons) is the screen reader's.
+     */
+    private static Button rowAction(String icon, String action, SkillClusterRow row,
+            ComponentEventListener<ClickEvent<Button>> onClick) {
+        Button button = new Button(new SvgIcon(icon), onClick);
+        button.setAriaLabel(action + " " + row.name());
+        button.setTooltipText(action);
+        return button;
     }
 
     /**

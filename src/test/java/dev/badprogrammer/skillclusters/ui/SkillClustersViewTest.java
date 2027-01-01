@@ -2,6 +2,7 @@ package dev.badprogrammer.skillclusters.ui;
 
 import com.vaadin.browserless.BrowserlessApplicationContext;
 import com.vaadin.browserless.BrowserlessUIContext;
+import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialogLocator;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
@@ -270,10 +271,11 @@ class SkillClustersViewTest {
         int row = clusterNames().indexOf(clusterName);
         assertThat(row).as("row of " + clusterName)
                 .isGreaterThanOrEqualTo(0);
-        admin.findButton()
-                .withText(action)
-                .inside(admin.findGrid(SkillClusterRow.class)
+        // The row actions are icon-only, so they are found by the aria-label that names action and row
+        admin.find(Button.class, admin.findGrid(SkillClusterRow.class)
                         .getCellComponent(row, 1))
+                .withAriaLabel(action + " " + clusterName)
+                .single()
                 .click();
     }
 
