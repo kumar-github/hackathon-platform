@@ -177,8 +177,10 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   UI.
 - Enter in the field submits, same as the button (`addKeyDownListener`, not the deprecated `keypress`); Enter in a
   dialog's field triggers its primary button (`addClickShortcut(Key.ENTER)`). After a successful add, focus returns to
-  the field. The inline error clears as soon as the user types. Name fields have `setMaxLength(100)`. Dialog fields use
-  `min(24em, 100%)` so they never overflow a phone.
+  the field. The inline error clears as soon as the user types. Name fields have `setMaxLength(100)`. A dialog's field has a **fixed
+  width** (`setWidth("24em")`): an auto-sized dialog takes its width from its content, so the field sets the dialog's size.
+  Never give that field a percentage (`min(24em, 100%)` was tried and collapsed the dialog to the field's default width,
+  clipping long names). Fitting a phone is a separate, still-open step.
 
 ### Tokens fed to Aura (2026-12-31)
 

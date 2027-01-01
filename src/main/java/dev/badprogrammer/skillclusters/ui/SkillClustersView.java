@@ -152,7 +152,7 @@ public class SkillClustersView extends Div {
         TextField name = new TextField("Name");
         name.addClassName("hb-reserve-error");
         name.setValue(row.name());
-        name.setWidth("min(24em, 100%)");
+        name.setWidth("24em");
         name.setMaxLength(MAX_NAME_LENGTH);
         name.setValueChangeMode(ValueChangeMode.EAGER);
         keepMissingNameErrorUntilNamed(name);
