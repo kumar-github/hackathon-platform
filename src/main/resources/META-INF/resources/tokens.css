@@ -29,4 +29,8 @@ html {
 
     /* Notifications use a dark scheme, so they stand out against the light UI */
     --aura-notification-color-scheme: dark;
+
+    /* Tooltips are dark too, for the same reason: they read as a hint over the content, not as part of it */
+    --vaadin-tooltip-background: var(--hb-text);
+    --vaadin-tooltip-text-color: var(--hb-surface);
 }

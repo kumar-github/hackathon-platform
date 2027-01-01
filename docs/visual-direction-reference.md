@@ -181,6 +181,9 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   a save that changes nothing (same name) just closes the dialog with no toast. `tokens.css`
   sets `--aura-notification-color-scheme: dark`, so every notification is a dark card that stands out against the light
   UI.
+- **Tooltips are dark too** (added 2027-01-01): `tokens.css` sets `--vaadin-tooltip-background` to `--hb-text` and
+  `--vaadin-tooltip-text-color` to `--hb-surface`, the documented Aura properties, globally, so the row-action and nav
+  tooltips match. Light scheme only (see `base.css`); a dark scheme would need the values inverted.
 - Enter in the field submits, same as the button (`addKeyDownListener`, not the deprecated `keypress`); Enter in a
   dialog's field triggers its primary button (`addClickShortcut(Key.ENTER)`). After a successful add, focus returns to
   the field. The inline error clears as soon as the user types. Name fields have `setMaxLength(100)`. A dialog's field has a **fixed
