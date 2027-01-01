@@ -14,6 +14,7 @@ import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.SvgIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.shared.Tooltip;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
@@ -106,18 +107,18 @@ public class SkillClustersView extends Div {
      * also names the row, as every row has the same icons) is the screen reader's.
      */
     private static Button rowAction(String icon, String action, SkillClusterRow row,
-            ComponentEventListener<ClickEvent<Button>> onClick) {
+                                    ComponentEventListener<ClickEvent<Button>> onClick) {
         Button button = new Button(new SvgIcon(icon), onClick);
         button.addClassName("hb-row-icon");
         button.setAriaLabel(action + " " + row.name());
-        button.setTooltipText(action);
+        button.setTooltipText(action).withPosition(Tooltip.TooltipPosition.TOP);
         return button;
     }
 
     /**
      * Vaadin re-validates a field on every value change and, with no constraints set, counts any value (even just
-     * spaces) as valid, which would clear our "name is required" error. Put it back while the value is blank; real
-     * text clears it, and so does any other message, as before.
+     * spaces) as valid, which would clear our "name is required" error. Put it back while the value is blank; real text
+     * clears it, and so does any other message, as before.
      */
     private static void keepMissingNameErrorUntilNamed(TextField field) {
         field.addValueChangeListener(e -> {
