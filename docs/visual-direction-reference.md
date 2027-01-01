@@ -179,8 +179,9 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   dialog's field triggers its primary button (`addClickShortcut(Key.ENTER)`). After a successful add, focus returns to
   the field. The inline error clears as soon as the user types. Name fields have `setMaxLength(100)`. A dialog's field has a **fixed
   width** (`setWidth("24em")`): an auto-sized dialog takes its width from its content, so the field sets the dialog's size.
-  Never give that field a percentage (`min(24em, 100%)` was tried and collapsed the dialog to the field's default width,
-  clipping long names). Fitting a phone is a separate, still-open step.
+  Never put a percentage in that width (`min(24em, 100%)` was tried and collapsed the dialog to the field's default
+  width, clipping long names). To fit a phone, add a separate `setMaxWidth("100%")`: a percentage `max-width` is ignored
+  when the dialog sizes itself from its content and applied afterwards, so desktop stays 24em. Check it at 390px.
 
 ### Tokens fed to Aura (2026-12-31)
 

@@ -1489,6 +1489,12 @@ Final implementation, confirmed via a screenshot of the running app:
     click; the two remaining `VaadinIcon`s (Add button, toast) became our own SVGs; nav items of unbuilt screens carry a
     "Soon" `Badge` (derived from `PlaceholderView`). The tag narrowed the label of "Problem Statement Library" until it
     was cut off with an ellipsis; widening the 248px drawer was rejected, so nav labels now wrap instead of truncating.
+    **Rename dialog width regression, found and fixed (2026-12-31/2027-01-01):** the responsive pass changed the dialog
+    field from `setWidth("24em")` to `min(24em, 100%)`; the percentage depends on the dialog, which sizes itself from the
+    field, so the dialog collapsed to the field's default width and clipped long names. It went unnoticed because only the
+    main page was checked at desktop and phone widths, not the dialogs, and no test covers dialog size. Fixed with a fixed
+    24em plus a separate `setMaxWidth("100%")` (verified by the user at desktop and phone width); a test pins both values.
+    **Lesson:** after any sizing change, open every dialog at desktop and phone width.
     **Confirm-dialog copy, done last:** the remove confirmation now reads “<name>” will be removed from the taxonomy. This can’t be undone.
     (typographic quotes and apostrophe, written as `\u` escapes in the source so the file encoding can't mangle them).
     **Not done, deliberately:** a sentence on what happens to hackathons/problem statements that use the cluster, which can't

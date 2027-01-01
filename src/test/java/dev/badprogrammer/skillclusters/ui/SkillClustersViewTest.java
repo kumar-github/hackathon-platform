@@ -122,6 +122,18 @@ class SkillClustersViewTest {
     }
 
     @Test
+    void rename_dialog_field_keeps_its_fixed_width_and_may_shrink_on_a_phone() {
+        clickOnRow("Java + SQL", "Rename");
+
+        var field = admin.find(TextField.class)
+                .withLabel("Name")
+                .single();
+        // The width must stay a plain length: a percentage here collapses the dialog to the field's default width
+        assertThat(field.getWidth()).isEqualTo("24em");
+        assertThat(field.getMaxWidth()).isEqualTo("100%");
+    }
+
+    @Test
     void admin_renames_a_cluster_to_fix_a_typo() {
         admin.findTextField()
                 .withLabel("New skill cluster name")

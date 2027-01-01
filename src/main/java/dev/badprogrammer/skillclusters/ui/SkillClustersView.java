@@ -152,7 +152,10 @@ public class SkillClustersView extends Div {
         TextField name = new TextField("Name");
         name.addClassName("hb-reserve-error");
         name.setValue(row.name());
+        // The field sets the dialog's width (an auto-sized dialog takes its content's). The separate max-width lets it
+        // shrink on a phone; a percentage inside the width itself would collapse the dialog
         name.setWidth("24em");
+        name.setMaxWidth("100%");
         name.setMaxLength(MAX_NAME_LENGTH);
         name.setValueChangeMode(ValueChangeMode.EAGER);
         keepMissingNameErrorUntilNamed(name);
