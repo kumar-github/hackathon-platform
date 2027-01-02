@@ -3,6 +3,7 @@ package dev.badprogrammer.skillclusters.ui;
 import com.vaadin.flow.component.ClickEvent;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.Key;
+import com.vaadin.flow.component.ScrollIntoViewOption;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
@@ -27,6 +28,7 @@ import dev.badprogrammer.skillclusters.SkillClusterService;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 /**
  * The org's shared skill taxonomy: quick-add row above a list with rename and remove.
@@ -164,6 +166,7 @@ public class SkillClustersView extends Div {
         newName.setInvalid(false);
         refresh();
         newName.focus();
+        scrollToRow(name.strip());
         Toast.success("Added " + name.strip());
     }
 
@@ -240,14 +243,32 @@ public class SkillClustersView extends Div {
 
     /**
      * Refreshing rebuilds the row buttons, so the one that opened the dialog is gone and focus would fall to the page.
-     * The grid creates the new buttons when it flushes, just before the response is sent, so focus is requested after it.
      */
     private void focusRenameButton(long id) {
+        afterRowsAreBuilt(id, Button::focus);
+    }
+
+    /**
+     * The list is sorted by name, so a new cluster can land below the fold. Scrolls only if the row is off-screen.
+     */
+    private void scrollToRow(String name) {
+        grid.getListDataView()
+                .getItems()
+                .filter(row -> row.name().equals(name))
+                .findFirst()
+                .ifPresent(row -> afterRowsAreBuilt(row.id(), button -> button.scrollIntoView(ScrollIntoViewOption.Block.NEAREST)));
+    }
+
+    /**
+     * The grid creates the new row buttons when it flushes, just before the response is sent, so anything that needs
+     * one waits until then.
+     */
+    private void afterRowsAreBuilt(long id, Consumer<Button> action) {
         grid.getUI()
                 .ifPresent(ui -> ui.beforeClientResponse(grid, context -> {
                     Button button = renameButtons.get(id);
                     if (button != null) {
-                        button.focus();
+                        action.accept(button);
                     }
                 }));
     }
