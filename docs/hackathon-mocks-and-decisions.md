@@ -1507,6 +1507,11 @@ Final implementation, confirmed via a screenshot of the running app:
     focus ring on destructive confirm buttons (Vaadin draws the ring on programmatic focus even after a mouse click), and
     focus restored to the renamed row's button after a rename and to the name field after a remove. Details in
     `visual-direction-reference.md`.
+    **Sort order (2027-01-02):** the Skill Clusters grid is sorted by name, A to Z, ignoring case (`ORDER BY LOWER(name)`, then
+    id), not by creation order, so related clusters ("Java + Spring Boot + REST" and its variants) sit together and a new one
+    lands in a predictable place. Considered and not chosen: creation order (keeps the seed's plain-to-specialised
+    progression), newest first, and usage (needs tables that don't exist yet). Known side effect: a new row can land off-screen
+    on a long list; scrolling to it after an add is the next step if that bites.
     **Confirm-dialog copy, done last:** the remove confirmation now reads “<name>” will be removed from the taxonomy. This can’t be undone.
     (typographic quotes and apostrophe, written as `\u` escapes in the source so the file encoding can't mangle them).
     **Not done, deliberately:** a sentence on what happens to hackathons/problem statements that use the cluster, which can't

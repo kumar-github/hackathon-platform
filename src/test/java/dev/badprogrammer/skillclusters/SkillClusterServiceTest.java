@@ -16,20 +16,40 @@ class SkillClusterServiceTest {
     SkillClusterService service;
 
     @Test
-    void org_taxonomy_of_twelve_clusters_is_there_from_the_start() {
+    void org_taxonomy_of_twelve_clusters_is_there_from_the_start_sorted_by_name() {
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                .hasSize(12)
-                .startsWith("Java + Spring Boot + REST")
-                .endsWith("C# + Angular", "React + Node.js");
+                .containsExactly(
+                        "C# + Angular",
+                        "Java + Python + Spring Boot",
+                        "Java + Spring Boot + REST",
+                        "Java + Spring Boot + REST + Angular",
+                        "Java + Spring Boot + REST + Cloud",
+                        "Java + Spring Boot + REST + Cloud + DevOps",
+                        "Java + Spring Boot + REST + DevOps",
+                        "Java + Spring Boot + REST + Messaging",
+                        "Java + Spring Boot + REST + Microservice",
+                        "Java + Spring Boot + REST + React",
+                        "Java + SQL",
+                        "React + Node.js");
     }
 
     @Test
-    void admin_adds_a_cluster_and_it_shows_up_last_with_the_name_trimmed() {
+    void clusters_are_sorted_by_name_ignoring_case() {
+        service.add("zeta");
+        service.add("Beta");
+
+        assertThat(service.findAll()).extracting(SkillClusterRow::name)
+                .startsWith("Beta", "C# + Angular")
+                .endsWith("React + Node.js", "zeta");
+    }
+
+    @Test
+    void admin_adds_a_cluster_and_it_shows_up_in_name_order_with_the_name_trimmed() {
         service.add("  Go + gRPC ");
 
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
                 .hasSize(13)
-                .endsWith("Go + gRPC");
+                .containsSequence("C# + Angular", "Go + gRPC", "Java + Python + Spring Boot");
     }
 
     @Test

@@ -62,7 +62,7 @@ class SkillClustersViewTest {
                 .click();
 
         assertThat(clusterNames()).hasSize(13)
-                .endsWith("Go + gRPC");
+                .containsSequence("C# + Angular", "Go + gRPC", "Java + Python + Spring Boot");
         assertThat(admin.findTextField()
                 .withLabel("New skill cluster name")
                 .getComponent()
@@ -166,7 +166,7 @@ class SkillClustersViewTest {
                 .click();
 
         assertThat(clusterNames()).hasSize(13)
-                .endsWith("Go + gRPC + Docker")
+                .containsSequence("C# + Angular", "Go + gRPC + Docker", "Java + Python + Spring Boot")
                 .doesNotContain("Go + gRPC");
         assertThat(admin.findButton()
                 .withText("Save")

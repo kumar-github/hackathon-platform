@@ -1,6 +1,7 @@
 package dev.badprogrammer.skillclusters;
 
 import org.jooq.DSLContext;
+import org.jooq.impl.DSL;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,7 +37,8 @@ public class SkillClusterService {
     public List<SkillClusterRow> findAll() {
         return dsl.select(SKILL_CLUSTER.ID, SKILL_CLUSTER.NAME)
                 .from(SKILL_CLUSTER)
-                .orderBy(SKILL_CLUSTER.ID)
+                // A to Z ignoring case, like the unique index on LOWER(name); the id only breaks ties
+                .orderBy(DSL.lower(SKILL_CLUSTER.NAME), SKILL_CLUSTER.ID)
                 .fetch(r -> new SkillClusterRow(r.get(SKILL_CLUSTER.ID), r.get(SKILL_CLUSTER.NAME)));
     }
 
