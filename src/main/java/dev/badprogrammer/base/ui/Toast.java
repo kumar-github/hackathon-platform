@@ -1,6 +1,5 @@
 package dev.badprogrammer.base.ui;
 
-import com.vaadin.copilot.shaded.checkerframework.checker.units.qual.A;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.SvgIcon;
 import com.vaadin.flow.component.notification.Notification;
