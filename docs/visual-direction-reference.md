@@ -131,7 +131,8 @@ An action button, when present, sits on the right. There is no glyph by default.
   every row).** A pencil (`icons/pencil.svg`) for Rename/Edit and a trash can (`icons/trash.svg`) for Remove (error
   variant), built by `rowAction(...)` in `SkillClustersView`. The words move to the tooltip (`setTooltipText`: "Rename" where
   the only editable thing is the name, "Edit" where there are more fields, "Remove") and to the aria-label, which also
-  names the row (`setAriaLabel("Rename " + row.name())`), since every row has the same icons. Colours are unchanged from
+  names the row (`setAriaLabel("Rename " + row.name())`), since every row has the same icons. The tooltip opens above the
+  icon (`.withPosition(Tooltip.TooltipPosition.TOP)`). Colours are unchanged from
   the text buttons (Rename accent, Remove red), always visible. On hover the button gets a soft 10% tint of its own
   colour (`.hb-row-icon:hover` at the end of `page.css`, background only, so size, spacing and alignment don't change);
   Aura's own tertiary hover tint is about 3%, invisible on a bare icon. A muted-at-rest / colour-on-hover variant was
@@ -175,6 +176,14 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   future confirmation. The residual risk is small: the dialog opens only after a deliberate click on Remove, and the
   focus ring now shows where Enter lands. If safer deletes are wanted later, add an "Undo" action to the removal toast
   rather than replacing the dialog.
+- **Destructive confirm buttons get a red, lighter focus ring** (added 2027-01-02). `ConfirmDialog` focuses its confirm
+  button from code when it opens, and Vaadin draws the focus ring on any programmatic focus (its focus mixin sets
+  `focus-ring` unless `focusVisible: false` is passed, which Java can't do), so the ring shows even after a mouse click.
+  Aura's default blue ring on the solid red Remove button clashed and looked heavy. `page.css` ends with a rule for
+  `vaadin-button[theme~="primary"][theme~="error"]`: `--vaadin-focus-ring-color: var(--aura-red)` (the documented
+  property), `--vaadin-focus-ring-width: 1px` and `outline-offset: 1px` on `[focus-ring]`. Only the look changes, the
+  ring is still clearly visible. Tried: 2px (too heavy), 1.5px (better, still heavy), 1px (chosen), and a 25% darker red (no better, reverted).
+  Do not go below 1px or use a translucent colour (it would fall under the 3:1 non-text contrast).
 - **Notifications:** show them with `Toast.success(message)` (`base/ui`): top right, 5 s, `SUCCESS` variant and a
   check-circle glyph
   in green before the message. Every completed change confirms the same way ("Added X", "Renamed to X", "Removed X");
@@ -186,7 +195,15 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   tooltips match. Light scheme only (see `base.css`); a dark scheme would need the values inverted.
 - Enter in the field submits, same as the button (`addKeyDownListener`, not the deprecated `keypress`); Enter in a
   dialog's field triggers its primary button (`addClickShortcut(Key.ENTER)`). After a successful add, focus returns to
-  the field. The inline error clears as soon as the user types. Name fields have `setMaxLength(100)`. A dialog's field has a **fixed
+  the field.
+  **Focus on load and after actions (2027-01-02):** the quick-add field is autofocused when the page loads
+  (`setAutofocus(true)`), on every device. A desktop-only version (a `matchMedia('(any-hover: hover)')` check in
+  `onAttach`) was built and dropped as too much code for a single line's worth of behaviour; the cost accepted is that a
+  phone opens its on-screen keyboard on load and a screen reader announces the field before the page title. Refreshing
+  the grid rebuilds the row buttons, so the one that opened a dialog is gone and focus would fall to the page: after
+  **Rename, then Save**, focus goes to the renamed row's Rename button (`SkillClustersView.focusRenameButton`, which
+  waits for the grid's next flush with `beforeClientResponse`); after **Remove**, the row is gone, so focus goes to the
+  name field. Cancel needs nothing: Vaadin returns focus to the element that opened a modal dialog. The inline error clears as soon as the user types. Name fields have `setMaxLength(100)`. A dialog's field has a **fixed
   width** (`setWidth("24em")`): an auto-sized dialog takes its width from its content, so the field sets the dialog's size.
   Never put a percentage in that width (`min(24em, 100%)` was tried and collapsed the dialog to the field's default
   width, clipping long names). To fit a phone, add a separate `setMaxWidth("100%")`: a percentage `max-width` is ignored

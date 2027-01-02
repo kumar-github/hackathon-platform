@@ -1502,6 +1502,11 @@ Final implementation, confirmed via a screenshot of the running app:
     **Postponed, not decided:** a narrower column (about 720px) for Skill Clusters only, via a view-scoped modifier class
     (generic `.hb-page` untouched). Revisit once at least one more reference-data screen exists to compare widths
     against; the open concern is the width jumping between sidebar items and the empty space growing on wide screens.
+    **Follow-ups (2027-01-02):** dark tooltips (Aura's documented tooltip properties in `tokens.css`), tooltips above the
+    row icons, autofocus on the quick-add field on every device (a desktop-only version was built and dropped), a red 1px
+    focus ring on destructive confirm buttons (Vaadin draws the ring on programmatic focus even after a mouse click), and
+    focus restored to the renamed row's button after a rename and to the name field after a remove. Details in
+    `visual-direction-reference.md`.
     **Confirm-dialog copy, done last:** the remove confirmation now reads “<name>” will be removed from the taxonomy. This can’t be undone.
     (typographic quotes and apostrophe, written as `\u` escapes in the source so the file encoding can't mangle them).
     **Not done, deliberately:** a sentence on what happens to hackathons/problem statements that use the cluster, which can't
