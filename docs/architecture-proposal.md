@@ -132,9 +132,9 @@ beans, ordered):
 @Order(0)
 SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
     http.securityMatcher("/api/**")
-            .sessionManagement(c -> c.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/api/v1/**").authenticated());
+        .sessionManagement(c -> c.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .authorizeHttpRequests(auth -> auth.requestMatchers("/api/v1/**")
+                                           .authenticated());
     // token/API-key auth filter goes here — not session + CSRF
     return http.build();
 }
@@ -143,8 +143,9 @@ SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
 @Order(1)
 SecurityFilterChain vaadinFilterChain(HttpSecurity http) throws Exception {
     return http.with(VaadinSecurityConfigurer.vaadin(), c -> {
-        c.loginView(LoginView.class);
-    }).build();
+                   c.loginView(LoginView.class);
+               })
+               .build();
 }
 ```
 
