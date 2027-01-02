@@ -52,6 +52,7 @@ public class SkillClustersView extends Div {
         newName.addClassName("hb-reserve-error");
         newName.setPlaceholder("e.g. Java + Spring Boot + REST");
         newName.setClearButtonVisible(true);
+        newName.setAutofocus(true);
         newName.setWidthFull();
         newName.setMaxLength(MAX_NAME_LENGTH);
         newName.addKeyDownListener(Key.ENTER, e -> addCluster());
@@ -226,4 +227,16 @@ public class SkillClustersView extends Div {
     private void refresh() {
         grid.setItems(service.findAll());
     }
+
+//    /**
+//     * Focuses the quick-add field on load, on devices that can hover (a mouse or trackpad) only. On a phone or tablet
+//     * focusing a field opens the on-screen keyboard over the list, and the browser scrolls past the page header.
+//     * Vaadin's setAutofocus applies everywhere, so the check is done in the browser with the same media query the
+//     * row-icon hover rule in page.css uses.
+//     */
+//    @Override
+//    protected void onAttach(AttachEvent attachEvent) {
+//        super.onAttach(attachEvent);
+//        newName.getElement().executeJs("if (window.matchMedia('(any-hover: hover)').matches) this.focus()");
+//    }
 }

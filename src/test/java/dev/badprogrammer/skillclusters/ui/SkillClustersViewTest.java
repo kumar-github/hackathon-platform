@@ -217,6 +217,13 @@ class SkillClustersViewTest {
     }
 
     @Test
+    void quick_add_field_has_focus_when_the_page_loads() {
+        assertThat(admin.find(TextField.class)
+                .single()
+                .isAutofocus()).isTrue();
+    }
+
+    @Test
     void rename_dialog_does_not_close_when_the_admin_clicks_outside_it() {
         clickOnRow("Java + SQL", "Rename");
 
