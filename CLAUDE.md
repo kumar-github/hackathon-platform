@@ -61,7 +61,8 @@ The Skill Clusters screen is the reference implementation. Each later reference-
 - **Look and spacing:** `docs/visual-direction-reference.md` § "Real-build conventions" **overrides the mocks and
   `visual-direction-source-snapshot.md`** where they differ (page padding 24/32/56, header anatomy and gaps, grid in a
   card, quick-add row, accent mapping, copy and error wording). Read it before styling any screen.
-- **Page header:** `new PageHeader(title).eyebrow("Reference Data")` (no title glyph; `.icon(...)` exists but is unused); add a
+- **Page header:** `new PageHeader(title).eyebrow("Reference Data")` (no title glyph; `.icon(...)` exists but is
+  unused); add a
   description only when something non-obvious needs saying.
 - **Feature layout:** `<feature>` (package-private entity + repository, public service, public read record) and
   `<feature>.ui` (views); a migration per schema change in `db/migration`; a service test and a browserless view test.
@@ -78,23 +79,29 @@ The Skill Clusters screen is the reference implementation. Each later reference-
     - **A view lives in its feature's `ui` sub-package.** The remaining placeholder views in `base/ui` move there when
       their screen is built.
     - **Row actions:** icon-only (Lucide pencil and trash can), via a `rowAction(...)` helper like
-      `SkillClustersView`'s. The words are the tooltip and aria-label: "Rename" when the name is the only editable field,
+      `SkillClustersView`'s. The words are the tooltip and aria-label: "Rename" when the name is the only editable
+      field,
       "Edit" when the record has more fields; "Remove" for delete.
-- **Theme wiring and accessibility (from the UI/UX review, 2026-12-31) — details in `docs/visual-direction-reference.md`:**
-    - `tokens.css` feeds Aura (`--aura-background-color-light`, `--aura-neutral-light`, `--aura-font-family`, …). Prefer a
+- **Theme wiring and accessibility (from the UI/UX review, 2026-12-31) — details in
+  `docs/visual-direction-reference.md`:**
+    - `tokens.css` feeds Aura (`--aura-background-color-light`, `--aura-neutral-light`, `--aura-font-family`, …). Prefer
+      a
       documented `--vaadin-*`/`--aura-*` property over a `::part()` override; use `--aura-font-size-*`, not px.
-    - **Never suppress a focus ring** (`--vaadin-focus-ring-width: 0`, `outline: none`). Recolouring or thinning is fine:
+    - **Never suppress a focus ring** (`--vaadin-focus-ring-width: 0`, `outline: none`). Recolouring or thinning is
+      fine:
       primary error buttons get a 1px red ring (`page.css`). Colours must keep ≥ 4.5:1 text
       contrast (`--hb-text-muted` is `#686C75`).
     - **Keep focus somewhere sensible after an action.** The quick-add field is autofocused on load; after an add it
       regains focus; after a rename, focus goes to the renamed row's Rename button; after a remove, to the name field.
       Refreshing a grid rebuilds its row components, so restore focus by hand (see `SkillClustersView`).
-    - Repeated row buttons get `setAriaLabel("Rename " + name)`; empty or icon-only headers and buttons get an accessible
+    - Repeated row buttons get `setAriaLabel("Rename " + name)`; empty or icon-only headers and buttons get an
+      accessible
       name (`.hb-visually-hidden` for text).
     - Fonts are self-hosted; never add an external font, icon or script URL. Declare only `@PageTitle` on a view:
       `PageTitleConfig` appends ` · Hackathon Platform`.
     - Confirm every completed change with `Toast.success` ("Added/Renamed to/Removed X"); no toast when nothing changed.
-    - Icons are SVG files in `icons/` shown via `SvgIcon`, never `VaadinIcon`; take new ones from Lucide (licence file is in
+    - Icons are SVG files in `icons/` shown via `SvgIcon`, never `VaadinIcon`; take new ones from Lucide (licence file
+      is in
       `icons/`), don't hand-draw. Never load an icon from a URL. A nav item for an unbuilt screen gets its "Soon"
       tag automatically from `PlaceholderView`.
     - Narrow-viewport rules (≤600px) live in `page.css` and `shell.css`; check a new screen at 390px wide.

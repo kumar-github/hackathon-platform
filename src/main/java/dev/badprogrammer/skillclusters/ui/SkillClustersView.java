@@ -20,15 +20,16 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Consumer;
+
 import dev.badprogrammer.base.ui.PageHeader;
 import dev.badprogrammer.base.ui.Toast;
 import dev.badprogrammer.skillclusters.DuplicateSkillClusterNameException;
 import dev.badprogrammer.skillclusters.SkillClusterRow;
 import dev.badprogrammer.skillclusters.SkillClusterService;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.Consumer;
 
 /**
  * The org's shared skill taxonomy: quick-add row above a list with rename and remove.
@@ -37,14 +38,14 @@ import java.util.function.Consumer;
 @PageTitle("Skill Clusters")
 public class SkillClustersView extends Div {
 
-    private static final int MAX_NAME_LENGTH = 100;
-    private static final String NAME_REQUIRED = "Skill cluster name is required.";
+    private static final int    MAX_NAME_LENGTH = 100;
+    private static final String NAME_REQUIRED   = "Skill cluster name is required.";
 
-    private final SkillClusterService service;
-    private final TextField newName = new TextField("New skill cluster name");
-    private final Grid<SkillClusterRow> grid = new Grid<>();
+    private final SkillClusterService   service;
+    private final TextField             newName       = new TextField("New skill cluster name");
+    private final Grid<SkillClusterRow> grid          = new Grid<>();
     // Each row's Rename button by cluster id, so focus can return to it after a rename rebuilds the rows
-    private final Map<Long, Button> renameButtons = new HashMap<>();
+    private final Map<Long, Button>     renameButtons = new HashMap<>();
 
     SkillClustersView(SkillClusterService service) {
         this.service = service;
@@ -53,6 +54,45 @@ public class SkillClustersView extends Div {
         add(new PageHeader("Skill Clusters").eyebrow("Reference Data"));
         add(createQuickAdd(), createGrid());
         refresh();
+    }
+
+    /**
+     * An icon-only row action. With no visible text, the tooltip is the sighted user's label and the aria-label (which
+     * also names the row, as every row has the same icons) is the screen reader's.
+     */
+    private static Button rowAction(String icon, String action, SkillClusterRow row,
+                                    ComponentEventListener<ClickEvent<Button>> onClick) {
+        Button button = new Button(new SvgIcon(icon), onClick);
+        button.addClassName("hb-row-icon");
+        button.setAriaLabel(action + " " + row.name());
+        button.setTooltipText(action)
+              .withPosition(Tooltip.TooltipPosition.TOP);
+        return button;
+    }
+
+    /**
+     * Vaadin re-validates a field on every value change and, with no constraints set, counts any value (even just
+     * spaces) as valid, which would clear our "name is required" error. Put it back while the value is blank; real text
+     * clears it, and so does any other message, as before.
+     */
+    private static void keepMissingNameErrorUntilNamed(TextField field) {
+        field.addValueChangeListener(e -> {
+            if (e.getValue()
+                 .isBlank()) {
+                if (NAME_REQUIRED.equals(field.getErrorMessage())) {
+                    field.setInvalid(true);
+                }
+            } else {
+                field.setInvalid(false);
+                field.setErrorMessage("");
+            }
+        });
+    }
+
+    private static Span visuallyHidden(String text) {
+        Span span = new Span(text);
+        span.addClassName("hb-visually-hidden");
+        return span;
     }
 
     private Div createQuickAdd() {
@@ -85,15 +125,16 @@ public class SkillClustersView extends Div {
 
     private Div createGrid() {
         grid.addThemeVariants(GridVariant.NO_BORDER, GridVariant.WRAP_CELL_CONTENT);
-        // Rows do nothing when selected (the actions are the row buttons), so don't offer a highlight that implies they do
+        // Rows do nothing when selected (the actions are the row buttons), so don't offer a highlight that implies
+        // they do
         grid.setSelectionMode(Grid.SelectionMode.NONE);
         grid.addColumn(SkillClusterRow::name)
-                .setHeader("Name")
-                .setFlexGrow(1);
+            .setHeader("Name")
+            .setFlexGrow(1);
         grid.addComponentColumn(this::createActions)
-                .setHeader(visuallyHidden("Actions"))
-                .setAutoWidth(true)
-                .setFlexGrow(0);
+            .setHeader(visuallyHidden("Actions"))
+            .setAutoWidth(true)
+            .setFlexGrow(0);
         grid.setAllRowsVisible(true);
         grid.setEmptyStateText("No skill clusters yet. Add the first one above.");
 
@@ -109,43 +150,6 @@ public class SkillClustersView extends Div {
         Button remove = rowAction("icons/trash.svg", "Remove", row, e -> confirmRemove(row));
         remove.addThemeVariants(ButtonVariant.TERTIARY, ButtonVariant.ERROR);
         return new HorizontalLayout(rename, remove);
-    }
-
-    /**
-     * An icon-only row action. With no visible text, the tooltip is the sighted user's label and the aria-label (which
-     * also names the row, as every row has the same icons) is the screen reader's.
-     */
-    private static Button rowAction(String icon, String action, SkillClusterRow row,
-                                    ComponentEventListener<ClickEvent<Button>> onClick) {
-        Button button = new Button(new SvgIcon(icon), onClick);
-        button.addClassName("hb-row-icon");
-        button.setAriaLabel(action + " " + row.name());
-        button.setTooltipText(action).withPosition(Tooltip.TooltipPosition.TOP);
-        return button;
-    }
-
-    /**
-     * Vaadin re-validates a field on every value change and, with no constraints set, counts any value (even just
-     * spaces) as valid, which would clear our "name is required" error. Put it back while the value is blank; real text
-     * clears it, and so does any other message, as before.
-     */
-    private static void keepMissingNameErrorUntilNamed(TextField field) {
-        field.addValueChangeListener(e -> {
-            if (e.getValue().isBlank()) {
-                if (NAME_REQUIRED.equals(field.getErrorMessage())) {
-                    field.setInvalid(true);
-                }
-            } else {
-                field.setInvalid(false);
-                field.setErrorMessage("");
-            }
-        });
-    }
-
-    private static Span visuallyHidden(String text) {
-        Span span = new Span(text);
-        span.addClassName("hb-visually-hidden");
-        return span;
     }
 
     private void addCluster() {
@@ -171,8 +175,8 @@ public class SkillClustersView extends Div {
     }
 
     private void openRenameDialog(SkillClusterRow row) {
-        Dialog dialog = new Dialog("Rename skill cluster");
-        TextField name = new TextField("Name");
+        Dialog    dialog = new Dialog("Rename skill cluster");
+        TextField name   = new TextField("Name");
         name.addClassName("hb-reserve-error");
         name.setValue(row.name());
         // The field sets the dialog's width (an auto-sized dialog takes its content's). The separate max-width lets it
@@ -191,7 +195,8 @@ public class SkillClustersView extends Div {
                 name.setErrorMessage(NAME_REQUIRED);
                 return;
             }
-            String newName = name.getValue().strip();
+            String newName = name.getValue()
+                                 .strip();
             if (newName.equals(row.name())) {
                 dialog.close();
                 return;
@@ -213,7 +218,7 @@ public class SkillClustersView extends Div {
         Button cancel = new Button("Cancel", e -> dialog.close());
         dialog.add(name);
         dialog.getFooter()
-                .add(cancel, save);
+              .add(cancel, save);
         dialog.open();
         name.focus();
     }
@@ -230,7 +235,8 @@ public class SkillClustersView extends Div {
             service.remove(row.id());
             Toast.success("Removed " + row.name());
             refresh();
-            // The row, and the button that opened this dialog, are gone: keep the keyboard user near the top of the page
+            // The row, and the button that opened this dialog, are gone: keep the keyboard user near the top of the
+            // page
             newName.focus();
         });
         dialog.open();
@@ -253,10 +259,12 @@ public class SkillClustersView extends Div {
      */
     private void scrollToRow(String name) {
         grid.getListDataView()
-                .getItems()
-                .filter(row -> row.name().equals(name))
-                .findFirst()
-                .ifPresent(row -> afterRowsAreBuilt(row.id(), button -> button.scrollIntoView(ScrollIntoViewOption.Block.NEAREST)));
+            .getItems()
+            .filter(row -> row.name()
+                              .equals(name))
+            .findFirst()
+            .ifPresent(row -> afterRowsAreBuilt(row.id(),
+                                                button -> button.scrollIntoView(ScrollIntoViewOption.Block.NEAREST)));
     }
 
     /**
@@ -265,12 +273,12 @@ public class SkillClustersView extends Div {
      */
     private void afterRowsAreBuilt(long id, Consumer<Button> action) {
         grid.getUI()
-                .ifPresent(ui -> ui.beforeClientResponse(grid, context -> {
-                    Button button = renameButtons.get(id);
-                    if (button != null) {
-                        action.accept(button);
-                    }
-                }));
+            .ifPresent(ui -> ui.beforeClientResponse(grid, context -> {
+                Button button = renameButtons.get(id);
+                if (button != null) {
+                    action.accept(button);
+                }
+            }));
     }
 
 //    /**

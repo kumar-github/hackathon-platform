@@ -1,12 +1,12 @@
 package dev.badprogrammer.skillclusters;
 
+import java.util.List;
+
 import org.jooq.DSLContext;
 import org.jooq.impl.DSL;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 import static dev.badprogrammer.jooq.tables.SkillCluster.SKILL_CLUSTER;
 
@@ -18,11 +18,11 @@ import static dev.badprogrammer.jooq.tables.SkillCluster.SKILL_CLUSTER;
 public class SkillClusterService {
 
     private final SkillClusterRepository repository;
-    private final DSLContext dsl;
+    private final DSLContext             dsl;
 
     SkillClusterService(SkillClusterRepository repository, DSLContext dsl) {
         this.repository = repository;
-        this.dsl = dsl;
+        this.dsl        = dsl;
     }
 
     private static String requireName(String name) {
@@ -36,10 +36,10 @@ public class SkillClusterService {
     @Transactional(readOnly = true)
     public List<SkillClusterRow> findAll() {
         return dsl.select(SKILL_CLUSTER.ID, SKILL_CLUSTER.NAME)
-                .from(SKILL_CLUSTER)
-                // A to Z ignoring case, like the unique index on LOWER(name); the id only breaks ties
-                .orderBy(DSL.lower(SKILL_CLUSTER.NAME), SKILL_CLUSTER.ID)
-                .fetch(r -> new SkillClusterRow(r.get(SKILL_CLUSTER.ID), r.get(SKILL_CLUSTER.NAME)));
+                  .from(SKILL_CLUSTER)
+                  // A to Z ignoring case, like the unique index on LOWER(name); the id only breaks ties
+                  .orderBy(DSL.lower(SKILL_CLUSTER.NAME), SKILL_CLUSTER.ID)
+                  .fetch(r -> new SkillClusterRow(r.get(SKILL_CLUSTER.ID), r.get(SKILL_CLUSTER.NAME)));
     }
 
     /**
@@ -62,7 +62,7 @@ public class SkillClusterService {
             throw new DuplicateSkillClusterNameException(trimmed);
         }
         SkillCluster cluster = repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("No skill cluster " + id));
+                                         .orElseThrow(() -> new IllegalArgumentException("No skill cluster " + id));
         cluster.rename(trimmed);
         repository.flush();
     }

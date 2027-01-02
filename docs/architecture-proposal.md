@@ -324,7 +324,8 @@ if/when toolchain drift across machines becomes a problem worth solving — not 
 - **Styling: not Frost.** Frost ("Bad Programmer," the user's reusable Vaadin design system) was tried for this app's
   admin UI and explicitly did not suit it. The confirmed visual direction is instead the "Hybrid" system worked out in a
   dedicated styling artifact — flat/bordered cards (no shadow), a branded accent with a light tint scale, a status-chip
-  pattern, a top bar (translucent in the mock; a plain surface in the real build), and a custom icon+badge stepper — in an indigo or deep-violet identity. See
+  pattern, a top bar (translucent in the mock; a plain surface in the real build), and a custom icon+badge stepper — in
+  an indigo or deep-violet identity. See
   `claude/visual-direction-reference.md` for the full spec; implement the real Vaadin theme against that, not Frost.
 - **Base theme: Aura, not Lumo.** Vaadin now points new projects at Aura as its current base theme; Lumo remains
   supported but is the older of the two. This is a pure substitution with no risk to the Hybrid visual direction: both
@@ -348,7 +349,8 @@ if/when toolchain drift across machines becomes a problem worth solving — not 
   (`--aura-background-color-light`, `--aura-neutral-light`, `--aura-app-background`, `--aura-font-family`,
   `--aura-accent-color-*`), and component styling prefers documented `--vaadin-*`/`--aura-*` properties over `::part()`
   overrides; see `visual-direction-reference.md` § "Tokens fed to Aura". Fonts are self-hosted (no external requests),
-  and a `PageTitleGenerator` bean adds the app name to every tab title. **Second known gotcha:** the Vaadin-generated `AppLayout` shell initially carried its own hand-written
+  and a `PageTitleGenerator` bean adds the app name to every tab title. **Second known gotcha:** the Vaadin-generated
+  `AppLayout` shell initially carried its own hand-written
   borders on the drawer and navbar parts (`border-inline-end` on the drawer, `border-bottom` on the navbar) — these met
   at a mismatched seam at the sidebar/navbar corner. Fixed by removing both border declarations and separating
   sidebar/navbar (white) from content (`--hb-background`, bumped to `#F2F2F4`) by background contrast alone, with no

@@ -104,7 +104,8 @@ in `visual-direction-source-snapshot.md`** (which stays as the original referenc
 Anatomy, top to bottom: optional **eyebrow**, **title** (H1, Manrope 28/800), optional **description**.
 An action button, when present, sits on the right. There is no glyph by default.
 
-- **Eyebrow:** 12px (`--aura-font-size-xs`), weight 700, uppercase, 0.05em tracking, `--hb-text-muted`, 6px above the title. Names the section
+- **Eyebrow:** 12px (`--aura-font-size-xs`), weight 700, uppercase, 0.05em tracking, `--hb-text-muted`, 6px above the
+  title. Names the section
   the page belongs to — every Reference Data screen uses "Reference Data".
 - **No title glyph by default (2026-12-31).** The mock's stacked-layers glyph beside the title was dropped: it repeated
   the eyebrow ("Reference Data") on every page and carried no information of its own. `PageHeader.icon(...)` still
@@ -129,9 +130,11 @@ An action button, when present, sits on the right. There is no glyph by default.
   `transparent`.
 - **Row actions are icon-only tertiary `Button`s (changed 2027-01-01; the text buttons were too loud and repeated on
   every row).** A pencil (`icons/pencil.svg`) for Rename/Edit and a trash can (`icons/trash.svg`) for Remove (error
-  variant), built by `rowAction(...)` in `SkillClustersView`. The words move to the tooltip (`setTooltipText`: "Rename" where
+  variant), built by `rowAction(...)` in `SkillClustersView`. The words move to the tooltip (`setTooltipText`: "Rename"
+  where
   the only editable thing is the name, "Edit" where there are more fields, "Remove") and to the aria-label, which also
-  names the row (`setAriaLabel("Rename " + row.name())`), since every row has the same icons. The tooltip opens above the
+  names the row (`setAriaLabel("Rename " + row.name())`), since every row has the same icons. The tooltip opens above
+  the
   icon (`.withPosition(Tooltip.TooltipPosition.TOP)`). Colours are unchanged from
   the text buttons (Rename accent, Remove red), always visible. On hover the button gets a soft 10% tint of its own
   colour (`.hb-row-icon:hover` at the end of `page.css`, background only, so size, spacing and alignment don't change);
@@ -164,7 +167,8 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   3px). To stop an error from resizing its container, add the `hb-reserve-error` class to the field: the quick-add
   field and the fields in dialogs (e.g. the rename dialog) use it. Fields in a layout that may grow don't need it.
 - **Confirmation copy.** Name the item in typographic quotes (“…”, never straight `"`) and say when an action can't be
-  undone: ““Java + SQL” will be removed from the taxonomy. This can’t be undone.” Write the characters as `\u201C`/`\u201D`/`\u2019`
+  undone: ““Java + SQL” will be removed from the taxonomy. This can’t be undone.” Write the characters as `\u201C`/
+  `\u201D`/`\u2019`
   escapes in Java source.
 - **Focus rings are never suppressed.** An earlier version zeroed `--vaadin-focus-ring-width` on the confirm button,
   on `hb-row-action` buttons and on the grid's action cell to hide the ring Vaadin restores after a dialog closes. That
@@ -182,7 +186,8 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   Aura's default blue ring on the solid red Remove button clashed and looked heavy. `page.css` ends with a rule for
   `vaadin-button[theme~="primary"][theme~="error"]`: `--vaadin-focus-ring-color: var(--aura-red)` (the documented
   property), `--vaadin-focus-ring-width: 1px` and `outline-offset: 1px` on `[focus-ring]`. Only the look changes, the
-  ring is still clearly visible. Tried: 2px (too heavy), 1.5px (better, still heavy), 1px (chosen), and a 25% darker red (no better, reverted).
+  ring is still clearly visible. Tried: 2px (too heavy), 1.5px (better, still heavy), 1px (chosen), and a 25% darker red
+  (no better, reverted).
   Do not go below 1px or use a translucent colour (it would fall under the 3:1 non-text contrast).
 - **Notifications:** show them with `Toast.success(message)` (`base/ui`): top right, 5 s, `SUCCESS` variant and a
   check-circle glyph
@@ -195,16 +200,17 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   tooltips match. Light scheme only (see `base.css`); a dark scheme would need the values inverted.
 - Enter in the field submits, same as the button (`addKeyDownListener`, not the deprecated `keypress`); Enter in a
   dialog's field triggers its primary button (`addClickShortcut(Key.ENTER)`). After a successful add, focus returns to
-  the field.
-  **Focus on load and after actions (2027-01-02):** the quick-add field is autofocused when the page loads
+  the field. **Focus on load and after actions (2027-01-02):** the quick-add field is autofocused when the page loads
   (`setAutofocus(true)`), on every device. A desktop-only version (a `matchMedia('(any-hover: hover)')` check in
   `onAttach`) was built and dropped as too much code for a single line's worth of behaviour; the cost accepted is that a
   phone opens its on-screen keyboard on load and a screen reader announces the field before the page title. Refreshing
   the grid rebuilds the row buttons, so the one that opened a dialog is gone and focus would fall to the page: after
   **Rename, then Save**, focus goes to the renamed row's Rename button (`SkillClustersView.focusRenameButton`, which
   waits for the grid's next flush with `beforeClientResponse`); after **Remove**, the row is gone, so focus goes to the
-  name field. Cancel needs nothing: Vaadin returns focus to the element that opened a modal dialog. The inline error clears as soon as the user types. Name fields have `setMaxLength(100)`. A dialog's field has a **fixed
-  width** (`setWidth("24em")`): an auto-sized dialog takes its width from its content, so the field sets the dialog's size.
+  name field. Cancel needs nothing: Vaadin returns focus to the element that opened a modal dialog. The inline error
+  clears as soon as the user types. Name fields have `setMaxLength(100)`. A dialog's field has a **fixed
+  width** (`setWidth("24em")`): an auto-sized dialog takes its width from its content, so the field sets the dialog's
+  size.
   Never put a percentage in that width (`min(24em, 100%)` was tried and collapsed the dialog to the field's default
   width, clipping long names). To fit a phone, add a separate `setMaxWidth("100%")`: a percentage `max-width` is ignored
   when the dialog sizes itself from its content and applied afterwards, so desktop stays 24em. Check it at 390px.
@@ -215,14 +221,14 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
 dialog and grid surfaces, secondary text, overlay colours) follows them instead of being overridden component by
 component:
 
-| Aura property                       | Set to                  | Replaces                                              |
-|-------------------------------------|-------------------------|-------------------------------------------------------|
-| `--aura-background-color-light`     | `--hb-background`       | per-component background overrides                    |
-| `--aura-neutral-light`              | `--hb-text`             | hardcoded body/text colour                            |
-| `--aura-app-background`             | `--hb-background`       | `html, body { background }` and `::part(content)`     |
-| `--aura-font-family`                | `--hb-font-body`        | `body { font-family }`                                |
-| `--aura-font-smoothing`             | `auto`                  | the `html body *` universal-selector reset (#40)      |
-| `--aura-accent-color-light/-dark`   | `--hb-accent`           | (unchanged)                                           |
+| Aura property                     | Set to            | Replaces                                          |
+|-----------------------------------|-------------------|---------------------------------------------------|
+| `--aura-background-color-light`   | `--hb-background` | per-component background overrides                |
+| `--aura-neutral-light`            | `--hb-text`       | hardcoded body/text colour                        |
+| `--aura-app-background`           | `--hb-background` | `html, body { background }` and `::part(content)` |
+| `--aura-font-family`              | `--hb-font-body`  | `body { font-family }`                            |
+| `--aura-font-smoothing`           | `auto`            | the `html body *` universal-selector reset (#40)  |
+| `--aura-accent-color-light/-dark` | `--hb-accent`     | (unchanged)                                       |
 
 Prefer a documented `--vaadin-*` / `--aura-*` property over a `::part()` override whenever one exists: the side nav
 uses `--vaadin-side-nav-item-*`, `--vaadin-side-nav-items-gap` and `--vaadin-side-nav-label-*`, and the app layout uses
@@ -241,18 +247,23 @@ indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`
 
 - **Text contrast ≥ 4.5:1.** `--hb-text-muted` is `#686C75` (5.3:1 on white, 4.7:1 on the page background); it was
   `#A0A4AD` (2.5:1 / 2.2:1) and failed AA. `--hb-text-secondary` is `#555861`. Check any new colour against both
-  `--hb-surface` and `--hb-background`. **Borders are deliberately faint.** `--hb-border` (`#ECEDF0`, 1.17:1 on white) is
+  `--hb-surface` and `--hb-background`. **Borders are deliberately faint.** `--hb-border` (`#ECEDF0`, 1.17:1 on white)
+  is
   used only for the 1px edge of `.hb-card`; zones are told apart by background (white sidebar, navbar and cards on the
-  `#F2F2F4` page) with no shell border at all (decision log entries #41–#42). The 3:1 non-text rule (WCAG 1.4.11) applies
+  `#F2F2F4` page) with no shell border at all (decision log entries #41–#42). The 3:1 non-text rule (WCAG 1.4.11)
+  applies
   to the boundary of controls a user must find, such as input fields, and those draw their own Aura-computed borders;
   a decorative card edge is not one. Do not raise `--hb-border`, and do not add a border to the sidebar or navbar.
 - **Never remove a focus ring** (see Quick-add row).
 - **Repeated or icon-only controls get an accessible name:** row buttons name their row; the drawer toggle has
-  `setAriaLabel("Toggle navigation")`; the empty actions header is a visually hidden "Actions"; decorative marks (the "H"
-  brand mark, the clone badge) are `aria-hidden`. The brand block is a `RouterLink` home, named by the app's name. The two
+  `setAriaLabel("Toggle navigation")`; the empty actions header is a visually hidden "Actions"; decorative marks (the
+  "H"
+  brand mark, the clone badge) are `aria-hidden`. The brand block is a `RouterLink` home, named by the app's name. The
+  two
   clone-then-edit template items (Rubric Templates, Problem Statement Library) carry a tooltip that says what the badge
   means, which is also announced to assistive technology; create them with `MainLayout.templateItem(...)`.
-- **Landmarks are labelled:** the first `SideNav` has `aria-label="Main"`, the second is labelled by its "Reference Data"
+- **Landmarks are labelled:** the first `SideNav` has `aria-label="Main"`, the second is labelled by its "Reference
+  Data"
   section label.
 - **Controls look like what they are:** the "Admin" identity chip is plain text with a dot, not a bordered pill, because
   it is not interactive.
@@ -271,7 +282,8 @@ indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`
   default single selection paints a flat, edge-to-edge highlight (square corners inside a rounded card) that implies
   rows are clickable and is announced as "selected". Turn selection on per screen only for a real purpose (picking
   members, bulk actions) and style it then. **Rows have no hover tint either (decided 2026-12-31):** the grid's
-  transparent row/cell backgrounds inside the card most likely hide Aura's hover (not traced), and rows aren't clickable, so a tint would hint at
+  transparent row/cell backgrounds inside the card most likely hide Aura's hover (not traced), and rows aren't
+  clickable, so a tint would hint at
   a click that does nothing. Dividers separate rows. Revisit only if scanning wide rows to their buttons proves hard.
 - **A dialog that holds typed input does not close on an outside click** (`setCloseOnOutsideClick(false)`); Cancel and
   Escape still close it.
@@ -285,8 +297,10 @@ indigo. Use Aura's theme-neutral button variants (`PRIMARY`, `TERTIARY`, `ERROR`
 
 Desktop is the primary target, but the app must stay usable on a phone. Below `600px` (`page.css`, `shell.css`): page
 padding 16/16/40px, cards 4px 8px (quick-add 12px 12px 8px), H1 24px, navbar side padding 16px, and the quick-add row
-wraps so its button drops under the field at full width. On desktop the navbar's side padding is 32px so the identity chip
-lines up with the page's right edge. `AppLayout`'s own breakpoints still turn the drawer into an overlay with a hamburger,
+wraps so its button drops under the field at full width. On desktop the navbar's side padding is 32px so the identity
+chip
+lines up with the page's right edge. `AppLayout`'s own breakpoints still turn the drawer into an overlay with a
+hamburger,
 and Aura forces its app-layout inset to 0 below 800px wide. The content column stays left-anchored at 1040px on wide
 screens: at 1920px about 40% of the content area to its right is empty, which was reviewed and accepted. If a screen
 needs more width, raise it for that screen's needs (about 1200px) rather than centring: anchoring to the sidebar is the
@@ -295,8 +309,10 @@ settled direction.
 ### Page titles
 
 Views declare only `@PageTitle("Skill Clusters")`. `config/PageTitleConfig` registers an application-wide
-`PageTitleGenerator` bean that turns it into the tab title `Skill Clusters · Hackathon Platform`, so several open tabs can
-be told apart. Don't put the app name in a view's `@PageTitle`, and don't use `HasDynamicTitle` unless a title depends on
+`PageTitleGenerator` bean that turns it into the tab title `Skill Clusters · Hackathon Platform`, so several open tabs
+can
+be told apart. Don't put the app name in a view's `@PageTitle`, and don't use `HasDynamicTitle` unless a title depends
+on
 data (it takes precedence over the generator).
 
 ### Copy and validation messages
@@ -305,9 +321,11 @@ data (it takes precedence over the generator).
   cluster". Field labels use sentence case.
 - Validation is **inline under the field**, one line, and says what is wrong or missing without repeating what the
   field already shows: `Skill cluster name is required.` The field's placeholder carries the example
-  (`e.g. C# + Angular + ASP.NET Core`), so the message must not add a second one (changed 2026-12-31; the earlier wording
+  (`e.g. C# + Angular + ASP.NET Core`), so the message must not add a second one (changed 2026-12-31; the earlier
+  wording
   put an example in both). The error stays while the field is empty or only spaces and clears on the first real
-  character (Vaadin clears it on any change by itself, so `keepMissingNameErrorUntilNamed` puts it back for blanks). Duplicates: `A skill cluster named "X" already
+  character (Vaadin clears it on any change by itself, so `keepMissingNameErrorUntilNamed` puts it back for blanks).
+  Duplicates: `A skill cluster named "X" already
   exists`. Keep messages short enough not to wrap in the field's width.
 - Toasts are for confirmations, not corrections. An alternative considered and not adopted: disable the add button until
   the field has text, and keep the inline message only for duplicates.

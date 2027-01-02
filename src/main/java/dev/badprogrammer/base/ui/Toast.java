@@ -21,8 +21,7 @@ public final class Toast {
      * Confirms a completed action: a check glyph and the message, in the {@code SUCCESS} variant.
      */
     public static Notification success(String message) {
-        SvgIcon glyph = new SvgIcon("icons/check-circle.svg");
-        glyph.addClassName("hb-toast-glyph");
+        SvgIcon glyph = new SvgIcon("icons/check-circle.svg"); // coloured green by the SUCCESS variant
 
         HorizontalLayout content = new HorizontalLayout(glyph, new Span(message));
         content.setAlignItems(FlexComponent.Alignment.CENTER);

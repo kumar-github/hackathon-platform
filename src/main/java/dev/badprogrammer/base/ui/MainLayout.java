@@ -11,6 +11,7 @@ import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.Layout;
 import com.vaadin.flow.router.RouterLink;
+
 import dev.badprogrammer.hackathoncore.ui.HackathonsView;
 import dev.badprogrammer.skillclusters.ui.SkillClustersView;
 
@@ -49,7 +50,8 @@ public final class MainLayout extends AppLayout {
     private static Component templateIcon(String name) {
         var badge = new Span(icon("clone"));
         badge.addClassName("hb-clonebadge");
-        badge.getElement().setAttribute("aria-hidden", "true");
+        badge.getElement()
+             .setAttribute("aria-hidden", "true");
         var wrapper = new Div(icon(name), badge);
         wrapper.addClassName("hb-navicowrap");
         return wrapper;
@@ -81,7 +83,8 @@ public final class MainLayout extends AppLayout {
     private Component createBrand() {
         var mark = new Span("H");
         mark.addClassName("hb-brandmark");
-        mark.getElement().setAttribute("aria-hidden", "true");
+        mark.getElement()
+            .setAttribute("aria-hidden", "true");
         // The brand is a link home, like on most sites; the mark is decorative, so the link's name is the app's name
         var brand = new RouterLink(HackathonsView.class);
         brand.add(mark, new Span("Hackathon Platform"));
@@ -91,7 +94,8 @@ public final class MainLayout extends AppLayout {
 
     private SideNav createHomeNav() {
         var nav = new SideNav();
-        nav.getElement().setAttribute("aria-label", "Main");
+        nav.getElement()
+           .setAttribute("aria-label", "Main");
         nav.addItem(navItem("Hackathons", HackathonsView.class, navIcon("hackathons")));
         return nav;
     }
@@ -99,12 +103,12 @@ public final class MainLayout extends AppLayout {
     private SideNav createReferenceDataNav() {
         var nav = new SideNav("Reference Data");
         nav.addItem(navItem("Skill Clusters", SkillClustersView.class, navIcon("skill-clusters")),
-                navItem("Venues", VenuesView.class, navIcon("venues")),
-                navItem("Panel Directory", PanelDirectoryView.class, navIcon("panel-directory")),
-                navItem("Stage Types", StageTypesView.class, navIcon("stage-types")),
-                templateItem("Rubric Templates", RubricTemplatesView.class, "rubric-templates"),
-                templateItem("Problem Statement Library", ProblemStatementLibraryView.class,
-                        "problem-statement-library"));
+                    navItem("Venues", VenuesView.class, navIcon("venues")),
+                    navItem("Panel Directory", PanelDirectoryView.class, navIcon("panel-directory")),
+                    navItem("Stage Types", StageTypesView.class, navIcon("stage-types")),
+                    templateItem("Rubric Templates", RubricTemplatesView.class, "rubric-templates"),
+                    templateItem("Problem Statement Library", ProblemStatementLibraryView.class,
+                                 "problem-statement-library"));
         return nav;
     }
 

@@ -1,6 +1,7 @@
 package dev.badprogrammer.config;
 
 import com.vaadin.flow.router.PageTitleGenerator;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -15,8 +16,7 @@ class PageTitleConfig {
 
     @Bean
     PageTitleGenerator pageTitleGenerator() {
-        return context -> context.value() == null || context.value().isBlank()
-                ? APP_NAME
-                : context.value() + " · " + APP_NAME;
+        return context -> context.value() == null || context.value()
+                                                            .isBlank() ? APP_NAME : context.value() + " · " + APP_NAME;
     }
 }

@@ -1,7 +1,8 @@
 # Hackathon Platform — Admin UI Mocks & Decision Log
 
 Status: living log, last updated 2026-12-31 (entries added through #44 — UI/UX review pass: accessibility, tokens fed to
-Aura, responsive rules, page titles, with its open decisions, entry #44; earlier through #43 — REST API & Spring Security shape reserved,
+Aura, responsive rules, page titles, with its open decisions, entry #44; earlier through #43 — REST API & Spring
+Security shape reserved,
 entry #37; fully separate UI/API processes considered and rejected, entry #38; Dockerfile vs. compose.yaml decided,
 entry #39; Aura's `font-smoothing: antialiased` found to thin sidebar text vs. the static mock, reset to browser default
 app-wide, entry #40; shell borders removed and content-area background bumped to `#F2F2F4` for background-only zone
@@ -1455,32 +1456,41 @@ Final implementation, confirmed via a screenshot of the running app:
 44. **UI/UX review pass over the first slice (Skill Clusters + shell) — what changed, what was decided against, and what
     is still open (2026-12-31).** A read-only review of the CSS, `MainLayout`, `PageHeader`, `Toast` and the Skill
     Clusters view against the Vaadin 25.4 docs was followed by fixes in this order, each committed on branch
-    `ui-ux-improvements`: **(1) accessibility and flows** — `--hb-text-muted` darkened from `#A0A4AD` (2.5:1) to `#686C75`
+    `ui-ux-improvements`: **(1) accessibility and flows** — `--hb-text-muted` darkened from `#A0A4AD` (2.5:1) to
+    `#686C75`
     (5.3:1 on white) and secondary text to `#555861`, which retires the "pre-existing `#A0A4AD`-on-white label contrast"
-    note carried in entries around #27–#31; the three focus-ring suppressions in `base.css` removed (they hid the ring from
+    note carried in entries around #27–#31; the three focus-ring suppressions in `base.css` removed (they hid the ring
+    from
     keyboard users, including on the destructive default button of the remove confirmation); row buttons given
     `aria-label`s that name the row, a visually hidden "Actions" column header, a labelled drawer toggle and main nav,
     `aria-hidden` on the brand mark; the "Admin" chip lost its button-like border; Enter handled with `keydown`, Enter
     saves in dialogs, errors clear on typing, `maxLength(100)`, focus returns to the field after an add; grid empty
     state. **(2) Aura token alignment** — `tokens.css` now feeds Aura (`--aura-background-color-light`,
-    `--aura-neutral-light`, `--aura-app-background`, `--aura-font-family`, `--aura-font-smoothing: auto`), the side nav and
+    `--aura-neutral-light`, `--aura-app-background`, `--aura-font-family`, `--aura-font-smoothing: auto`), the side nav
+    and
     app layout use their documented properties instead of `::part()` overrides, font sizes use `--aura-font-size-*`, and
     the translucent/blurred navbar became a plain surface; the universal-selector smoothing reset from entry #40 was
-    replaced by the documented property (same visual result). **(3) Responsive pass** — ≤600px rules for page/card/navbar
-    padding, H1 size and the quick-add row wrapping; grid cells wrap instead of truncating; navbar side padding aligned to
+    replaced by the documented property (same visual result). **(3) Responsive pass** — ≤600px rules for
+    page/card/navbar
+    padding, H1 size and the quick-add row wrapping; grid cells wrap instead of truncating; navbar side padding aligned
+    to
     the page's 32px. **(4) Polish** — consistent add/rename/remove toasts (and none when a rename changes nothing); tab
     titles `<View> · Hackathon Platform` through an application-wide `PageTitleGenerator`; the unused `@Push` removed;
     the two Latin font files preloaded. Verified: all requests are same-origin (no Google Fonts, no Instrument Sans),
-    `<html lang="en">` was already set, desktop and 390px layouts checked in the browser.
-    **Tried and abandoned:** making Cancel the default focus of the `ConfirmDialog` (`setAutofocus` and a server-side
-    `focus()` both lose to the component's own focus on the confirm button). **Decisions on the review's open items:** (a) swap the remove confirmation for a plain `Dialog` so Cancel can be the
+    `<html lang="en">` was already set, desktop and 390px layouts checked in the browser. **Tried and abandoned:**
+    making Cancel the default focus of the `ConfirmDialog` (`setAutofocus` and a server-side
+    `focus()` both lose to the component's own focus on the confirm button). **Decisions on the review's open items:**
+    (a) swap the remove confirmation for a plain `Dialog` so Cancel can be the
     default — **decided: no, keep `ConfirmDialog`** (it is Vaadin's component for this and defines the dialog's look; a
     hand-built one would drift from it and need re-matching for every future confirmation; Enter on the focused Remove
-    button confirming is the standard behaviour, now with a visible focus ring, and an undo toast is the better safeguard
+    button confirming is the standard behaviour, now with a visible focus ring, and an undo toast is the better
+    safeguard
     if one is wanted); (b) centre or
     widen the left-anchored 1040px column on very wide screens — **decided: keep it left-anchored at 1040px**, revisit
-    only when a screen that needs more width (wizard steps, panel directory, reports) exists; (c) keep or drop the page-header glyph that repeats the
-    eyebrow — **decided: dropped** (`PageHeader.icon(...)` stays in the API, unused). *(A fourth item, (d) raise `--hb-border` contrast, was closed by the user on review: card edges are
+    only when a screen that needs more width (wizard steps, panel directory, reports) exists; (c) keep or drop the
+    page-header glyph that repeats the
+    eyebrow — **decided: dropped** (`PageHeader.icon(...)` stays in the API, unused). *(A fourth item, (d) raise
+    `--hb-border` contrast, was closed by the user on review: card edges are
     decorative, not controls, and faint borders with background-only zone separation are the settled direction of
     entries #41–#42; the earlier wording that called the 1.17:1 card border an accessibility gap overstated it, and the
     visual-direction doc now records it as deliberate.)* **Done afterwards, one item at a time:** brand
@@ -1490,32 +1500,43 @@ Final implementation, confirmed via a screenshot of the running app:
     "Soon" `Badge` (derived from `PlaceholderView`). The tag narrowed the label of "Problem Statement Library" until it
     was cut off with an ellipsis; widening the 248px drawer was rejected, so nav labels now wrap instead of truncating.
     **Rename dialog width regression, found and fixed (2026-12-31/2027-01-01):** the responsive pass changed the dialog
-    field from `setWidth("24em")` to `min(24em, 100%)`; the percentage depends on the dialog, which sizes itself from the
-    field, so the dialog collapsed to the field's default width and clipped long names. It went unnoticed because only the
-    main page was checked at desktop and phone widths, not the dialogs, and no test covers dialog size. Fixed with a fixed
-    24em plus a separate `setMaxWidth("100%")` (verified by the user at desktop and phone width); a test pins both values.
-    **Lesson:** after any sizing change, open every dialog at desktop and phone width.
-    **Icon row actions, redone (2027-01-01):** the first attempt (hand-drawn icons, muted colours, and a dialog width
+    field from `setWidth("24em")` to `min(24em, 100%)`; the percentage depends on the dialog, which sizes itself from
+    the
+    field, so the dialog collapsed to the field's default width and clipped long names. It went unnoticed because only
+    the
+    main page was checked at desktop and phone widths, not the dialogs, and no test covers dialog size. Fixed with a
+    fixed
+    24em plus a separate `setMaxWidth("100%")` (verified by the user at desktop and phone width); a test pins both
+    values. **Lesson:** after any sizing change, open every dialog at desktop and phone width. **Icon row actions,
+    redone (2027-01-01):** the first attempt (hand-drawn icons, muted colours, and a dialog width
     workaround) was reverted in full and redone step by step: Lucide `pencil`/`trash` downloaded with its licence, then
-    the buttons swapped (user checked both dialogs at desktop and phone width), then a soft hover tint. Colours stay as the
-    text buttons had them; muted-at-rest was offered and declined.
-    **Postponed, not decided:** a narrower column (about 720px) for Skill Clusters only, via a view-scoped modifier class
-    (generic `.hb-page` untouched). Revisit once at least one more reference-data screen exists to compare widths
+    the buttons swapped (user checked both dialogs at desktop and phone width), then a soft hover tint. Colours stay as
+    the
+    text buttons had them; muted-at-rest was offered and declined. **Postponed, not decided:** a narrower column (about
+    720px) for Skill Clusters only, via a view-scoped modifier class (generic `.hb-page` untouched). Revisit once at
+    least one more reference-data screen exists to compare widths
     against; the open concern is the width jumping between sidebar items and the empty space growing on wide screens.
-    **Follow-ups (2027-01-02):** dark tooltips (Aura's documented tooltip properties in `tokens.css`), tooltips above the
-    row icons, autofocus on the quick-add field on every device (a desktop-only version was built and dropped), a red 1px
-    focus ring on destructive confirm buttons (Vaadin draws the ring on programmatic focus even after a mouse click), and
+    **Follow-ups (2027-01-02):** dark tooltips (Aura's documented tooltip properties in `tokens.css`), tooltips above
+    the
+    row icons, autofocus on the quick-add field on every device (a desktop-only version was built and dropped), a red
+    1px
+    focus ring on destructive confirm buttons (Vaadin draws the ring on programmatic focus even after a mouse click),
+    and
     focus restored to the renamed row's button after a rename and to the name field after a remove. Details in
-    `visual-direction-reference.md`.
-    **Sort order (2027-01-02):** the Skill Clusters grid is sorted by name, A to Z, ignoring case (`ORDER BY LOWER(name)`, then
-    id), not by creation order, so related clusters ("Java + Spring Boot + REST" and its variants) sit together and a new one
+    `visual-direction-reference.md`. **Sort order (2027-01-02):** the Skill Clusters grid is sorted by name, A to Z,
+    ignoring case (`ORDER BY LOWER(name)`, then
+    id), not by creation order, so related clusters ("Java + Spring Boot + REST" and its variants) sit together and a
+    new one
     lands in a predictable place. Considered and not chosen: creation order (keeps the seed's plain-to-specialised
-    progression), newest first, and usage (needs tables that don't exist yet). Side effect handled: a new row can land off-screen
-    on a long list, so after an add the page scrolls to it (`scrollIntoView(Block.NEAREST)` on its Rename button, so it only
+    progression), newest first, and usage (needs tables that don't exist yet). Side effect handled: a new row can land
+    off-screen
+    on a long list, so after an add the page scrolls to it (`scrollIntoView(Block.NEAREST)` on its Rename button, so it
+    only
     moves if the row is off-screen). `grid.scrollToIndex` doesn't work here because the grid shows all its rows.
-    **Confirm-dialog copy, done last:** the remove confirmation now reads “<name>” will be removed from the taxonomy. This can’t be undone.
-    (typographic quotes and apostrophe, written as `\u` escapes in the source so the file encoding can't mangle them).
-    **Not done, deliberately:** a sentence on what happens to hackathons/problem statements that use the cluster, which can't
+    **Confirm-dialog copy, done last:** the remove confirmation now reads “<name>” will be removed from the taxonomy.
+    This can’t be undone. (typographic quotes and apostrophe, written as `\u` escapes in the source so the file encoding
+    can't mangle them). **Not done, deliberately:** a sentence on what happens to hackathons/problem statements that use
+    the cluster, which can't
     be written until those tables exist (the architecture proposal lists "cluster in use" as an open question), and an
     "Undo" toast action, which is a separate design choice. Deriving
     `--hb-border`/`--hb-hover` from Aura was dropped along with (d): it would only risk changing the approved look.

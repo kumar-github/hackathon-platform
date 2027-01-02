@@ -12,7 +12,7 @@ import com.vaadin.flow.component.icon.SvgIcon;
 public class PageHeader extends Div {
 
     private final Div text = new Div();
-    private final H1 title;
+    private final H1  title;
 
     public PageHeader(String title) {
         addClassName("hb-page-header");

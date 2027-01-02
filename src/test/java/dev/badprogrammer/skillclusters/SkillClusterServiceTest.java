@@ -18,19 +18,16 @@ class SkillClusterServiceTest {
     @Test
     void org_taxonomy_of_twelve_clusters_is_there_from_the_start_sorted_by_name() {
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                .containsExactly(
-                        "C# + Angular",
-                        "Java + Python + Spring Boot",
-                        "Java + Spring Boot + REST",
-                        "Java + Spring Boot + REST + Angular",
-                        "Java + Spring Boot + REST + Cloud",
-                        "Java + Spring Boot + REST + Cloud + DevOps",
-                        "Java + Spring Boot + REST + DevOps",
-                        "Java + Spring Boot + REST + Messaging",
-                        "Java + Spring Boot + REST + Microservice",
-                        "Java + Spring Boot + REST + React",
-                        "Java + SQL",
-                        "React + Node.js");
+                                     .containsExactly("C# + Angular", "Java + Python + Spring Boot",
+                                                      "Java + Spring Boot + REST",
+                                                      "Java + Spring Boot + REST + Angular",
+                                                      "Java + Spring Boot + REST + Cloud",
+                                                      "Java + Spring Boot + REST + Cloud + DevOps",
+                                                      "Java + Spring Boot + REST + DevOps",
+                                                      "Java + Spring Boot + REST + Messaging",
+                                                      "Java + Spring Boot + REST + Microservice",
+                                                      "Java + Spring Boot + REST + React", "Java + SQL",
+                                                      "React + Node.js");
     }
 
     @Test
@@ -39,8 +36,8 @@ class SkillClusterServiceTest {
         service.add("Beta");
 
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                .startsWith("Beta", "C# + Angular")
-                .endsWith("React + Node.js", "zeta");
+                                     .startsWith("Beta", "C# + Angular")
+                                     .endsWith("React + Node.js", "zeta");
     }
 
     @Test
@@ -48,8 +45,8 @@ class SkillClusterServiceTest {
         service.add("  Go + gRPC ");
 
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                .hasSize(13)
-                .containsSequence("C# + Angular", "Go + gRPC", "Java + Python + Spring Boot");
+                                     .hasSize(13)
+                                     .containsSequence("C# + Angular", "Go + gRPC", "Java + Python + Spring Boot");
     }
 
     @Test
@@ -70,8 +67,8 @@ class SkillClusterServiceTest {
         service.rename(id, "Java + Spring Boot");
 
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                .contains("Java + Spring Boot")
-                .doesNotContain("Java + Sprng Boot");
+                                     .contains("Java + Spring Boot")
+                                     .doesNotContain("Java + Sprng Boot");
     }
 
     @Test
@@ -81,7 +78,7 @@ class SkillClusterServiceTest {
         service.rename(id, "JAVA + SQL");
 
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                .contains("JAVA + SQL");
+                                     .contains("JAVA + SQL");
     }
 
     @Test
@@ -97,17 +94,17 @@ class SkillClusterServiceTest {
         service.remove(idOf("Java + SQL"));
 
         assertThat(service.findAll()).extracting(SkillClusterRow::name)
-                .hasSize(11)
-                .doesNotContain("Java + SQL");
+                                     .hasSize(11)
+                                     .doesNotContain("Java + SQL");
     }
 
     private long idOf(String name) {
         return service.findAll()
-                .stream()
-                .filter(r -> r.name()
-                        .equals(name))
-                .findFirst()
-                .orElseThrow()
-                .id();
+                      .stream()
+                      .filter(r -> r.name()
+                                    .equals(name))
+                      .findFirst()
+                      .orElseThrow()
+                      .id();
     }
 }

@@ -36,11 +36,6 @@ html, body {
 }
 
 
-/* The check glyph in a success toast (Toast.success): Aura's green text colour, which adapts to the dark card */
-.hb-toast-glyph {
-    color: var(--aura-green-text);
-}
-
 /* Text for assistive technology only, e.g. the header of a column that holds just buttons */
 .hb-visually-hidden {
     position: absolute;

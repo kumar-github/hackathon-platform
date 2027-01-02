@@ -2,6 +2,7 @@ package dev.badprogrammer.hackathoncore.ui;
 
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+
 import dev.badprogrammer.base.ui.PlaceholderView;
 
 /**
