@@ -157,6 +157,7 @@ public class SkillClustersView extends Div {
         if (name.isBlank()) {
             newName.setInvalid(true);
             newName.setErrorMessage(NAME_REQUIRED);
+            newName.focus();
             return;
         }
         try {
@@ -164,6 +165,7 @@ public class SkillClustersView extends Div {
         } catch (DuplicateSkillClusterNameException e) {
             newName.setInvalid(true);
             newName.setErrorMessage(e.getMessage());
+            newName.focus();
             return;
         }
         newName.clear();
@@ -193,6 +195,7 @@ public class SkillClustersView extends Div {
                     .isBlank()) {
                 name.setInvalid(true);
                 name.setErrorMessage(NAME_REQUIRED);
+                name.focus();
                 return;
             }
             String newName = name.getValue()
@@ -206,6 +209,7 @@ public class SkillClustersView extends Div {
             } catch (DuplicateSkillClusterNameException ex) {
                 name.setInvalid(true);
                 name.setErrorMessage(ex.getMessage());
+                name.focus();
                 return;
             }
             dialog.close();

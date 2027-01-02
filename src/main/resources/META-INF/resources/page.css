@@ -74,12 +74,31 @@
     margin-top: 24px;
 }
 
+/*
+ * A quick-add row with several fields (Venues): each field has a preferred width and may grow, and the row wraps when
+ * they don't fit, so it adapts to any width without a breakpoint. The main field (the name) is the widest.
+ */
+.hb-quick-add-row-multi {
+    flex-wrap: wrap;
+}
+
+.hb-quick-add-row-multi > .hb-quick-add-field {
+    flex: 1 1 10em;
+    width: auto;
+    min-width: 0;
+}
+
+.hb-quick-add-row-multi > .hb-quick-add-field-main {
+    flex: 3 1 16em;
+}
+
 .hb-card vaadin-grid {
     border: none;
     /* Aura paints the grid with its own surface; inside a card it should show the card's white */
     --vaadin-grid-background: transparent;
     --vaadin-grid-row-background-color: transparent;
-    --vaadin-grid-cell-background-color: transparent;
+    /* The card's own white, not transparent: a cell pinned to the edge (frozen) must cover what scrolls under it */
+    --vaadin-grid-cell-background-color: var(--hb-surface);
 }
 
 /*
@@ -126,18 +145,20 @@
 
 
 /*
- * Destructive confirm button (the red "Remove" in a ConfirmDialog): ConfirmDialog focuses it as soon as the dialog
- * opens, and Vaadin draws the focus ring on any programmatic focus, so the default blue ring shows even after a mouse
- * click, clashing with the red fill. So the ring is in the button's own red and lighter than the default (1px instead
- * of 2px, 1px gap instead of the default), because a heavy ring around a solid red fill looks like a block. It
- * stays clearly visible. Limited to primary error buttons.
+ * Solid (primary) buttons: a light focus ring, 1px wide with a 1px gap, in the button's own colour (the accent by
+ * default, red for the destructive variant). The default 2px ring around a solid fill looks like a heavy block, and
+ * Vaadin draws it on any programmatic focus too (ConfirmDialog focuses its confirm button as soon as it opens), so it
+ * showed even after a mouse click. Still clearly visible: never thinner than 1px or translucent (3:1 non-text
+ * contrast). Buttons without a fill (tertiary, the row icons) keep the default ring, as there is no fill to clash with.
  */
-vaadin-button[theme~="primary"][theme~="error"] {
-    /*--vaadin-focus-ring-color: color-mix(in srgb, var(--aura-red) 75%, black);*/
-    --vaadin-focus-ring-color: var(--aura-red);
+vaadin-button[theme~="primary"] {
     --vaadin-focus-ring-width: 1px;
 }
 
-vaadin-button[theme~="primary"][theme~="error"][focus-ring] {
+vaadin-button[theme~="primary"][focus-ring] {
     outline-offset: 1px;
+}
+
+vaadin-button[theme~="primary"][theme~="error"] {
+    --vaadin-focus-ring-color: var(--aura-red);
 }

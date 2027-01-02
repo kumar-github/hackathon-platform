@@ -33,7 +33,11 @@ unstyled/bare — the point of this prototype was to nail down **flow, data mode
   12 org values. Rename and remove are unrestricted until other records reference clusters (open questions in
   `hackathon-mocks-and-decisions.md`). See `visual-direction-reference.md` § "Real-build conventions" for how it differs
   from the mock.
-- Venues
+- Venues — **built in the real app (2027-01-02)**: quick-add row (name, kind College / Office / Remote, optional city
+  and state) above a list with an "Edit" dialog (all four fields) and remove (confirm). Names are unique ignoring case
+  and are trimmed. City and state are required for a College or an Office (marked required, error "City is required."),
+  optional for Remote. Same open question as Skill Clusters: removal is
+  unrestricted until squads reference venues.
 - Panel Directory (includes "can judge remote" checkbox)
 - Stage Types (reusable `{name, isScored}` reference data — not a hardcoded enum)
 - Rubric Templates (library, grouped by scored Stage Type)

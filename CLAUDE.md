@@ -89,7 +89,7 @@ The Skill Clusters screen is the reference implementation. Each later reference-
       documented `--vaadin-*`/`--aura-*` property over a `::part()` override; use `--aura-font-size-*`, not px.
     - **Never suppress a focus ring** (`--vaadin-focus-ring-width: 0`, `outline: none`). Recolouring or thinning is
       fine:
-      primary error buttons get a 1px red ring (`page.css`). Colours must keep ≥ 4.5:1 text
+      primary buttons get a 1px ring in their own colour, red for the error variant (`page.css`). Colours must keep ≥ 4.5:1 text
       contrast (`--hb-text-muted` is `#686C75`).
     - **Keep focus somewhere sensible after an action.** The quick-add field is autofocused on load; after an add it
       regains focus; after a rename, focus goes to the renamed row's Rename button; after a remove, to the name field.

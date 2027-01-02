@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import dev.badprogrammer.hackathoncore.ui.HackathonsView;
+import dev.badprogrammer.venues.ui.VenuesView;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -78,9 +79,9 @@ class MainLayoutTest {
                                .map(SideNavItem::getLabel)
                                .toList();
 
-            assertThat(tagged).containsExactly("Hackathons", "Venues", "Panel Directory", "Stage Types",
-                                               "Rubric Templates", "Problem Statement Library")
-                              .doesNotContain("Skill Clusters");
+            assertThat(tagged).containsExactly("Hackathons", "Panel Directory", "Stage Types", "Rubric Templates",
+                                               "Problem Statement Library")
+                              .doesNotContain("Skill Clusters", "Venues");
         } finally {
             window.getUser()
                   .close();

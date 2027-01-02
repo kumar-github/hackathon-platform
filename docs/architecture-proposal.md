@@ -417,7 +417,7 @@ Entities (simplified, FK relationships implied):
   content previously tagged under the old broad "Java + Spring Boot" bucket was remapped to "Java + Spring Boot + REST"
   as a one-time default. Seeded by migration `V2__seed_skill_clusters.sql`. Rename is allowed (also when in use);
   removal is unrestricted until referencing tables exist, after which it must be blocked or re-pointed (still open).
-- `Venue` (name, kind: COLLEGE | OFFICE | REMOTE, city nullable, state nullable) — reusable master data, reused across
+- `Venue` (name, kind: COLLEGE | OFFICE | REMOTE, city, state — both required for COLLEGE and OFFICE, null only for REMOTE, enforced by the service and a CHECK constraint, decided 2027-01-02) — reusable master data, reused across
   hackathons by name only (nothing else currently hangs off a specific venue — no contact person, no per-venue notes —
   so it stays a simple reusable label, not a richer profile). **`Institution` has been dropped as a separate entity.** A
   College-type hackathon has exactly one venue for its whole duration, and that venue *is* the college — confirmed

@@ -180,15 +180,24 @@ Used by the reference-data screens. A `.hb-card.hb-quick-add` with a labelled te
   future confirmation. The residual risk is small: the dialog opens only after a deliberate click on Remove, and the
   focus ring now shows where Enter lands. If safer deletes are wanted later, add an "Undo" action to the removal toast
   rather than replacing the dialog.
-- **Destructive confirm buttons get a red, lighter focus ring** (added 2027-01-02). `ConfirmDialog` focuses its confirm
-  button from code when it opens, and Vaadin draws the focus ring on any programmatic focus (its focus mixin sets
-  `focus-ring` unless `focusVisible: false` is passed, which Java can't do), so the ring shows even after a mouse click.
-  Aura's default blue ring on the solid red Remove button clashed and looked heavy. `page.css` ends with a rule for
-  `vaadin-button[theme~="primary"][theme~="error"]`: `--vaadin-focus-ring-color: var(--aura-red)` (the documented
-  property), `--vaadin-focus-ring-width: 1px` and `outline-offset: 1px` on `[focus-ring]`. Only the look changes, the
-  ring is still clearly visible. Tried: 2px (too heavy), 1.5px (better, still heavy), 1px (chosen), and a 25% darker red
-  (no better, reverted).
-  Do not go below 1px or use a translucent colour (it would fall under the 3:1 non-text contrast).
+- **Solid (primary) buttons get a light focus ring, in their own colour** (started on the destructive confirm button
+  2027-01-02, made the default for every primary button the same day). Vaadin draws the focus ring on any programmatic
+  focus (its focus mixin sets `focus-ring` unless `focusVisible: false` is passed, which Java can't do), and
+  `ConfirmDialog` focuses its confirm button as soon as it opens, so the ring shows even after a mouse click. Aura's
+  default 2px ring around a solid fill looked like a heavy block (blue on the red Remove button, even worse). `page.css`
+  ends with three rules: `vaadin-button[theme~="primary"]` sets `--vaadin-focus-ring-width: 1px`, its `[focus-ring]`
+  state sets `outline-offset: 1px`, and the `error` variant sets `--vaadin-focus-ring-color: var(--aura-red)`. The colour
+  stays Aura's accent otherwise, so the ring matches the button's fill. Only the look changes, the ring is still clearly
+  visible. Tried on the red button: 2px (too heavy), 1.5px (better, still heavy), 1px (chosen), and a 25% darker red (no
+  better, reverted). Do not go below 1px or use a translucent colour (it would fall under the 3:1 non-text contrast).
+  Buttons with no fill (tertiary, the row icons) keep the default ring: there is no fill for it to clash with.
+- **Errors move focus, and the ring turns red (2027-01-02).** After a failed Add or Save (a required field empty, a
+  duplicate name) focus goes into the first invalid field, so a keyboard or screen-reader user lands on the problem;
+  every invalid field is marked at once, not one per click. An invalid field's focus ring is the error red, not the
+  accent blue (`base.css`: `--vaadin-focus-ring-color: var(--aura-red)` on `[invalid]` fields), so a focused field with
+  an error still reads as an error. Recoloured, never removed. Fields that are required show the required marker
+  (`setRequiredIndicatorVisible`), and every text field that shows a required error uses `ValueChangeMode.EAGER` so the
+  error clears as soon as the user types.
 - **Notifications:** show them with `Toast.success(message)` (`base/ui`): top right, 5 s, `SUCCESS` variant and a
   check-circle glyph
   in green before the message. Every completed change confirms the same way ("Added X", "Renamed to X", "Removed X");

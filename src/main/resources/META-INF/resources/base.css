@@ -27,6 +27,17 @@ html, body {
 }
 
 /*
+ * An invalid field that has focus (after a failed Add or Save the first invalid field is focused) keeps its focus ring,
+ * in the error red instead of the accent blue, so it still reads as an error. Recoloured, never removed: the ring
+ * stays as wide and as visible as before.
+ */
+:is(vaadin-text-field, vaadin-text-area, vaadin-number-field, vaadin-integer-field, vaadin-email-field,
+    vaadin-password-field, vaadin-combo-box, vaadin-select, vaadin-date-picker, vaadin-time-picker,
+    vaadin-date-time-picker)[invalid] {
+    --vaadin-focus-ring-color: var(--aura-red);
+}
+
+/*
  * Add hb-reserve-error to a field whose inline error must not change the height of what contains it (a form card, a
  * dialog): while the field is valid it keeps the message's room free, so showing the error moves nothing. 23px is the
  * message's height from the rule above.
