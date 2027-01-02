@@ -25,6 +25,9 @@ import dev.badprogrammer.skillclusters.DuplicateSkillClusterNameException;
 import dev.badprogrammer.skillclusters.SkillClusterRow;
 import dev.badprogrammer.skillclusters.SkillClusterService;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * The org's shared skill taxonomy: quick-add row above a list with rename and remove.
  */
@@ -38,6 +41,8 @@ public class SkillClustersView extends Div {
     private final SkillClusterService service;
     private final TextField newName = new TextField("New skill cluster name");
     private final Grid<SkillClusterRow> grid = new Grid<>();
+    // Each row's Rename button by cluster id, so focus can return to it after a rename rebuilds the rows
+    private final Map<Long, Button> renameButtons = new HashMap<>();
 
     SkillClustersView(SkillClusterService service) {
         this.service = service;
@@ -98,6 +103,7 @@ public class SkillClustersView extends Div {
     private HorizontalLayout createActions(SkillClusterRow row) {
         Button rename = rowAction("icons/pencil.svg", "Rename", row, e -> openRenameDialog(row));
         rename.addThemeVariants(ButtonVariant.TERTIARY);
+        renameButtons.put(row.id(), rename);
         Button remove = rowAction("icons/trash.svg", "Remove", row, e -> confirmRemove(row));
         remove.addThemeVariants(ButtonVariant.TERTIARY, ButtonVariant.ERROR);
         return new HorizontalLayout(rename, remove);
@@ -196,6 +202,7 @@ public class SkillClustersView extends Div {
             }
             dialog.close();
             refresh();
+            focusRenameButton(row.id());
             Toast.success("Renamed to " + newName);
         });
         save.addThemeVariants(ButtonVariant.PRIMARY);
@@ -220,12 +227,29 @@ public class SkillClustersView extends Div {
             service.remove(row.id());
             Toast.success("Removed " + row.name());
             refresh();
+            // The row, and the button that opened this dialog, are gone: keep the keyboard user near the top of the page
+            newName.focus();
         });
         dialog.open();
     }
 
     private void refresh() {
+        renameButtons.clear();
         grid.setItems(service.findAll());
+    }
+
+    /**
+     * Refreshing rebuilds the row buttons, so the one that opened the dialog is gone and focus would fall to the page.
+     * The grid creates the new buttons when it flushes, just before the response is sent, so focus is requested after it.
+     */
+    private void focusRenameButton(long id) {
+        grid.getUI()
+                .ifPresent(ui -> ui.beforeClientResponse(grid, context -> {
+                    Button button = renameButtons.get(id);
+                    if (button != null) {
+                        button.focus();
+                    }
+                }));
     }
 
 //    /**
