@@ -1,5 +1,6 @@
 package dev.badprogrammer.base.ui;
 
+import com.vaadin.copilot.shaded.checkerframework.checker.units.qual.A;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.SvgIcon;
 import com.vaadin.flow.component.notification.Notification;
@@ -12,7 +13,8 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
  */
 public final class Toast {
 
-    private static final int DURATION_MS = 5000;
+    // A notification built with the constructor has duration 0 and never closes on its own
+    private static final int DURATION_MS = 5_000;
 
     private Toast() {
     }
@@ -21,16 +23,19 @@ public final class Toast {
      * Confirms a completed action: a check glyph and the message, in the {@code SUCCESS} variant.
      */
     public static void success(String message) {
-        SvgIcon glyph = new SvgIcon("icons/check-circle.svg"); // coloured green by the SUCCESS variant
+        var icon = new SvgIcon("icons/check-circle.svg");
 
-        HorizontalLayout content = new HorizontalLayout(glyph, new Span(message));
-        content.setAlignItems(FlexComponent.Alignment.CENTER);
-        content.setPadding(false);
+        var layout = new HorizontalLayout(icon, new Span(message));
+        layout.setAlignItems(FlexComponent.Alignment.CENTER);
+        layout.setPadding(false);
 
-        Notification notification = new Notification(content);
+        var notification = new Notification();
+        // colored green
+        notification.addThemeVariants(NotificationVariant.SUCCESS);
         notification.setPosition(Notification.Position.TOP_END);
         notification.setDuration(DURATION_MS);
-        notification.addThemeVariants(NotificationVariant.SUCCESS);
+        notification.add(layout);
+
         // open() adds the notification to the UI and removes it again after it closes, like Notification.show()
         notification.open();
     }
