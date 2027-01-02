@@ -20,7 +20,7 @@ public final class Toast {
     /**
      * Confirms a completed action: a check glyph and the message, in the {@code SUCCESS} variant.
      */
-    public static Notification success(String message) {
+    public static void success(String message) {
         SvgIcon glyph = new SvgIcon("icons/check-circle.svg"); // coloured green by the SUCCESS variant
 
         HorizontalLayout content = new HorizontalLayout(glyph, new Span(message));
@@ -33,6 +33,5 @@ public final class Toast {
         notification.addThemeVariants(NotificationVariant.SUCCESS);
         // open() adds the notification to the UI and removes it again after it closes, like Notification.show()
         notification.open();
-        return notification;
     }
 }
