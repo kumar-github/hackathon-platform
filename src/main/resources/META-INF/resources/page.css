@@ -124,3 +124,20 @@
     }
 }
 
+
+/*
+ * Destructive confirm button (the red "Remove" in a ConfirmDialog): ConfirmDialog focuses it as soon as the dialog
+ * opens, and Vaadin draws the focus ring on any programmatic focus, so the default blue ring shows even after a mouse
+ * click, clashing with the red fill. So the ring is in the button's own red and lighter than the default (1px instead
+ * of 2px, 1px gap instead of the default), because a heavy ring around a solid red fill looks like a block. It
+ * stays clearly visible. Limited to primary error buttons.
+ */
+vaadin-button[theme~="primary"][theme~="error"] {
+    /*--vaadin-focus-ring-color: color-mix(in srgb, var(--aura-red) 75%, black);*/
+    --vaadin-focus-ring-color: var(--aura-red);
+    --vaadin-focus-ring-width: 1px;
+}
+
+vaadin-button[theme~="primary"][theme~="error"][focus-ring] {
+    outline-offset: 1px;
+}
